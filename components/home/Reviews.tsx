@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Icon from '@/components/ui/Icon';
-import { useDiscord } from '@/hooks/useDiscord';
+import { useMax } from '@/hooks/useMax';
 import approvedReviews from '@/data/reviews/approved.json';
 
 interface Review {
@@ -29,7 +29,7 @@ export default function Reviews() {
   });
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
 
-  const { sendReview } = useDiscord();
+  const { sendReview } = useMax();
 
   const visibleReviews = reviews.slice(0, visibleCount);
   const hasMore = visibleCount < reviews.length;
@@ -40,7 +40,7 @@ export default function Reviews() {
 
     setFormStatus('submitting');
 
-    // Отправка в Discord на модерацию
+    // Отправка в MAX на модерацию
     await sendReview({
       name: formData.name,
       carModel: formData.carModel || 'Не указана',
