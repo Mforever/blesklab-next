@@ -17,7 +17,7 @@ const videoItems = [
   },
   {
     title: 'Глубина блеска',
-    url: 'https://s.fotora.ru/7f1ab6858362ac2a.jpeg',
+    url: '/images/ceramic/depth-shine.jpg',
     type: 'image' as const,
   },
 ];

@@ -208,7 +208,7 @@ export default function PPFPageClient() {
             {/* Изображение */}
             <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-black">
               <img
-                src="https://s.fotora.ru/b31a80ad4d72c1d7.jpeg"
+                src="/images/ppf/hydrophobic-effect.jpg"
                 alt="Гидрофобный эффект"
                 className="absolute top-0 left-0 w-full h-full object-cover"
                 loading="lazy"
