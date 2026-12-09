@@ -15,7 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/gallery', priority: 0.8, changeFreq: 'weekly' as const },
     { path: '/advice', priority: 0.7, changeFreq: 'weekly' as const },
     { path: '/contacts', priority: 0.6, changeFreq: 'monthly' as const },
-    { path: '/privacy', priority: 0.3, changeFreq: 'yearly' as const },
   ];
 
   const articles = getAllArticles().map((article) => ({

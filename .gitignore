@@ -28,6 +28,11 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# build/temp logs
+build_output*.txt
+build_check.txt
+tsc_check.txt
+
 # env files
 .env*.local
 
