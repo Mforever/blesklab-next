@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     title: 'Советы экспертов | Лаборатория блеска',
     description: 'Статьи о полировке, керамике и бронировании автомобиля.',
   },
+  alternates: {
+    canonical: 'https://blesklab.ru/advice',
+  },
 };
 
 export default function AdvicePage() {

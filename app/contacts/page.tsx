@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'Контакты',
   description:
     'Контакты детейлинг-студии Лаборатория блеска в Омске. Адрес, телефон, Telegram, карта проезда. Работаем ежедневно с 10:00 до 20:00.',
+  alternates: {
+    canonical: 'https://blesklab.ru/contacts',
+  },
 };
 
 const contactCards = [

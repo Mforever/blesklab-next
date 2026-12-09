@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     description:
       'Профессиональное керамическое покрытие кузова. Защита на 2–5 лет, гидрофобный эффект 115°.',
   },
+  alternates: {
+    canonical: 'https://blesklab.ru/ceramic',
+  },
 };
 
 export default function CeramicPage() {

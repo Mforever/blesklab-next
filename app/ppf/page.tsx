@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     description:
       'Защитная полиуретановая плёнка для автомобиля. Самовосстановление, срок службы 5–7 лет.',
   },
+  alternates: {
+    canonical: 'https://blesklab.ru/ppf',
+  },
 };
 
 export default function PPFPage() {

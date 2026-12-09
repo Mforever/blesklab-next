@@ -34,9 +34,7 @@ export const metadata: Metadata = {
   creator: 'Лаборатория блеска',
   publisher: 'Лаборатория блеска',
   metadataBase: new URL('https://blesklab.ru'),
-  alternates: {
-    canonical: '/',
-  },
+
   openGraph: {
     type: 'website',
     locale: 'ru_RU',

@@ -29,6 +29,9 @@ export async function generateMetadata({
   return {
     title: article.meta.title,
     description: article.meta.description,
+    alternates: {
+      canonical: `https://blesklab.ru/advice/${slug}`,
+    },
     openGraph: {
       title: `${article.meta.title} | Лаборатория блеска`,
       description: article.meta.description,

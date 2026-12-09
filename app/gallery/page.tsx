@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     description:
       'Реальные проекты: полировка, керамика, бронирование. BMW, Mercedes, Audi и другие автомобили.',
   },
+  alternates: {
+    canonical: 'https://blesklab.ru/gallery',
+  },
 };
 
 export default function GalleryPage() {

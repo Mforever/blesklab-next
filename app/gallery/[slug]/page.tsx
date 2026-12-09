@@ -44,6 +44,9 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.description,
+    alternates: {
+      canonical: `https://blesklab.ru/gallery/${slug}`,
+    },
     openGraph: {
       title: `${project.title} | Лаборатория блеска`,
       description: project.description,

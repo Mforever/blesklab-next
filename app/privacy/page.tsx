@@ -9,6 +9,9 @@ export const metadata: Metadata = {
     index: false,
     follow: true,
   },
+  alternates: {
+    canonical: 'https://blesklab.ru/privacy',
+  },
 };
 
 export default function PrivacyPage() {

@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     description:
       'Профессиональная полировка кузова в Омске. Вернём блеск и глубину цвета вашему автомобилю.',
   },
+  alternates: {
+    canonical: 'https://blesklab.ru/polish',
+  },
 };
 
 export default function PolishPage() {
