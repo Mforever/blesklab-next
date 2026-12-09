@@ -35,7 +35,7 @@ export default function Hero() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-balance">
-              Снова <span className="text-accent">как новый</span>
+              Снова <span className="text-accent">как новый</span> — детейлинг в Омске
             </h1>
 
             <p className="text-text-secondary text-base sm:text-lg mb-8 max-w-lg mx-auto lg:mx-0 text-balance">

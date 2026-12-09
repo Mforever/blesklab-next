@@ -35,6 +35,12 @@ export default function GalleryPageClient() {
   return (
     <div className="min-h-screen bg-bg-primary pt-20 sm:pt-24 pb-20">
       <div className="container-custom">
+        <div className="text-center mb-10 sm:mb-12">
+          <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-3 sm:mb-4">Наши работы</span>
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4">Портфолио работ — детейлинг в Омске</h1>
+          <p className="text-text-secondary max-w-2xl mx-auto text-sm sm:text-base">Реальные примеры полировки, керамики и бронирования автомобилей</p>
+          <div className="w-16 sm:w-20 h-1 bg-accent mx-auto mt-4 sm:mt-6 rounded-full" />
+        </div>
         {/* Сетка */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
           {sortedProjects.map((project, index) => (

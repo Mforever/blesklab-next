@@ -106,7 +106,7 @@ export default function PolishPageClient() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Услуга</span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">Полировка кузова</h1>
+<h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">Полировка кузова в Омске</h1>
               <p className="text-text-secondary text-lg mb-8">
                 Вернём блеск и глубину цвета вашему автомобилю. Удалим царапины, паутину и голограммы.
               </p>

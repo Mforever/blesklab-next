@@ -101,7 +101,7 @@ export default function CeramicPageClient() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Услуга</span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">Керамическое покрытие</h1>
+<h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">Керамическое покрытие в Омске</h1>
               <p className="text-text-secondary text-lg mb-8">
                 Защита кузова от ультрафиолета, реагентов и мелких царапин. Гидрофобный эффект и глубокий блеск на годы.
               </p>

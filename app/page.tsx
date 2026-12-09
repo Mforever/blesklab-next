@@ -11,6 +11,9 @@ import FAQ from '@/components/home/FAQ';
 import Contacts from '@/components/home/Contacts';
 
 export const metadata: Metadata = {
+  title: 'Детейлинг в Омске — полировка, керамика, бронирование | Лаборатория блеска',
+  description:
+    'Детейлинг-студия в Омске. Профессиональная полировка кузова, керамическое покрытие, бронирование плёнкой. Работаем с 2012 года, гарантия качества.',
   alternates: {
     canonical: 'https://blesklab.ru/',
   },

@@ -132,7 +132,7 @@ export default function ScratchRepairPageClient() {
                 Услуга
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-                Реставрация сколов и царапин
+                Реставрация сколов и царапин в Омске
               </h1>
               <p className="text-text-secondary text-lg mb-8">
                 Устраняем повреждения ЛКП без перекраски детали. Сохраняем заводской лак, возвращаем идеальный вид за 1–2 часа.

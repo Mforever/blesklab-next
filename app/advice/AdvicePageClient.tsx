@@ -24,7 +24,7 @@ export default function AdvicePageClient({ articles }: AdvicePageClientProps) {
       <div className="container-custom">
         <div className="text-center mb-10 sm:mb-12">
           <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4">
-            Советы экспертов
+            Советы по детейлингу в Омске
           </h1>
           <div className="w-16 sm:w-20 h-1 bg-accent mx-auto mb-4 sm:mb-6 rounded-full" />
           <p className="text-text-secondary max-w-2xl mx-auto text-sm sm:text-base">

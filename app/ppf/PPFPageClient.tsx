@@ -113,8 +113,8 @@ export default function PPFPageClient() {
               <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
                 Услуга
               </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-                Бронирование плёнкой
+<h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+                Бронирование плёнкой в Омске
               </h1>
               <p className="text-text-secondary text-lg mb-8">
                 Надёжная защита кузова от сколов, царапин и реагентов. Сохраним ваш автомобиль в идеальном состоянии.

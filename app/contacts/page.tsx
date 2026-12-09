@@ -3,7 +3,7 @@ import Icon from '@/components/ui/Icon';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Контакты',
+  title: 'Контакты детейлинг-студии в Омске — адрес, телефон, карта | Лаборатория блеска',
   description:
     'Контакты детейлинг-студии Лаборатория блеска в Омске. Адрес, телефон, Telegram, карта проезда. Работаем ежедневно с 10:00 до 20:00.',
   alternates: {
@@ -52,7 +52,7 @@ export default function ContactsPage() {
           <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
             Свяжитесь с нами
           </span>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Контакты</h1>
+<h1 className="text-4xl md:text-5xl font-bold mb-4">Контакты — детейлинг-студия в Омске</h1>
           <div className="w-20 h-1 bg-accent mx-auto mb-6 rounded-full" />
         </div>
 
