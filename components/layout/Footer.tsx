@@ -12,6 +12,7 @@ const serviceLinks = [
   { href: '/polish', label: 'Полировка кузова' },
   { href: '/ceramic', label: 'Керамическое покрытие' },
   { href: '/ppf', label: 'Бронирование плёнкой' },
+  { href: '/scratch-repair', label: 'Реставрация сколов и царапин' },
 ] as const;
 
 const infoLinks = [

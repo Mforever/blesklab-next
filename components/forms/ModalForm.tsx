@@ -3,7 +3,7 @@
 
 import { useState, useEffect, type FormEvent, type ChangeEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useDiscord } from '@/hooks/useDiscord';
+import { useMax } from '@/hooks/useMax';
 import { useYandexGoal } from '@/hooks/useYandexGoal';
 import { useRouter } from 'next/navigation';
 
@@ -31,7 +31,7 @@ export default function ModalForm({
   totalPrice = 0,
 }: ModalFormProps) {
   const router = useRouter();
-  const { sendOrder } = useDiscord();
+  const { sendOrder } = useMax();
   const { sendGoal } = useYandexGoal();
 
   const [formData, setFormData] = useState({
