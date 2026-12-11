@@ -9,6 +9,7 @@ export interface SendOrderParams {
   car?: string;
   service?: string;
   message?: string;
+  source?: string;
   selectedZones?: string;
   totalPrice?: number;
 }
