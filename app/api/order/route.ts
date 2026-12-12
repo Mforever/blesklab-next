@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sendMaxMessage } from '@/lib/max';
+import zonesData from '@/data/ppf-zones.json';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -15,29 +16,30 @@ interface OrderPayload {
   totalPrice?: number;
 }
 
-// Ключи зон (как передаёт форма) -> читаемые названия для сообщения в MAX
-const ZONE_LABELS: Record<string, string> = {
-  bumper_front: 'передний бампер',
-  bumper_rear: 'задний бампер',
-  hood: 'капот',
-  fenders: 'крылья',
-  mirrors: 'зеркала',
-  headlights: 'фары',
-  foglights: 'противотуманные фары',
-  windshield: 'лобовое стекло',
-  rear_window: 'заднее стекло',
-  roof: 'крыша',
-  doors: 'двери',
-  sills: 'пороги',
-  bumper: 'бампер',
-};
+// Словарь названий зон строится из единого источника данных (data/ppf-zones.json),
+// чтобы не дублировать названия и всегда быть синхронизированным с калькулятором PPF.
+const ZONE_LABELS: Record<string, string> = Object.fromEntries(
+  zonesData.map((zone) => [zone.id, zone.name])
+);
 
 function zoneLabel(key: string): string {
   return ZONE_LABELS[key] || key;
 }
 
+// Приводит выбранные зоны (строка "a, b" или массив ["a", "b"]) к массиву читаемых названий,
+// отбрасывая пустые элементы.
+function zonesToLabels(raw: string | string[] | undefined): string {
+  if (!raw) return '';
+  const keys = Array.isArray(raw) ? raw : raw.split(',');
+  return keys
+    .map((key) => key.trim())
+    .filter(Boolean)
+    .map(zoneLabel)
+    .join(', ');
+}
+
 function formatOrderMessage(body: OrderPayload): string {
-  const zones = Array.isArray(body.selectedZones) ? body.selectedZones.map(zoneLabel).join(', ') : body.selectedZones;
+  const zones = zonesToLabels(body.selectedZones);
   const lines: string[] = [];
   lines.push('*Новая заявка с сайта!*');
   lines.push('');
