@@ -14,7 +14,8 @@ import {
   FaTint, FaSun, FaFlask, FaMagic, FaQuestionCircle,
   FaInfoCircle, FaExclamationCircle, FaSpinner,
   FaBox, FaShoppingCart, FaHandPointer, FaGift,
-  FaList
+  FaList,
+  FaBolt, FaCircle, FaExclamationTriangle
 } from 'react-icons/fa';
 
 const iconMap: Record<string, IconType> = {
@@ -29,7 +30,8 @@ const iconMap: Record<string, IconType> = {
   FaTint, FaSun, FaFlask, FaMagic, FaQuestionCircle,
   FaInfoCircle, FaExclamationCircle, FaSpinner,
   FaBox, FaShoppingCart, FaHandPointer, FaGift,
-  FaList
+  FaList,
+  FaBolt, FaCircle, FaExclamationTriangle
 };
 
 interface IconProps {
