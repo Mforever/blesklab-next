@@ -1,4 +1,3 @@
-// contexts/ModalContext.tsx
 'use client';
 
 import { createContext, useContext, type ReactNode } from 'react';
@@ -31,8 +30,12 @@ export function ModalProvider({ children }: { children: ReactNode }) {
         onClose={closeModal}
         serviceType={modalOptions.serviceType}
         serviceName={modalOptions.serviceName}
+        packageName={modalOptions.packageName}
         selectedZones={modalOptions.selectedZones}
         totalPrice={modalOptions.totalPrice}
+        bonus={modalOptions.bonus}
+        ceramic={modalOptions.ceramic}
+        source={modalOptions.source}
       />
     </ModalContext.Provider>
   );

@@ -3,7 +3,7 @@ import CeramicPageClient from './CeramicPageClient';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Керамическое покрытие в Омске — от 24 000 ₽ | Лаборатория блеска',
+  title: 'Керамическое покрытие в Омске — от 24 000 ₽',
   description:
     'Керамическое покрытие кузова в Омске. Защита от УФ, реагентов и царапин. Гидрофобный эффект, блеск на годы. Цены от 24 000 ₽.',
   openGraph: {

@@ -2,11 +2,13 @@
 import type { Metadata } from 'next';
 import { Montserrat } from 'next/font/google';
 import './globals.css';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
+import SiteChrome from '@/components/layout/SiteChrome';
 import { ModalProvider } from '@/contexts/ModalContext';
+import { SiteProvider } from '@/contexts/SiteContext';
+import { PromotionsProvider } from '@/contexts/PromotionsContext';
 import YandexMetrika from '@/components/layout/YandexMetrika';
 import ScrollToTop from '@/components/ui/ScrollToTop';
+import { getActivePromotions, getSiteSettings } from '@/lib/content/repository';
 
 const montserrat = Montserrat({
   subsets: ['cyrillic', 'latin'],
@@ -15,106 +17,103 @@ const montserrat = Montserrat({
   variable: '--font-montserrat',
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: 'Лаборатория блеска — Детейлинг студия в Омске',
-    template: '%s | Лаборатория блеска',
-  },
-  description:
-    'Профессиональный детейлинг в Омске с 2012 года. Полировка кузова, керамическое покрытие, бронирование плёнкой. Гарантия качества.',
-  keywords: [
-    'детейлинг Омск',
-    'полировка кузова Омск',
-    'керамическое покрытие Омск',
-    'бронирование плёнкой Омск',
-    'защита кузова',
-    'детейлинг студия',
-  ],
-  authors: [{ name: 'Лаборатория блеска' }],
-  creator: 'Лаборатория блеска',
-  publisher: 'Лаборатория блеска',
-  metadataBase: new URL('https://blesklab.ru'),
-
-  openGraph: {
-    type: 'website',
-    locale: 'ru_RU',
-    url: 'https://blesklab.ru',
-    siteName: 'Лаборатория блеска',
-    title: 'Лаборатория блеска — Детейлинг студия в Омске',
+export async function generateMetadata(): Promise<Metadata> {
+  const site = getSiteSettings();
+  return {
+    title: {
+      default: `${site.name} — Детейлинг студия в ${site.addressCity}`,
+      template: `%s | ${site.name}`,
+    },
     description:
-      'Профессиональный детейлинг в Омске с 2012 года. Полировка, керамика, бронирование.',
-    images: [
-      {
-        url: '/images/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Лаборатория блеска',
-      },
+      'Профессиональный детейлинг в Омске с 2012 года. Полировка кузова, керамическое покрытие, бронирование плёнкой. Гарантия качества.',
+    keywords: [
+      'детейлинг Омск',
+      'полировка кузова Омск',
+      'керамическое покрытие Омск',
+      'бронирование плёнкой Омск',
+      'защита кузова',
+      'детейлинг студия',
     ],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+    authors: [{ name: site.name }],
+    creator: site.name,
+    publisher: site.name,
+    metadataBase: new URL(site.url),
+    openGraph: {
+      type: 'website',
+      locale: 'ru_RU',
+      url: site.url,
+      siteName: site.name,
+      title: `${site.name} — Детейлинг студия в ${site.addressCity}`,
+      description:
+        'Профессиональный детейлинг в Омске с 2012 года. Полировка, керамика, бронирование.',
+      images: [
+        {
+          url: '/images/og-image.jpg',
+          width: 1200,
+          height: 630,
+          alt: site.name,
+        },
+      ],
+    },
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
     },
-  },
-  verification: {
-    yandex: '125dc7f4e9c95fd8',
-  },
-};
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'Лаборатория блеска',
-  description:
-    'Профессиональный детейлинг в Омске. Полировка, керамическое покрытие, бронирование плёнкой.',
-  image: 'https://blesklab.ru/images/og-image.jpg',
-  telephone: '+79620555858',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'ул. Индустриальная, 5Б',
-    addressLocality: 'Омск',
-    addressCountry: 'RU',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 54.9624,
-    longitude: 73.4361,
-  },
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: [
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-      'Sunday',
-    ],
-    opens: '10:00',
-    closes: '20:00',
-  },
-  priceRange: 'от 5000 ₽',
-  url: 'https://blesklab.ru',
-  sameAs: [
-    'https://t.me/rudenko_ds',
-    'https://vkvideo.ru/@labofgloss',
-    'https://instagram.com/labofgloss',
-  ],
-};
+    verification: {
+      yandex: '125dc7f4e9c95fd8',
+    },
+  };
+}
 
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const site = getSiteSettings();
+  const activePromotions = getActivePromotions();
+  const topPromo = activePromotions.find((promo) => promo.showInTopBar) || null;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: site.name,
+    description:
+      'Профессиональный детейлинг в Омске. Полировка, керамическое покрытие, бронирование плёнкой.',
+    image: `${site.url}/images/og-image.jpg`,
+    telephone: site.phoneRaw,
+    email: site.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.addressStreet,
+      addressLocality: site.addressCity,
+      addressCountry: 'RU',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: site.coords.lat,
+      longitude: site.coords.lng,
+    },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday',
+      ],
+      opens: '10:00',
+      closes: '20:00',
+    },
+    priceRange: 'от 5000 ₽',
+    url: site.url,
+    sameAs: site.socials.map((s) => s.url),
+  };
+
   return (
     <html lang="ru" className={montserrat.variable}>
       <head>
@@ -126,13 +125,17 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      
+
       <body className="bg-bg-primary text-text-primary font-montserrat overflow-x-hidden">
-        <ModalProvider>
-          <Header />
-          <main className="flex-grow">{children}</main>
-          <Footer />
-        </ModalProvider>
+        <SiteProvider settings={site}>
+          <PromotionsProvider promotions={activePromotions}>
+            <ModalProvider>
+              <SiteChrome site={site} topPromo={topPromo}>
+                {children}
+              </SiteChrome>
+            </ModalProvider>
+          </PromotionsProvider>
+        </SiteProvider>
         <YandexMetrika />
         <ScrollToTop />
       </body>

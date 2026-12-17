@@ -3,16 +3,18 @@
 
 import { useCallback } from 'react';
 
+type GoalParams = Record<string, string | number | boolean | undefined>;
+
 declare global {
   interface Window {
-    ym: (counterId: number, action: string, goalName: string, params?: Record<string, any>) => void;
+    ym: (counterId: number, action: string, goalName: string, params?: GoalParams) => void;
   }
 }
 
 export const useYandexGoal = () => {
   const counterId = 108982663;
 
-  const sendGoal = useCallback((goalName: string, params?: Record<string, any>) => {
+  const sendGoal = useCallback((goalName: string, params?: GoalParams) => {
     if (!counterId) {
       console.warn('Yandex Metrika: ID not set');
       return;

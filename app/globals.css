@@ -107,6 +107,80 @@
   margin: 1rem 0;
 }
 
+.advice-content iframe,
+.advice-content .vk-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0.75rem;
+  margin: 1rem 0;
+  display: block;
+}
+
+/* WYSIWYG-редактор админки */
+.tiptap h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin: 1.25rem 0 0.75rem;
+}
+.tiptap h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+}
+.tiptap p {
+  margin-bottom: 0.75rem;
+  color: var(--color-text-secondary);
+}
+.tiptap ul,
+.tiptap ol {
+  margin: 0.75rem 0;
+  padding-left: 1.5rem;
+}
+.tiptap ul {
+  list-style: disc;
+}
+.tiptap ol {
+  list-style: decimal;
+}
+.tiptap li {
+  margin: 0.25rem 0;
+  color: var(--color-text-secondary);
+}
+.tiptap blockquote {
+  margin: 0.75rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 4px solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.tiptap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 0.75rem 0;
+}
+.tiptap iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0.75rem;
+  margin: 0.75rem 0;
+  display: block;
+}
+.tiptap a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: color-mix(in srgb, var(--color-text-secondary) 50%, transparent);
+  pointer-events: none;
+  height: 0;
+}
+
 .advice-content .info-box {
   background: color-mix(in srgb, var(--color-accent) 10%, transparent);
   border-left: 4px solid var(--color-accent);

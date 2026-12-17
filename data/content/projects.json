@@ -1,0 +1,167 @@
+[
+  {
+    "id": "bmw-x5-polish-ceramic",
+    "slug": "bmw-x5-polish-ceramic",
+    "title": "BMW X5 — полировка + керамика",
+    "description": "Убрали глубокие царапины после мойки. Нанесли керамику Hendlex FC8. Автомобиль сияет как новый.",
+    "cover": {
+      "src": "/images/gallery/bmw-x5-polish-ceramic/cover.jpg",
+      "alt": "BMW X5 — полировка + керамика"
+    },
+    "photos": [
+      {
+        "src": "/images/gallery/bmw-x5-polish-ceramic/01.jpg",
+        "alt": "Новый автомобиль",
+        "caption": "Подготовили новый автомобиль и покрыли лучшей керамикой"
+      }
+    ],
+    "video": "",
+    "beforeAfter": [],
+    "services": [
+      "polish",
+      "ceramic"
+    ],
+    "date": "2026-05-20",
+    "status": "published",
+    "order": 0,
+    "createdAt": "2026-05-20T00:00:00.000Z",
+    "updatedAt": "2026-05-20T00:00:00.000Z"
+  },
+  {
+    "id": "mercedes-e-class-polish-ceramic",
+    "slug": "mercedes-e-class-polish-ceramic",
+    "title": "Mercedes E-Class — восстановление ЛКП",
+    "description": "Восстановили лакокрасочное покрытие после неудачной мойки. Нанесли керамику для долговременной защиты.",
+    "cover": {
+      "src": "/images/gallery/mercedes-e-class-polish-ceramic/cover.jpg",
+      "alt": "Mercedes E-Class — восстановление ЛКП"
+    },
+    "photos": [
+      {
+        "src": "/images/gallery/mercedes-e-class-polish-ceramic/01.jpg",
+        "alt": "Mercedes E-Class до полировки",
+        "caption": "До: голограммы и паутина по всему кузову"
+      },
+      {
+        "src": "/images/gallery/mercedes-e-class-polish-ceramic/02.jpg",
+        "alt": "Процесс полировки",
+        "caption": "Эксцентриковая машинка RUPES — щадящий режим"
+      },
+      {
+        "src": "/images/gallery/mercedes-e-class-polish-ceramic/03.jpg",
+        "alt": "Результат — глубокий чёрный",
+        "caption": "После: идеально ровная поверхность без дефектов"
+      }
+    ],
+    "video": "",
+    "beforeAfter": [],
+    "services": [
+      "polish",
+      "ceramic"
+    ],
+    "date": "2026-05-15",
+    "status": "published",
+    "order": 1,
+    "createdAt": "2026-05-15T00:00:00.000Z",
+    "updatedAt": "2026-05-15T00:00:00.000Z"
+  },
+  {
+    "id": "audi-q7-ppf-full",
+    "slug": "audi-q7-ppf-full",
+    "title": "Audi Q7 — полное бронирование плёнкой",
+    "description": "Полное бронирование кузова полиуретановой плёнкой, защита стоек и зон риска",
+    "cover": {
+      "src": "/images/gallery/audi-q7-ppf-full/cover.jpg",
+      "alt": "Audi Q7 — полное бронирование плёнкой"
+    },
+    "photos": [
+      {
+        "src": "/images/gallery/audi-q7-ppf-full/01.jpg",
+        "alt": "Подготовка к оклейке",
+        "caption": "Тщательная мойка и обезжиривание перед оклейкой"
+      },
+      {
+        "src": "/images/gallery/audi-q7-ppf-full/02.jpg",
+        "alt": "Полировка керамика ",
+        "caption": "Машина готова к выдаче"
+      },
+      {
+        "src": "/images/gallery/audi-q7-ppf-full/03.jpg",
+        "alt": "Блеск",
+        "caption": "Отличный блеск даже на светлом автомобиле очень заметен"
+      },
+      {
+        "src": "/images/gallery/audi-q7-ppf-full/04.jpg",
+        "alt": "Стойки дверей",
+        "caption": "Стойки дверей защитили качественной ppf пленкой "
+      }
+    ],
+    "video": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4",
+    "beforeAfter": [],
+    "services": [
+      "ppf_full"
+    ],
+    "date": "2026-05-10",
+    "status": "published",
+    "order": 2,
+    "createdAt": "2026-05-10T00:00:00.000Z",
+    "updatedAt": "2026-05-10T00:00:00.000Z"
+  },
+  {
+    "id": "RangeRover-ceramic",
+    "slug": "RangeRover-ceramic",
+    "title": "Range Rover — керамическое покрытие",
+    "description": "Нанесли керамику Hendlex FC15 на новый автомобиль. Гидрофобный эффект и защита от УФ.",
+    "cover": {
+      "src": "/images/gallery/RangeRover-ceramic/cover.jpg",
+      "alt": "Range Rover — керамическое покрытие"
+    },
+    "photos": [
+      {
+        "src": "/images/gallery/RangeRover-ceramic/01.jpg",
+        "alt": "RangeRover-ceramic — подготовка",
+        "caption": "Процесс полировки кузова"
+      },
+      {
+        "src": "/images/gallery/RangeRover-ceramic/02.jpg",
+        "alt": "До полировки",
+        "caption": "До полировки"
+      },
+      {
+        "src": "/images/gallery/RangeRover-ceramic/03.jpg",
+        "alt": "После полировки",
+        "caption": "Результат: после первого прохода устранили дефекты"
+      },
+      {
+        "src": "/images/gallery/RangeRover-ceramic/04.jpg",
+        "alt": "После полировки",
+        "caption": "Результат: устранили дефекты"
+      },
+      {
+        "src": "/images/gallery/RangeRover-ceramic/05.jpg",
+        "alt": "Машина готова",
+        "caption": "Результат: Отполирована и покрыта керамикой"
+      },
+      {
+        "src": "/images/gallery/RangeRover-ceramic/06.jpg",
+        "alt": "После полировки финиш",
+        "caption": "Результат: каждая деталь идеальна"
+      },
+      {
+        "src": "/images/gallery/RangeRover-ceramic/07.jpg",
+        "alt": "Итоговый блеск",
+        "caption": "Результат: зеркальный блеск, превосходный финиш"
+      }
+    ],
+    "video": "",
+    "beforeAfter": [],
+    "services": [
+      "ceramic"
+    ],
+    "date": "2026-05-05",
+    "status": "published",
+    "order": 3,
+    "createdAt": "2026-05-05T00:00:00.000Z",
+    "updatedAt": "2026-05-05T00:00:00.000Z"
+  }
+]

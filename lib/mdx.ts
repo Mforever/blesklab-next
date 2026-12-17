@@ -2,7 +2,6 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import { compileMDX } from 'next-mdx-remote/rsc';
 
 export interface ArticleMeta {
   slug: string;
@@ -26,7 +25,12 @@ const articlesDirectory = path.join(process.cwd(), 'data/articles');
 // Кеш для скомпилированных статей
 const articleCache = new Map<string, ArticleData>();
 
+const SLUG_PATTERN = /^[a-z0-9-]+$/;
+
 export function getArticleBySlug(slug: string): ArticleData | null {
+  // Защита от path traversal: slug может содержать только латиницу, цифры и дефис
+  if (!SLUG_PATTERN.test(slug)) return null;
+
   // Проверяем кеш
   if (articleCache.has(slug)) {
     return articleCache.get(slug)!;

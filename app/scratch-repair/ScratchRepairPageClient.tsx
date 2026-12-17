@@ -3,33 +3,13 @@
 
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { useState } from 'react';
-import Image from 'next/image';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider';
+import PromoBanner from '@/components/promo/PromoBanner';
 import { useModalContext } from '@/contexts/ModalContext';
-
-const beforeAfterItems = [
-  {
-    id: 1,
-    title: 'Скол на капоте',
-    before: '/images/before-after/scratch-1/before.jpg',
-    after: '/images/before-after/scratch-1/after.jpg',
-  },
-  {
-    id: 2,
-    title: 'Царапина на двери',
-    before: '/images/before-after/scratch-2/before.jpg',
-    after: '/images/before-after/scratch-2/after.jpg',
-  },
-  {
-    id: 3,
-    title: 'Потёртости на бампере',
-    before: '/images/before-after/scratch-3/before.jpg',
-    after: '/images/before-after/scratch-3/after.jpg',
-  },
-];
+import { usePromotions } from '@/contexts/PromotionsContext';
+import type { BeforeAfterItem } from '@/lib/content/schemas';
 
 const problems = [
   {
@@ -110,14 +90,17 @@ const faqs = [
   },
 ];
 
-export default function ScratchRepairPageClient() {
+export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAfterItems: BeforeAfterItem[] }) {
   const router = useRouter();
   const { openModal } = useModalContext();
+  const { promotions } = usePromotions();
+  const promos = promotions.filter((p) => p.services.includes('all') || p.services.includes('scratch_repair'));
 
   const handleBooking = () => {
     openModal({
       serviceType: 'general',
       serviceName: 'Реставрацию сколов и царапин',
+      source: 'scratch_repair_page',
     });
   };
 
@@ -159,6 +142,12 @@ export default function ScratchRepairPageClient() {
           </div>
         </div>
       </section>
+
+      {promos.length > 0 && (
+        <section className="py-6">
+          <PromoBanner promotions={promos} />
+        </section>
+      )}
 
       {/* Проблема */}
       <section className="py-16 bg-bg-secondary">
@@ -224,7 +213,7 @@ export default function ScratchRepairPageClient() {
             <h2 className="text-3xl md:text-4xl font-bold mb-4">До / После</h2>
             <p className="text-text-secondary text-sm">Передвигайте ползунок, чтобы увидеть разницу</p>
           </div>
-          <BeforeAfterSlider items={beforeAfterItems} />
+          {beforeAfterItems.length > 0 && <BeforeAfterSlider items={beforeAfterItems} />}
         </div>
       </section>
 

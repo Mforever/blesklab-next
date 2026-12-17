@@ -7,7 +7,9 @@ import { useState, useCallback } from 'react';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import CarProtectionCalculator from '@/components/ppf/CarProtectionCalculator';
+import PromoBanner from '@/components/promo/PromoBanner';
 import { useModalContext } from '@/contexts/ModalContext';
+import { usePromotions } from '@/contexts/PromotionsContext';
 
 const benefits = [
   {
@@ -81,9 +83,11 @@ const faqs = [
 export default function PPFPageClient() {
   const router = useRouter();
   const { openModal } = useModalContext();
+  const { promotions } = usePromotions();
   const [selectedZones, setSelectedZones] = useState<string[]>([]);
   const [totalPrice, setTotalPrice] = useState(0);
   const [bonus, setBonus] = useState<string | undefined>();
+  const promos = promotions.filter((p) => p.services.includes('all') || p.services.includes('ppf'));
 
   const handleSelectionChange = useCallback(
     (zones: string[], price: number, bonusText?: string) => {
@@ -100,6 +104,8 @@ export default function PPFPageClient() {
       serviceName: 'Бронирование плёнкой',
       selectedZones,
       totalPrice,
+      bonus,
+      source: 'ppf_page',
     });
   };
 
@@ -136,7 +142,7 @@ export default function PPFPageClient() {
 
             <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-black">
               <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=...&autoplay=1&loop=1&mute=1&rel=0&showinfo=0"
+                src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4&autoplay=1&loop=1&mute=1&rel=0&showinfo=0"
                 className="absolute top-0 left-0 w-full h-full"
                 allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
                 frameBorder="0"
@@ -146,6 +152,12 @@ export default function PPFPageClient() {
           </div>
         </div>
       </section>
+
+      {promos.length > 0 && (
+        <section className="py-6">
+          <PromoBanner promotions={promos} />
+        </section>
+      )}
 
       {/* Преимущества */}
       <section className="py-16 bg-bg-secondary">

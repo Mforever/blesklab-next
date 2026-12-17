@@ -1,19 +1,26 @@
 // components/forms/ModalForm.tsx
 'use client';
 
-import { useState, useEffect, type FormEvent, type ChangeEvent } from 'react';
+import { useState, useEffect, useRef, type FormEvent, type ChangeEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMax } from '@/hooks/useMax';
 import { useYandexGoal } from '@/hooks/useYandexGoal';
 import { useRouter } from 'next/navigation';
+import type { ModalCeramicInfo } from '@/hooks/useModal';
+import { useSite } from '@/contexts/SiteContext';
+import { usePromotions } from '@/contexts/PromotionsContext';
 
 interface ModalFormProps {
   isOpen: boolean;
   onClose: () => void;
   serviceType?: 'polish' | 'ceramic' | 'ppf' | 'general';
   serviceName?: string;
+  packageName?: string;
   selectedZones?: string[];
   totalPrice?: number;
+  bonus?: string;
+  ceramic?: ModalCeramicInfo;
+  source?: string;
 }
 
 const SERVICE_LABELS: Record<string, string> = {
@@ -22,38 +29,71 @@ const SERVICE_LABELS: Record<string, string> = {
   ppf: 'Бронирование плёнкой',
 };
 
+const EMPTY_FORM = { name: '', phone: '+7', car: '', message: '', website: '' };
+
+function normalizePhoneInput(input: string): string {
+  let digits = input.replace(/\D/g, '');
+  if (!digits) return '+7';
+  if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+  else if (digits.startsWith('9')) digits = '7' + digits;
+  else if (!digits.startsWith('7')) digits = '7' + digits;
+  digits = digits.slice(0, 11);
+  return formatPhone(digits);
+}
+
+function formatPhone(digits: string): string {
+  if (!digits) return '+7';
+  let result = '+7';
+  if (digits.length > 1) result += ' ' + digits.slice(1, 4);
+  if (digits.length > 4) result += ' ' + digits.slice(4, 7);
+  if (digits.length > 7) result += ' ' + digits.slice(7, 9);
+  if (digits.length > 9) result += ' ' + digits.slice(9, 11);
+  return result;
+}
+
 export default function ModalForm({
   isOpen,
   onClose,
   serviceType = 'general',
   serviceName = 'услугу',
+  packageName,
   selectedZones = [],
   totalPrice = 0,
+  bonus,
+  ceramic,
+  source,
 }: ModalFormProps) {
   const router = useRouter();
+  const site = useSite();
   const { sendOrder } = useMax();
   const { sendGoal } = useYandexGoal();
+  const { promotions, getPromoForService, promoFromUrl } = usePromotions();
 
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '+7',
-    car: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
   const [phoneError, setPhoneError] = useState<string | null>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
 
   // Сброс формы при закрытии
   useEffect(() => {
     if (!isOpen) {
       const timer = setTimeout(() => {
-        setFormData({ name: '', phone: '+7', car: '', message: '' });
+        setFormData(EMPTY_FORM);
         setPhoneError(null);
         setSubmitStatus(null);
+        setIsSubmitting(false);
       }, 300);
       return () => clearTimeout(timer);
     }
+  }, [isOpen]);
+
+  // Фокус на первом поле при открытии
+  useEffect(() => {
+    if (!isOpen) return;
+    const frame = requestAnimationFrame(() => nameInputRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
   }, [isOpen]);
 
   // Блокировка скролла
@@ -77,31 +117,16 @@ export default function ModalForm({
     return () => window.removeEventListener('keydown', handleEsc);
   }, [isOpen, onClose]);
 
-  // Форматирование телефона
-  const formatPhone = (value: string): string => {
-    const digits = value.replace(/\D/g, '');
-    if (digits.length === 0) return '+7';
-    const d = digits.slice(0, 11);
-    let result = '+7';
-    if (d.length > 1) result += ' ' + d.slice(1, 4);
-    if (d.length > 4) result += ' ' + d.slice(4, 7);
-    if (d.length > 7) result += ' ' + d.slice(7, 9);
-    if (d.length > 9) result += ' ' + d.slice(9, 11);
-    return result;
-  };
+  // Очистка таймера закрытия
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   const handlePhoneChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const input = e.target.value;
-    const cleaned = input.replace(/[^\d+]/g, '');
-
-    if (!cleaned.startsWith('+7')) {
-      setFormData({ ...formData, phone: '+7' });
-      setPhoneError(null);
-      return;
-    }
-
-    const formatted = formatPhone(cleaned);
-    setFormData({ ...formData, phone: formatted });
+    const formatted = normalizePhoneInput(e.target.value);
+    setFormData((prev) => ({ ...prev, phone: formatted }));
 
     const digitsOnly = formatted.replace(/\D/g, '');
     if (digitsOnly.length === 11) {
@@ -125,28 +150,62 @@ export default function ModalForm({
     setIsSubmitting(true);
     setSubmitStatus(null);
 
-    const displayName = SERVICE_LABELS[serviceType] || serviceName;
+    const displayName =
+      serviceType !== 'general'
+        ? SERVICE_LABELS[serviceType] || serviceName
+        : serviceName;
+
+    const effectiveServiceName =
+      serviceName === 'услугу' && SERVICE_LABELS[serviceType]
+        ? SERVICE_LABELS[serviceType]
+        : displayName;
+
+    const promoService =
+      serviceType === 'polish' || serviceType === 'ceramic' || serviceType === 'ppf'
+        ? serviceType
+        : null;
+    const sourcePromo =
+      source && source.startsWith('promo_')
+        ? promotions.find((p) => p.slug === source.slice('promo_'.length)) || null
+        : null;
+    const codePromo = promoFromUrl
+      ? promotions.find(
+        (p) => p.slug === promoFromUrl || (p.promoCode && p.promoCode.toLowerCase() === promoFromUrl.toLowerCase())
+      ) || null
+      : null;
+    const servicePromo = promoService ? getPromoForService(promoService) : null;
+    const promo = sourcePromo || codePromo || servicePromo || (promoService ? null : promotions[0] || null);
 
     const success = await sendOrder({
-      name: formData.name,
+      name: formData.name.trim(),
       phone: formData.phone,
-      car: formData.car,
-      service: serviceType !== 'general' ? displayName : undefined,
-      message: formData.message || undefined,
+      car: formData.car.trim() || undefined,
+      service: effectiveServiceName,
+      message: formData.message.trim() || undefined,
+      source: source || 'site',
       selectedZones: selectedZones.length > 0 ? selectedZones.join(', ') : undefined,
       totalPrice: totalPrice > 0 ? totalPrice : undefined,
+      packageName: packageName || undefined,
+      bonus: bonus || undefined,
+      ceramicClass: ceramic?.className,
+      ceramicType: ceramic?.typeName,
+      ceramicPrice: ceramic?.price,
+      promotion: promo?.title || undefined,
+      promoCode: promoFromUrl || promo?.promoCode || undefined,
+      honeypot: formData.website || undefined,
     });
 
     if (success) {
       sendGoal('form_submit', {
         service_type: serviceType,
-        service_name: displayName,
+        service_name: effectiveServiceName,
         total_price: totalPrice,
         order_price: totalPrice,
         currency: 'RUB',
+        promo: promo?.slug || 'none',
       });
       setSubmitStatus('success');
-      setTimeout(() => onClose(), 2000);
+      closeTimerRef.current = setTimeout(() => onClose(), 2000);
     } else {
       setSubmitStatus('error');
     }
@@ -181,10 +240,15 @@ export default function ModalForm({
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
           >
-            <div className="bg-bg-element rounded-2xl w-full max-w-md pointer-events-auto shadow-2xl border border-white/5 overflow-hidden">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="order-modal-title"
+              className="bg-bg-element rounded-2xl w-full max-w-md pointer-events-auto shadow-2xl border border-white/5 overflow-hidden max-h-[95vh] overflow-y-auto"
+            >
               {/* Заголовок */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
-                <h2 className="text-lg font-semibold">{getTitle()}</h2>
+                <h2 id="order-modal-title" className="text-lg font-semibold">{getTitle()}</h2>
                 <button
                   onClick={onClose}
                   className="w-8 h-8 rounded-lg hover:bg-white/5 text-text-secondary hover:text-accent transition-colors flex items-center justify-center"
@@ -198,39 +262,80 @@ export default function ModalForm({
                 </button>
               </div>
 
-              {/* Выбранные зоны */}
-              {selectedZones.length > 0 && (
+              {/* Выбранные опции */}
+              {(selectedZones.length > 0 || packageName || ceramic?.price || bonus) && (
                 <div className="px-6 pt-4">
-                  <div className="bg-accent/5 rounded-lg p-3 border border-accent/10">
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-text-secondary">Выбрано зон:</span>
-                      <span className="text-accent font-medium">{selectedZones.length}</span>
-                    </div>
-                    <div className="flex items-center justify-between text-sm mt-1">
-                      <span className="text-text-secondary">Сумма:</span>
-                      <span className="text-accent font-medium">{totalPrice.toLocaleString()} ₽</span>
-                    </div>
+                  <div className="bg-accent/5 rounded-lg p-3 border border-accent/10 space-y-1 text-sm">
+                    {packageName && (
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-text-secondary">Пакет:</span>
+                        <span className="text-accent font-medium text-right">{packageName}</span>
+                      </div>
+                    )}
+                    {selectedZones.length > 0 && (
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-text-secondary">Выбрано зон:</span>
+                        <span className="text-accent font-medium">{selectedZones.length}</span>
+                      </div>
+                    )}
+                    {ceramic?.price ? (
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-text-secondary">Керамика:</span>
+                        <span className="text-accent font-medium text-right">
+                          {[ceramic.className, ceramic.typeName].filter(Boolean).join(', ')} — {ceramic.price.toLocaleString('ru-RU')} ₽
+                        </span>
+                      </div>
+                    ) : null}
+                    {totalPrice > 0 && (
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-text-secondary">Сумма:</span>
+                        <span className="text-accent font-medium">{totalPrice.toLocaleString('ru-RU')} ₽</span>
+                      </div>
+                    )}
+                    {bonus && <p className="text-accent text-xs">🎁 {bonus}</p>}
                   </div>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="p-6 space-y-4">
+              <form onSubmit={handleSubmit} className="p-6 space-y-4" noValidate>
+                {/* Honeypot для ботов */}
+                <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                  <label htmlFor="order-website">Сайт</label>
+                  <input
+                    id="order-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.website}
+                    onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  />
+                </div>
+
                 {/* Имя */}
                 <div>
+                  <label htmlFor="order-name" className="sr-only">Ваше имя</label>
                   <input
+                    ref={nameInputRef}
+                    id="order-name"
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Ваше имя *"
                     required
+                    maxLength={100}
+                    autoComplete="name"
                     className="w-full px-4 py-3 bg-bg-secondary rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 text-text-primary placeholder-text-secondary/50 text-sm transition-all"
                   />
                 </div>
 
                 {/* Телефон */}
                 <div>
+                  <label htmlFor="order-phone" className="sr-only">Телефон</label>
                   <input
+                    id="order-phone"
                     type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
                     value={formData.phone}
                     onChange={handlePhoneChange}
                     placeholder="+7 (___) ___-__-__"
@@ -242,27 +347,33 @@ export default function ModalForm({
                       }`}
                   />
                   {phoneError && formData.phone.length > 2 && (
-                    <p className="text-red-400/80 text-xs mt-1">{phoneError}</p>
+                    <p className="text-red-400/80 text-xs mt-1" role="alert">{phoneError}</p>
                   )}
                 </div>
 
                 {/* Авто */}
                 <div>
+                  <label htmlFor="order-car" className="sr-only">Марка и модель авто</label>
                   <input
+                    id="order-car"
                     type="text"
                     value={formData.car}
                     onChange={(e) => setFormData({ ...formData, car: e.target.value })}
                     placeholder="Марка и модель авто"
+                    maxLength={120}
                     className="w-full px-4 py-3 bg-bg-secondary rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 text-text-primary placeholder-text-secondary/50 text-sm transition-all"
                   />
                 </div>
 
                 {/* Сообщение */}
                 <div>
+                  <label htmlFor="order-message" className="sr-only">Комментарий</label>
                   <textarea
+                    id="order-message"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Ваш вопрос (необязательно)"
+                    maxLength={2000}
                     rows={2}
                     className="w-full px-4 py-3 bg-bg-secondary rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 text-text-primary placeholder-text-secondary/50 text-sm resize-none transition-all"
                   />
@@ -271,7 +382,7 @@ export default function ModalForm({
                 {/* Кнопка */}
                 <button
                   type="submit"
-                  disabled={isSubmitting || !formData.name || !isPhoneValid}
+                  disabled={isSubmitting || !formData.name.trim() || !isPhoneValid}
                   className="w-full py-3 bg-accent hover:bg-accent-hover text-bg-primary font-medium rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed text-sm"
                 >
                   {isSubmitting ? 'Отправка...' : 'Отправить'}
@@ -281,6 +392,7 @@ export default function ModalForm({
                 {submitStatus === 'success' && (
                   <motion.div
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                    role="status"
                     className="text-green-400 text-xs text-center p-2 bg-green-400/10 rounded-xl"
                   >
                     Заявка отправлена! Ответим в ближайшее время.
@@ -290,9 +402,10 @@ export default function ModalForm({
                 {submitStatus === 'error' && (
                   <motion.div
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                    role="alert"
                     className="text-red-400 text-xs text-center p-2 bg-red-400/10 rounded-xl"
                   >
-                    Ошибка. Позвоните нам: +7 (962) 055-58-58
+                    Ошибка отправки. Попробуйте ещё раз или позвоните нам: {site.phoneDisplay}
                   </motion.div>
                 )}
               </form>

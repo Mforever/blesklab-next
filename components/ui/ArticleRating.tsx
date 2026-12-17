@@ -1,55 +1,47 @@
-// components/ui/ArticleRating.tsx
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useSite } from '@/contexts/SiteContext';
 
 interface ArticleRatingProps {
   slug: string;
 }
 
 export default function ArticleRating({ slug }: ArticleRatingProps) {
+  const site = useSite();
   const [rating, setRating] = useState<'up' | 'down' | null>(null);
-  const [votes, setVotes] = useState({ up: 0, down: 0 });
 
   useEffect(() => {
-    const saved = localStorage.getItem(`article_rating_${slug}`);
-    if (saved) {
+    let cancelled = false;
+    const frame = requestAnimationFrame(() => {
+      if (cancelled) return;
       try {
-        const data = JSON.parse(saved);
-        setRating(data.userVote);
-        setVotes(data.votes);
+        const saved = localStorage.getItem(`article_rating_${slug}`);
+        if (saved) {
+          const data = JSON.parse(saved);
+          if (data.userVote === 'up' || data.userVote === 'down') {
+            setRating(data.userVote);
+          }
+        }
       } catch {
         // ignore
       }
-    } else {
-      setVotes({
-        up: Math.floor(Math.random() * 20) + 5,
-        down: Math.floor(Math.random() * 5),
-      });
-    }
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
   }, [slug]);
 
   const handleVote = (type: 'up' | 'down') => {
     if (rating === type) return;
-
-    const newVotes = { ...votes };
-
-    if (rating === 'up') newVotes.up--;
-    if (rating === 'down') newVotes.down--;
-
-    if (type === 'up') newVotes.up++;
-    if (type === 'down') newVotes.down++;
-
     setRating(type);
-    setVotes(newVotes);
-    localStorage.setItem(
-      `article_rating_${slug}`,
-      JSON.stringify({ userVote: type, votes: newVotes })
-    );
+    try {
+      localStorage.setItem(`article_rating_${slug}`, JSON.stringify({ userVote: type }));
+    } catch {
+      // ignore
+    }
   };
-
-  const total = votes.up + votes.down;
-  const percent = total > 0 ? Math.round((votes.up / total) * 100) : 0;
 
   return (
     <div className="mt-12 pt-8 border-t border-white/10">
@@ -57,41 +49,32 @@ export default function ArticleRating({ slug }: ArticleRatingProps) {
         <p className="text-text-secondary text-sm mb-3">Была ли статья полезна?</p>
         <div className="flex items-center justify-center gap-3">
           <button
+            type="button"
             onClick={() => handleVote('up')}
+            aria-pressed={rating === 'up'}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl transition-all text-sm border ${rating === 'up'
                 ? 'bg-accent/20 border-accent text-accent'
                 : 'bg-bg-element border-white/5 text-text-secondary hover:bg-accent/10 hover:text-accent'
               }`}
           >
             <span className="text-base">👍</span>
-            <span>Да ({votes.up})</span>
+            <span>Да</span>
           </button>
           <button
+            type="button"
             onClick={() => handleVote('down')}
+            aria-pressed={rating === 'down'}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl transition-all text-sm border ${rating === 'down'
                 ? 'bg-red-500/20 border-red-500 text-red-400'
                 : 'bg-bg-element border-white/5 text-text-secondary hover:bg-red-500/10 hover:text-red-400'
               }`}
           >
             <span className="text-base">👎</span>
-            <span>Нет ({votes.down})</span>
+            <span>Нет</span>
           </button>
         </div>
-
-        {total > 0 && (
-          <div className="mt-4 flex items-center justify-center gap-2 text-xs text-text-secondary/60">
-            <div className="flex items-center gap-1">
-              <div className="w-16 h-1.5 bg-bg-element rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-accent rounded-full transition-all"
-                  style={{ width: `${percent}%` }}
-                />
-              </div>
-              <span>{percent}% полезности</span>
-            </div>
-            <span>·</span>
-            <span>{total} оценок</span>
-          </div>
+        {rating && (
+          <p className="mt-3 text-xs text-text-secondary/60">Спасибо за оценку!</p>
         )}
       </div>
 
@@ -102,7 +85,7 @@ export default function ArticleRating({ slug }: ArticleRatingProps) {
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a
-            href="https://t.me/rudenko_ds"
+            href={site.telegram}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-2 bg-accent hover:bg-accent-hover text-bg-primary rounded-xl transition-all font-medium"

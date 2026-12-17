@@ -1,50 +1,54 @@
-// app/contacts/page.tsx
+﻿// app/contacts/page.tsx
 import Icon from '@/components/ui/Icon';
 import type { Metadata } from 'next';
+import { getSiteSettings } from '@/lib/content/repository';
 
 export const metadata: Metadata = {
-  title: 'Контакты детейлинг-студии в Омске — адрес, телефон, карта | Лаборатория блеска',
+  title: 'Контакты детейлинг-студии в Омске — адрес, телефон, карта',
   description:
-    'Контакты детейлинг-студии Лаборатория блеска в Омске. Адрес, телефон, Telegram, карта проезда. Работаем ежедневно с 10:00 до 20:00.',
+    'Контакты детейлинг-студии Лаборатория блеска в Омске. Адрес, телефон, Telegram, Instagram, карта проезда. Работаем ежедневно с 10:00 до 20:00.',
   alternates: {
     canonical: 'https://blesklab.ru/contacts',
   },
 };
 
-const contactCards = [
-  {
-    id: 'address',
-    icon: 'FaMapMarkerAlt',
-    title: 'Адрес',
-    lines: ['Омск, ул. Индустриальная, 5Б'],
-    note: 'Ежедневно 10:00–20:00',
-    noteSmall: 'по предварительной записи',
-  },
-  {
-    id: 'phone',
-    icon: 'FaPhoneAlt',
-    title: 'Телефон',
-    lines: ['+7 (962) 055-58-58'],
-    link: 'tel:+79620555858',
-    linkText: 'Позвонить',
-  },
-  {
-    id: 'telegram',
-    icon: 'FaTelegram',
-    title: 'Telegram',
-    lines: ['@rudenko_ds'],
-    link: 'https://t.me/rudenko_ds',
-    linkText: 'Написать',
-  },
-];
-
-const socialLinks = [
-  { name: 'Telegram', icon: 'FaTelegram', url: 'https://t.me/rudenko_ds' },
-  { name: 'VK Видео', icon: 'FaVk', url: 'https://vkvideo.ru/@labofgloss' },
-  { name: 'Instagram', icon: 'FaInstagram', url: 'https://instagram.com/labofgloss' },
-];
-
 export default function ContactsPage() {
+  const site = getSiteSettings();
+  const contactCards = [
+    {
+      id: 'address',
+      icon: 'FaMapMarkerAlt',
+      title: 'Адрес',
+      lines: [site.addressFull],
+      note: site.hoursShort,
+      noteSmall: 'по предварительной записи',
+    },
+    {
+      id: 'phone',
+      icon: 'FaPhoneAlt',
+      title: 'Телефон',
+      lines: [site.phoneDisplay],
+      link: `tel:${site.phoneRaw}`,
+      linkText: 'Позвонить',
+    },
+    {
+      id: 'telegram',
+      icon: 'FaTelegram',
+      title: 'Telegram',
+      lines: [site.telegramHandle],
+      link: site.telegram,
+      linkText: 'Написать',
+    },
+    {
+      id: 'instagram',
+      icon: 'FaInstagram',
+      title: 'Instagram',
+      lines: [site.instagramHandle],
+      link: site.instagram,
+      linkText: 'Открыть',
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-bg-primary pt-32 pb-20">
       <div className="container-custom">
@@ -52,12 +56,12 @@ export default function ContactsPage() {
           <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
             Свяжитесь с нами
           </span>
-<h1 className="text-4xl md:text-5xl font-bold mb-4">Контакты — детейлинг-студия в Омске</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Контакты — детейлинг-студия в Омске</h1>
           <div className="w-20 h-1 bg-accent mx-auto mb-6 rounded-full" />
         </div>
 
         {/* Карточки */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {contactCards.map((card) => (
             <div
               key={card.id}
@@ -97,7 +101,7 @@ export default function ContactsPage() {
             Мы в соцсетях
           </h3>
           <div className="flex justify-center gap-4">
-            {socialLinks.map((social) => (
+            {site.socials.map((social) => (
               <a
                 key={social.name}
                 href={social.url}
@@ -116,12 +120,12 @@ export default function ContactsPage() {
         <div className="bg-bg-element rounded-xl p-2 shadow-lg">
           <div className="aspect-[16/9] w-full rounded-lg overflow-hidden">
             <iframe
-              src="https://yandex.ru/map-widget/v1/?z=17&ol=biz&oid=224582731097"
+              src={`https://yandex.ru/map-widget/v1/?z=17&ol=biz&oid=${encodeURIComponent(site.yandexMapOrgId)}`}
               width="100%"
               height="100%"
               frameBorder="0"
               allowFullScreen
-              title="Лаборатория блеска на карте Омска"
+              title={`${site.name} на карте ${site.addressCity}`}
               loading="lazy"
               className="w-full h-full"
             />
@@ -131,3 +135,4 @@ export default function ContactsPage() {
     </div>
   );
 }
+

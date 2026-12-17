@@ -1,10 +1,10 @@
 // app/advice/page.tsx
-import { getAllArticles } from '@/lib/mdx';
+import { getAllArticles } from '@/lib/content/repository';
 import AdvicePageClient from './AdvicePageClient';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Советы по детейлингу в Омске | Лаборатория блеска',
+  title: 'Советы по детейлингу в Омске',
   description:
     'Полезные статьи от детейлинг-студии Лаборатория блеска в Омске. Узнайте, как сохранить автомобиль в идеальном состоянии.',
   openGraph: {

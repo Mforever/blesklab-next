@@ -1,16 +1,28 @@
-// lib/max.ts
 // Отправка сообщений через API мессенджера MAX.
-// Используем https.request с отключённой проверкой TLS именно для домена
-// platform-api2.max.ru (сертификат Russian Trusted Root CA не установлен на сервере).
+// Проверка TLS всегда включена. Если на сервере отсутствует корневой сертификат
+// Russian Trusted Root CA, укажите путь к нему в MAX_CA_CERT_PATH или NODE_EXTRA_CA_CERTS.
+import fs from 'fs';
 import https from 'https';
 
 const MAX_API_HOST = 'platform-api2.max.ru';
 const MAX_API_PATH = '/messages';
+const MAX_TIMEOUT_MS = 10_000;
 
 export interface MaxMessagePayload {
   text: string;
   notify?: boolean;
   format?: 'markdown' | 'html' | 'text';
+}
+
+function loadCaCertificate(): string | undefined {
+  const certPath = process.env.MAX_CA_CERT_PATH;
+  if (!certPath) return undefined;
+  try {
+    return fs.readFileSync(certPath, 'utf8');
+  } catch (error) {
+    console.error('[max] Не удалось прочитать MAX_CA_CERT_PATH:', certPath, error);
+    return undefined;
+  }
 }
 
 /**
@@ -27,10 +39,11 @@ export function sendMaxMessage(
     const body = JSON.stringify({
       text,
       notify: opts.notify ?? true,
-      format: opts.format ?? 'markdown',
+      format: opts.format ?? 'text',
     });
 
     const fullPath = `${MAX_API_PATH}?chat_id=${encodeURIComponent(chatId)}`;
+    const ca = loadCaCertificate();
 
     const req = https.request(
       {
@@ -42,7 +55,8 @@ export function sendMaxMessage(
           'Content-Type': 'application/json',
           'Content-Length': Buffer.byteLength(body, 'utf8'),
         },
-        rejectUnauthorized: false, // только для MAX (Russian Root CA отсутствует на сервере)
+        ...(ca ? { ca } : {}),
+        signal: AbortSignal.timeout(MAX_TIMEOUT_MS),
       },
       (res) => {
         let raw = '';
@@ -51,17 +65,33 @@ export function sendMaxMessage(
           raw += chunk;
         });
         res.on('end', () => {
+          const status = res.statusCode || 0;
+          if (status >= 300) {
+            console.error('[max] HTTP error:', status, raw.slice(0, 500));
+            resolve(null);
+            return;
+          }
           try {
-            const data = raw ? JSON.parse(raw) : null;
-            resolve(data && (res.statusCode || 0) < 300 ? data : null);
+            resolve(raw ? JSON.parse(raw) : { ok: true });
           } catch {
+            console.error('[max] Некорректный JSON ответа:', raw.slice(0, 200));
             resolve(null);
           }
         });
       }
     );
 
-    req.on('error', () => resolve(null));
+    req.on('timeout', () => {
+      console.error('[max] Таймаут запроса');
+      req.destroy();
+      resolve(null);
+    });
+
+    req.on('error', (error) => {
+      console.error('[max] Ошибка запроса:', error.message);
+      resolve(null);
+    });
+
     req.write(body);
     req.end();
   });

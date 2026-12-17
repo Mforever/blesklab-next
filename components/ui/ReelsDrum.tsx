@@ -1,4 +1,4 @@
-// components/ui/ReelsDrum.tsx
+﻿// components/ui/ReelsDrum.tsx
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
@@ -37,6 +37,15 @@ const DEFAULT_FAR_WIDTH = '14%';
 const DEFAULT_SIDE_BRIGHTNESS = 0.7;
 const VISIBLE_SLOTS = 5;
 
+function buildShuffleQueue(length: number, excludeIndex: number): number[] {
+  const indices = Array.from({ length }, (_, i) => i).filter((i) => i !== excludeIndex);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  return indices;
+}
+
 export default function ReelsDrum({
   reels,
   showStats = false,
@@ -55,34 +64,28 @@ export default function ReelsDrum({
   const [isPaused, setIsPaused] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  const [playQueue, setPlayQueue] = useState<number[]>([]);
+  const [playQueue, setPlayQueue] = useState<number[]>(() =>
+    buildShuffleQueue(reels.length, initialIndex)
+  );
   const [queueIdx, setQueueIdx] = useState(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { toggleLike, trackView, getLikes, getViews, isLiked } = useReelsStats();
 
   const shuffleQueue = useCallback(
-    (excludeIndex: number) => {
-      const indices = Array.from({ length: reels.length }, (_, i) => i).filter(
-        (i) => i !== excludeIndex
-      );
-      for (let i = indices.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [indices[i], indices[j]] = [indices[j], indices[i]];
-      }
-      return indices;
-    },
+    (excludeIndex: number) => buildShuffleQueue(reels.length, excludeIndex),
     [reels.length]
   );
+
+  const goToIndex = useCallback((newIndex: number) => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setCurrentIndex(newIndex);
+  }, []);
 
   useEffect(() => {
     const reel = reels[currentIndex];
     if (reel) trackView(reel.id);
   }, [currentIndex, reels, trackView]);
-
-  useEffect(() => {
-    setPlayQueue(shuffleQueue(initialIndex));
-  }, []);
 
   useEffect(() => {
     if (!autoPlay || isPaused) return;
@@ -106,12 +109,7 @@ export default function ReelsDrum({
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [currentIndex, queueIdx, playQueue, isPaused, autoPlay, reels]);
-
-  const goToIndex = (newIndex: number) => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setCurrentIndex(newIndex);
-  };
+  }, [currentIndex, queueIdx, playQueue, isPaused, autoPlay, reels, shuffleQueue, goToIndex]);
 
   const goTo = useCallback(
     (newIndex: number) => {
@@ -128,11 +126,11 @@ export default function ReelsDrum({
         setIsTransitioning(false);
       }, 300);
     },
-    [isTransitioning, reels.length]
+    [isTransitioning, reels.length, goToIndex]
   );
 
-  const goNext = () => goTo(currentIndex + 1);
-  const goPrev = () => goTo(currentIndex - 1);
+  const goNext = useCallback(() => goTo(currentIndex + 1), [goTo, currentIndex]);
+  const goPrev = useCallback(() => goTo(currentIndex - 1), [goTo, currentIndex]);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -189,7 +187,7 @@ export default function ReelsDrum({
 
   const sideSlots = Math.floor(VISIBLE_SLOTS / 2);
   const visibleIndices = Array.from({ length: VISIBLE_SLOTS }, (_, i) => {
-    let offset = i - sideSlots;
+    const offset = i - sideSlots;
     let index = currentIndex + offset;
     if (index < 0) index = reels.length + index;
     if (index >= reels.length) index = index - reels.length;

@@ -1,9 +1,9 @@
-// components/home/VideoReels.tsx
+﻿// components/home/VideoReels.tsx
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Icon from '@/components/ui/Icon';
-import reelsData from '@/data/reels.json';
+import type { ReelRecord } from '@/lib/content/schemas';
 
 interface Reel {
   id: string;
@@ -17,9 +17,18 @@ interface Reel {
   service?: string;
 }
 
-const reels = reelsData as Reel[];
-
-export default function VideoReels() {
+export default function VideoReels({ items }: { items: ReelRecord[] }) {
+  const reels: Reel[] = items.map((r) => ({
+    id: r.id,
+    title: r.title,
+    description: r.description,
+    videoUrl: r.videoUrl,
+    thumbnail: r.thumbnail?.src,
+    duration: r.duration,
+    views: r.views,
+    likes: r.likes,
+    service: r.service,
+  }));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMuted, setIsMuted] = useState(true);
   const [likedVideos, setLikedVideos] = useState<Record<string, boolean>>({});
@@ -27,10 +36,20 @@ export default function VideoReels() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('reels_likes');
-      if (saved) setLikedVideos(JSON.parse(saved));
-    } catch { }
+    let cancelled = false;
+    const frame = requestAnimationFrame(() => {
+      if (cancelled) return;
+      try {
+        const saved = localStorage.getItem('reels_likes');
+        if (saved) setLikedVideos(JSON.parse(saved));
+      } catch {
+        // ignore
+      }
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   const goTo = useCallback((index: number) => {
@@ -39,10 +58,10 @@ export default function VideoReels() {
     if (clamped < 0) clamped = reels.length - 1;
     if (clamped >= reels.length) clamped = 0;
     setCurrentIndex(clamped);
-  }, []);
+  }, [reels.length]);
 
-  const goNext = () => goTo(currentIndex + 1);
-  const goPrev = () => goTo(currentIndex - 1);
+  const goNext = useCallback(() => goTo(currentIndex + 1), [goTo, currentIndex]);
+  const goPrev = useCallback(() => goTo(currentIndex - 1), [goTo, currentIndex]);
 
   // Автопереключение
   useEffect(() => {
@@ -51,7 +70,7 @@ export default function VideoReels() {
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => goNext(), (reel.duration + 0.5) * 1000);
     return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [currentIndex, goNext]);
+  }, [currentIndex, goNext, reels]);
 
   // Центрирование активной карточки
   useEffect(() => {
@@ -252,3 +271,4 @@ export default function VideoReels() {
     </section>
   );
 }
+

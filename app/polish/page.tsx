@@ -1,9 +1,10 @@
 // app/polish/page.tsx
 import PolishPageClient from './PolishPageClient';
 import type { Metadata } from 'next';
+import { getBeforeAfterByService } from '@/lib/content/repository';
 
 export const metadata: Metadata = {
-  title: 'Полировка кузова в Омске — цены от 12 000 ₽ | Лаборатория блеска',
+  title: 'Полировка кузова в Омске — цены от 12 000 ₽',
   description:
     'Профессиональная полировка кузова в Омске. Удаление царапин, голограмм и паутины. Цены от 12 000 ₽, работаем с 2012 года, гарантия качества.',
   openGraph: {
@@ -17,5 +18,6 @@ export const metadata: Metadata = {
 };
 
 export default function PolishPage() {
-  return <PolishPageClient />;
+  const beforeAfter = getBeforeAfterByService('polish');
+  return <PolishPageClient beforeAfterItems={beforeAfter} />;
 }

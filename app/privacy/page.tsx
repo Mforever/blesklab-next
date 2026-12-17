@@ -1,5 +1,6 @@
 // app/privacy/page.tsx
 import type { Metadata } from 'next';
+import { getSiteSettings } from '@/lib/content/repository';
 
 export const metadata: Metadata = {
   title: 'Политика конфиденциальности',
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
+  const site = getSiteSettings();
+
   return (
     <div className="min-h-screen bg-bg-primary pt-32 pb-20">
       <div className="container-custom max-w-4xl">
@@ -77,18 +80,21 @@ export default function PrivacyPage() {
               4. Контакты
             </h2>
             <p className="text-text-secondary mb-2">
-              <strong>Индивидуальный предприниматель:</strong> Руденко Дмитрий Сергеевич
+              <strong>Индивидуальный предприниматель:</strong> {site.legalName}
+            </p>
+            <p className="text-text-secondary mb-2">
+              <strong>Адрес:</strong> {site.addressFull}
             </p>
             <p className="text-text-secondary mb-2">
               <strong>Телефон:</strong>{' '}
-              <a href="tel:+79620555858" className="text-accent hover:underline">
-                +7 (962) 055-58-58
+              <a href={`tel:${site.phoneRaw}`} className="text-accent hover:underline">
+                {site.phoneDisplay}
               </a>
             </p>
             <p className="text-text-secondary">
               <strong>Email:</strong>{' '}
-              <a href="mailto:mforever040@gmail.com" className="text-accent hover:underline">
-                mforever040@gmail.com
+              <a href={`mailto:${site.email}`} className="text-accent hover:underline">
+                {site.email}
               </a>
             </p>
           </section>

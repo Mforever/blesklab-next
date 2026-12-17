@@ -1,30 +1,11 @@
 // app/gallery/[slug]/page.tsx
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import projectsData from '@/data/gallery/projects.json';
+import { getAllProjects, getProjectBySlug } from '@/lib/content/repository';
 import { ProjectPageClient } from './ProjectPageClient';
 
-interface Photo {
-  src: string;
-  alt: string;
-  caption: string;
-}
-
-interface Project {
-  slug: string;
-  title: string;
-  description: string;
-  cover: string;
-  photos: Photo[];
-  video?: string;
-  services: string[];
-  date: string;
-}
-
-const projects = projectsData as Project[];
-
 export async function generateStaticParams() {
-  return projects.map((project) => ({
+  return getAllProjects().map((project) => ({
     slug: project.slug,
   }));
 }
@@ -35,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = getProjectBySlug(slug);
 
   if (!project) {
     return { title: 'Проект не найден' };
@@ -50,7 +31,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${project.title} | Лаборатория блеска`,
       description: project.description,
-      images: [{ url: project.cover, width: 1200, height: 900 }],
+      images: [{ url: project.cover.src, width: 1200, height: 900, alt: project.cover.alt || project.title }],
     },
   };
 }
@@ -61,11 +42,22 @@ export default async function ProjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = getProjectBySlug(slug);
 
   if (!project) {
     notFound();
   }
 
-  return <ProjectPageClient project={project} />;
+  const allProjects = getAllProjects();
+  const currentIndex = allProjects.findIndex((p) => p.slug === project.slug);
+  const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null;
+  const nextProject = currentIndex >= 0 && currentIndex < allProjects.length - 1 ? allProjects[currentIndex + 1] : null;
+
+  return (
+    <ProjectPageClient
+      project={project}
+      prevSlug={prevProject?.slug ?? null}
+      nextSlug={nextProject?.slug ?? null}
+    />
+  );
 }

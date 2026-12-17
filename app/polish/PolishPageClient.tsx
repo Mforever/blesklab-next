@@ -3,19 +3,14 @@
 
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { useState } from 'react';
-import Image from 'next/image';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import { useModalContext } from '@/contexts/ModalContext';
-import polishPrices from '@/data/prices/polish.json';
+import { useSite } from '@/contexts/SiteContext';
+import { usePromotions } from '@/contexts/PromotionsContext';
 import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider';
-
-const beforeAfterExamples = [
-  { id: 1, title: 'BMW X5', before: '/images/before-after/polish-1/before.jpg', after: '/images/before-after/polish-1/after.jpg' },
-  { id: 2, title: 'Mercedes E-Class', before: '/images/before-after/polish-2/before.jpg', after: '/images/before-after/polish-2/after.jpg' },
-  { id: 3, title: 'Audi Q7', before: '/images/before-after/polish-3/before.jpg', after: '/images/before-after/polish-3/after.jpg' },
-];
+import PromoBanner from '@/components/promo/PromoBanner';
+import type { BeforeAfterItem } from '@/lib/content/schemas';
 
 const benefits = [
   {
@@ -48,19 +43,6 @@ const steps = [
   { number: '05', title: 'Контроль качества', description: 'Проверяем результат под разными углами освещения' },
 ];
 
-const prices = [
-  ...polishPrices.classes.map((cls) => ({
-    car: cls.name,
-    price: `от ${cls.price.toLocaleString()} ₽`,
-    examples: cls.examples,
-  })),
-  ...polishPrices.additional.map((add) => ({
-    car: add.name,
-    price: `${add.price.toLocaleString()} ₽`,
-    description: add.description,
-  })),
-];
-
 const faqs = [
   {
     question: 'Сколько держится эффект после полировки?',
@@ -84,18 +66,33 @@ const faqs = [
   },
 ];
 
-export default function PolishPageClient() {
+export default function PolishPageClient({ beforeAfterItems }: { beforeAfterItems: BeforeAfterItem[] }) {
   const router = useRouter();
   const { openModal } = useModalContext();
-  const [activeTab, setActiveTab] = useState<'before' | 'after'>('after');
-  const [selectedExample, setSelectedExample] = useState(0);
+  const site = useSite();
+  const { promotions } = usePromotions();
+  const polishPrices = site.prices.polish;
+  const promos = promotions.filter((p) => p.services.includes('all') || p.services.includes('polish'));
+
+  const prices = [
+    ...polishPrices.classes.map((cls) => ({
+      car: cls.name,
+      price: `от ${cls.price.toLocaleString('ru-RU')} ₽`,
+      examples: cls.examples,
+    })),
+    ...polishPrices.additional.map((add) => ({
+      car: add.name,
+      price: `${add.price.toLocaleString('ru-RU')} ₽`,
+      description: add.description,
+    })),
+  ];
 
   const handleBooking = () => {
-    openModal({ serviceType: 'polish', serviceName: 'Полировку кузова' });
+    openModal({ serviceType: 'polish', serviceName: 'Полировку кузова', source: 'polish_page' });
   };
 
   const handlePolishAndCeramic = () => {
-    openModal({ serviceType: 'ceramic', serviceName: 'Полировку + Керамику' });
+    openModal({ serviceType: 'ceramic', serviceName: 'Полировку + Керамику', source: 'polish_page' });
   };
 
   return (
@@ -117,7 +114,7 @@ export default function PolishPageClient() {
             </div>
             <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-black">
               <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=...&autoplay=1&loop=1&mute=1&rel=0&showinfo=0"
+                src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4&autoplay=1&loop=1&mute=1&rel=0&showinfo=0"
                 className="absolute top-0 left-0 w-full h-full"
                 allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
                 frameBorder="0"
@@ -127,6 +124,12 @@ export default function PolishPageClient() {
           </div>
         </div>
       </section>
+
+      {promos.length > 0 && (
+        <section className="py-6">
+          <PromoBanner promotions={promos} />
+        </section>
+      )}
 
       {/* Преимущества */}
       <section className="py-16 bg-bg-secondary">
@@ -164,7 +167,7 @@ export default function PolishPageClient() {
             <h2 className="text-3xl md:text-4xl font-bold mb-4">До / После</h2>
             <p className="text-text-secondary max-w-2xl mx-auto">Посмотрите на реальные примеры наших работ</p>
           </div>
-          <BeforeAfterSlider items={beforeAfterExamples} />
+          {beforeAfterItems.length > 0 && <BeforeAfterSlider items={beforeAfterItems} />}
         </div>
       </section>
 

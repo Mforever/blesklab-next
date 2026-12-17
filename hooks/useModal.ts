@@ -1,13 +1,23 @@
-// hooks/useModal.ts
 'use client';
 
 import { useState, useCallback } from 'react';
 
+export interface ModalCeramicInfo {
+  className?: string;
+  typeName?: string;
+  price?: number;
+  discount?: number;
+}
+
 export interface ModalOptions {
   serviceType?: 'polish' | 'ceramic' | 'ppf' | 'general';
   serviceName?: string;
+  packageName?: string;
   selectedZones?: string[];
   totalPrice?: number;
+  bonus?: string;
+  ceramic?: ModalCeramicInfo;
+  source?: string;
 }
 
 export function useModal() {

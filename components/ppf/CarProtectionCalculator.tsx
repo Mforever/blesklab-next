@@ -1,13 +1,12 @@
 // components/ppf/CarProtectionCalculator.tsx
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import Icon from '@/components/ui/Icon';
 import { useModalContext } from '@/contexts/ModalContext';
-import zonesData from '@/data/ppf-zones.json';
-import packagesData from '@/data/ppf-packages.json';
-import ceramicPrices from '@/data/prices/ceramic.json';
-import ppfPrices from '@/data/prices/ppf.json';
+import { useSite } from '@/contexts/SiteContext';
+import { usePromotions } from '@/contexts/PromotionsContext';
+import { applyPromotionToPrice, formatPromoDiscount } from '@/lib/content/promotions';
 
 interface CarZone {
   id: string;
@@ -27,28 +26,29 @@ interface Package {
   bonus?: string;
 }
 
-const CAR_ZONES: CarZone[] = zonesData;
-const PACKAGES: Package[] = packagesData;
-
-const CATEGORY_LABELS: Record<string, string> = {
-  front: 'Передняя часть',
-  roof: 'Крыша',
-  sides: 'Боковые элементы',
-  rear: 'Задняя часть',
-  full: 'Полное бронирование',
-};
-
 interface CarProtectionCalculatorProps {
   onSelectionChange?: (selectedZones: string[], totalPrice: number, bonus?: string) => void;
 }
 
 export default function CarProtectionCalculator({ onSelectionChange }: CarProtectionCalculatorProps) {
   const { openModal } = useModalContext();
+  const site = useSite();
+  const { promotions } = usePromotions();
+  const ppfPrices = site.prices.ppf;
+  const ceramicPrices = site.prices.ceramic;
+
+  const CAR_ZONES: CarZone[] = useMemo(() => ppfPrices.zones, [ppfPrices.zones]);
+  const PACKAGES: Package[] = useMemo(
+    () => ppfPrices.packages.map((pkg) => ({ ...pkg, description: pkg.description || '' })),
+    [ppfPrices.packages]
+  );
+  const CATEGORY_LABELS = ppfPrices.categories || {};
+
   const [selectedZones, setSelectedZones] = useState<Set<string>>(new Set());
   const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'packages' | 'zones'>('packages');
   const [addCeramic, setAddCeramic] = useState(false);
-  const [ceramicClass, setCeramicClass] = useState<'sedan' | 'business' | 'suv'>('sedan');
+  const [ceramicClassId, setCeramicClassId] = useState(ceramicPrices.classes[0]?.id || 'sedan');
   const [ceramicType, setCeramicType] = useState<'base' | 'premium'>('base');
 
   const selectPackage = (packageId: string) => {
@@ -68,7 +68,11 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
     setSelectedPackage(null);
     setSelectedZones((prev) => {
       const next = new Set(prev);
-      next.has(zoneId) ? next.delete(zoneId) : next.add(zoneId);
+      if (next.has(zoneId)) {
+        next.delete(zoneId);
+      } else {
+        next.add(zoneId);
+      }
       return next;
     });
   };
@@ -90,12 +94,12 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
     const count = selectedZones.size;
     const discountTier = ppfPrices.discounts
       .slice()
-      .reverse()
+      .sort((a, b) => b.zones - a.zones)
       .find((d) => count >= d.zones);
     const discount = discountTier?.percent || 0;
 
     return Math.round(sum * (1 - discount / 100));
-  }, [selectedPackage, selectedZones]);
+  }, [selectedPackage, selectedZones, PACKAGES, CAR_ZONES, ppfPrices.discounts]);
 
   const totalPrice = calculatePrice();
 
@@ -108,42 +112,37 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
     const count = selectedZones.size;
     const discountTier = ppfPrices.discounts
       .slice()
-      .reverse()
+      .sort((a, b) => b.zones - a.zones)
       .find((d) => count >= d.zones);
     return discountTier?.percent || 0;
-  }, [selectedPackage, selectedZones]);
+  }, [selectedPackage, selectedZones, PACKAGES, ppfPrices.discounts]);
 
   const ceramicDiscount = getCeramicDiscount();
 
-  const ceramicBasePrice =
-    ceramicClass === 'sedan'
-      ? ceramicType === 'base'
-        ? ceramicPrices.classes[0].base
-        : ceramicPrices.classes[0].premium
-      : ceramicClass === 'business'
-        ? ceramicType === 'base'
-          ? ceramicPrices.classes[1].base
-          : ceramicPrices.classes[1].premium
-        : ceramicType === 'base'
-          ? ceramicPrices.classes[2].base
-          : ceramicPrices.classes[2].premium;
+  const ceramicClass = ceramicPrices.classes.find((c) => c.id === ceramicClassId) || ceramicPrices.classes[0];
+  const ceramicBasePrice = ceramicClass ? ceramicClass[ceramicType] : 0;
+  const ceramicPrice = addCeramic ? Math.round(ceramicBasePrice * (1 - ceramicDiscount / 100)) : 0;
+  const baseTotal = totalPrice + ceramicPrice;
 
-  const ceramicPrice = addCeramic
-    ? Math.round(ceramicBasePrice * (1 - ceramicDiscount / 100))
-    : 0;
-  const grandTotal = totalPrice + ceramicPrice;
+  const promoResult = applyPromotionToPrice(baseTotal, promotions);
+  const grandTotal = promoResult.finalPrice;
+  const promoDiscount = promoResult.discountAmount;
+  const activePromo = promoResult.promotion;
 
   const isFullBody = selectedPackage
     ? PACKAGES.find((p) => p.id === selectedPackage)?.id === 'full_body'
     : selectedZones.has('full_body');
 
-  const getCurrentBonus = (): string | undefined => {
+  const selectedZonesList = Array.from(selectedZones);
+  const selectedPackageData = selectedPackage ? PACKAGES.find((p) => p.id === selectedPackage) : null;
+
+  const getCurrentBonus = useCallback((): string | undefined => {
     if (selectedPackage) {
       const pkg = PACKAGES.find((p) => p.id === selectedPackage);
       if (pkg?.bonus) return pkg.bonus;
     }
-    return undefined;
-  };
+    return selectedPackageData?.bonus;
+  }, [selectedPackage, PACKAGES, selectedPackageData]);
 
   useEffect(() => {
     onSelectionChange?.(
@@ -153,13 +152,10 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
       grandTotal,
       getCurrentBonus()
     );
-  }, [selectedZones, grandTotal, selectedPackage, addCeramic, ceramicClass, ceramicType]);
+  }, [selectedZones, grandTotal, selectedPackage, addCeramic, ceramicClassId, ceramicType, onSelectionChange, PACKAGES, getCurrentBonus]);
 
   const getZoneName = (zoneId: string) => CAR_ZONES.find((z) => z.id === zoneId)?.name || zoneId;
-  const getZonePrice = (zoneId: string) => CAR_ZONES.find((z) => z.id === zoneId)?.price || 0;
 
-  const selectedZonesList = Array.from(selectedZones);
-  const selectedPackageData = selectedPackage ? PACKAGES.find((p) => p.id === selectedPackage) : null;
   const hasSelection = selectedZonesList.length > 0 || !!selectedPackageData;
 
   const getPackageSavings = () => {
@@ -182,7 +178,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
     const count = selectedZones.size;
     const discountTier = ppfPrices.discounts
       .slice()
-      .reverse()
+      .sort((a, b) => b.zones - a.zones)
       .find((d) => count >= d.zones);
     const percent = discountTier?.percent || 0;
     if (percent === 0) return null;
@@ -201,8 +197,20 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
   const handleOrderClick = () => {
     openModal({
       serviceType: 'ppf',
+      serviceName: 'Бронирование плёнкой',
+      packageName: selectedPackageData?.name,
       selectedZones: selectedPackage ? selectedPackageData?.zones || [] : selectedZonesList,
       totalPrice: grandTotal,
+      bonus: getCurrentBonus(),
+      ceramic: addCeramic && ceramicClass
+        ? {
+          className: ceramicClass.name,
+          typeName: ceramicPrices.types.find((t) => t.id === ceramicType)?.name,
+          price: ceramicPrice,
+          discount: ceramicDiscount,
+        }
+        : undefined,
+      source: 'ppf_calculator',
     });
   };
 
@@ -211,17 +219,17 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
       {/* Вкладки */}
       <div className="flex gap-2 bg-bg-element rounded-xl p-1 w-fit mx-auto mb-8">
         <button
+          type="button"
           onClick={() => setActiveTab('packages')}
-          className={`px-6 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'packages' ? 'bg-accent text-bg-primary' : 'text-text-secondary hover:text-accent'
-            }`}
+          className={`px-6 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'packages' ? 'bg-accent text-bg-primary' : 'text-text-secondary hover:text-accent'}`}
         >
           <Icon name="FaBox" className="w-3.5 h-3.5 inline mr-2" />
           Готовые пакеты
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab('zones')}
-          className={`px-6 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'zones' ? 'bg-accent text-bg-primary' : 'text-text-secondary hover:text-accent'
-            }`}
+          className={`px-6 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'zones' ? 'bg-accent text-bg-primary' : 'text-text-secondary hover:text-accent'}`}
         >
           <Icon name="FaList" className="w-3.5 h-3.5 inline mr-2" />
           Собрать самому
@@ -239,18 +247,18 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
 
                 return (
                   <button
+                    type="button"
                     key={pkg.id}
                     onClick={() => selectPackage(pkg.id)}
                     className={`w-full text-left p-4 rounded-xl transition-all ${isSelected
-                        ? 'bg-accent/20 border-2 border-accent'
-                        : 'bg-bg-element border border-white/10 hover:bg-accent/10'
+                      ? 'bg-accent/20 border-2 border-accent'
+                      : 'bg-bg-element border border-white/10 hover:bg-accent/10'
                       }`}
                   >
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <div className="flex items-center gap-3">
                         <div
-                          className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isSelected ? 'bg-accent text-bg-primary' : 'bg-accent/20 text-accent'
-                            }`}
+                          className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isSelected ? 'bg-accent text-bg-primary' : 'bg-accent/20 text-accent'}`}
                         >
                           <Icon name="FaShieldAlt" className="text-sm" />
                         </div>
@@ -269,11 +277,11 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                       <div className="text-right shrink-0">
                         {pkg.discount > 0 && (
                           <div className="text-text-secondary/50 line-through text-xs">
-                            {pkg.price.toLocaleString()} ₽
+                            {pkg.price.toLocaleString('ru-RU')} ₽
                           </div>
                         )}
                         <div className="text-accent font-bold">
-                          {discounted.toLocaleString()} ₽
+                          {discounted.toLocaleString('ru-RU')} ₽
                         </div>
                         {pkg.discount > 0 && (
                           <div className="text-green-400 text-[10px]">–{pkg.discount}%</div>
@@ -286,7 +294,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
             </div>
           ) : (
             <div className="space-y-4">
-              {['front', 'roof', 'sides', 'rear', 'full'].map((category) => {
+              {Object.keys(CATEGORY_LABELS).map((category) => {
                 const categoryZones = CAR_ZONES.filter((z) => z.category === category);
                 if (categoryZones.length === 0) return null;
 
@@ -298,16 +306,17 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {categoryZones.map((zone) => (
                         <button
+                          type="button"
                           key={zone.id}
                           onClick={() => toggleZone(zone.id)}
                           className={`flex justify-between items-center p-3 rounded-xl transition-all text-left ${selectedZones.has(zone.id)
-                              ? 'bg-accent/20 border border-accent'
-                              : 'bg-bg-element border border-white/10 hover:bg-accent/10'
+                            ? 'bg-accent/20 border border-accent'
+                            : 'bg-bg-element border border-white/10 hover:bg-accent/10'
                             }`}
                         >
                           <span className="text-sm pr-2">{zone.name}</span>
                           <span className="text-accent font-semibold text-sm shrink-0">
-                            {zone.price.toLocaleString()} ₽
+                            {zone.price.toLocaleString('ru-RU')} ₽
                           </span>
                         </button>
                       ))}
@@ -348,8 +357,10 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                   </div>
                   {selectedPackageData && (
                     <button
+                      type="button"
                       onClick={() => setSelectedPackage(null)}
                       className="text-text-secondary/50 hover:text-accent shrink-0 ml-2"
+                      aria-label="Сбросить пакет"
                     >
                       <Icon name="FaTimes" className="w-3.5 h-3.5" />
                     </button>
@@ -382,35 +393,21 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                     <div className="flex justify-between text-xs">
                       <span className="text-text-secondary">Без скидки:</span>
                       <span className="text-text-secondary/50 line-through">
-                        {packageSavings
-                          ? packageSavings.original.toLocaleString()
-                          : manualDiscount!.original.toLocaleString()}{' '}
-                        ₽
+                        {(packageSavings ? packageSavings.original : manualDiscount!.original).toLocaleString('ru-RU')} ₽
                       </span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-text-secondary">Со скидкой:</span>
                       <span className="text-accent font-bold text-lg">
-                        {packageSavings
-                          ? packageSavings.discounted.toLocaleString()
-                          : manualDiscount!.discounted.toLocaleString()}{' '}
-                        ₽
+                        {(packageSavings ? packageSavings.discounted : manualDiscount!.discounted).toLocaleString('ru-RU')} ₽
                       </span>
                     </div>
                     <div className="flex justify-between text-xs">
                       <span className="text-green-400">
-                        Скидка{' '}
-                        {packageSavings
-                          ? packageSavings.percent
-                          : manualDiscount!.percent}
-                        %
+                        Скидка {packageSavings ? packageSavings.percent : manualDiscount!.percent}%
                       </span>
                       <span className="text-green-400 font-medium">
-                        Экономия{' '}
-                        {packageSavings
-                          ? packageSavings.savings.toLocaleString()
-                          : manualDiscount!.savings.toLocaleString()}{' '}
-                        ₽
+                        Экономия {(packageSavings ? packageSavings.savings : manualDiscount!.savings).toLocaleString('ru-RU')} ₽
                       </span>
                     </div>
                   </div>
@@ -448,11 +445,12 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                         <div className="space-y-1.5">
                           {ceramicPrices.classes.map((cls) => (
                             <button
+                              type="button"
                               key={cls.id}
-                              onClick={() => setCeramicClass(cls.id as 'sedan' | 'business' | 'suv')}
-                              className={`w-full text-left text-xs px-3 py-2 rounded-lg transition-all ${ceramicClass === cls.id
-                                  ? 'bg-accent/20 text-accent'
-                                  : 'bg-bg-element text-text-secondary hover:text-accent'
+                              onClick={() => setCeramicClassId(cls.id)}
+                              className={`w-full text-left text-xs px-3 py-2 rounded-lg transition-all ${ceramicClassId === cls.id
+                                ? 'bg-accent/20 text-accent'
+                                : 'bg-bg-element text-text-secondary hover:text-accent'
                                 }`}
                             >
                               <span>{cls.name}</span>
@@ -469,11 +467,12 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                         <div className="grid grid-cols-2 gap-2">
                           {ceramicPrices.types.map((type) => (
                             <button
+                              type="button"
                               key={type.id}
                               onClick={() => setCeramicType(type.id as 'base' | 'premium')}
                               className={`text-center text-xs px-3 py-2 rounded-lg transition-all ${ceramicType === type.id
-                                  ? 'bg-accent/20 text-accent'
-                                  : 'bg-bg-element text-text-secondary hover:text-accent'
+                                ? 'bg-accent/20 text-accent'
+                                : 'bg-bg-element text-text-secondary hover:text-accent'
                                 }`}
                             >
                               <div className="font-medium">{type.name}</div>
@@ -501,11 +500,11 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                         <div className="text-right">
                           {ceramicDiscount > 0 && (
                             <div className="text-text-secondary/50 line-through text-[10px]">
-                              {ceramicBasePrice.toLocaleString()} ₽
+                              {ceramicBasePrice.toLocaleString('ru-RU')} ₽
                             </div>
                           )}
                           <span className="text-accent font-bold">
-                            {ceramicPrice.toLocaleString()} ₽
+                            {ceramicPrice.toLocaleString('ru-RU')} ₽
                           </span>
                         </div>
                       </div>
@@ -517,24 +516,45 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                 </div>
               )}
 
+              {/* Акция */}
+              {activePromo && (
+                <div className="p-3 rounded-lg bg-accent/10 border border-accent/20 text-xs">
+                  <p className="text-accent font-medium">{activePromo.title}</p>
+                  {promoDiscount > 0 ? (
+                    <p className="text-green-400 mt-0.5">
+                      Скидка по акции: –{promoDiscount.toLocaleString('ru-RU')} ₽
+                      {formatPromoDiscount(activePromo) ? ` (${formatPromoDiscount(activePromo)})` : ''}
+                    </p>
+                  ) : (
+                    <p className="text-text-secondary mt-0.5">Условия акции уточняйте при записи</p>
+                  )}
+                </div>
+              )}
+
               {/* Итого */}
               <div className="pt-4 border-t border-white/10 space-y-2">
                 {ceramicPrice > 0 && (
                   <>
                     <div className="flex justify-between text-xs">
                       <span className="text-text-secondary">Бронирование:</span>
-                      <span className="text-accent">{totalPrice.toLocaleString()} ₽</span>
+                      <span className="text-accent">{totalPrice.toLocaleString('ru-RU')} ₽</span>
                     </div>
                     <div className="flex justify-between text-xs">
                       <span className="text-text-secondary">Керамика:</span>
-                      <span className="text-accent">+{ceramicPrice.toLocaleString()} ₽</span>
+                      <span className="text-accent">+{ceramicPrice.toLocaleString('ru-RU')} ₽</span>
                     </div>
                   </>
+                )}
+                {promoDiscount > 0 && (
+                  <div className="flex justify-between text-xs">
+                    <span className="text-text-secondary">Акция:</span>
+                    <span className="text-green-400">–{promoDiscount.toLocaleString('ru-RU')} ₽</span>
+                  </div>
                 )}
                 <div className="flex justify-between items-center">
                   <span className="text-text-secondary font-medium">Итого:</span>
                   <span className="text-2xl font-bold text-accent">
-                    {grandTotal.toLocaleString()} ₽
+                    {grandTotal.toLocaleString('ru-RU')} ₽
                   </span>
                 </div>
                 {getCurrentBonus() && (
@@ -544,6 +564,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                 )}
 
                 <button
+                  type="button"
                   onClick={handleOrderClick}
                   className="w-full py-3 bg-accent hover:bg-accent-hover text-bg-primary rounded-xl transition-all font-medium mt-2"
                 >
@@ -555,8 +576,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
 
           <div className="mt-4 p-3 bg-accent/5 rounded-lg text-text-secondary/60 text-xs flex items-start gap-2">
             <Icon name="FaInfoCircle" className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-            Цены ориентировочные. Точная стоимость после осмотра автомобиля.{' '}
-            {ppfPrices.note}.
+            Цены ориентировочные. Точная стоимость после осмотра автомобиля. {ppfPrices.note}.
           </div>
         </div>
       </div>

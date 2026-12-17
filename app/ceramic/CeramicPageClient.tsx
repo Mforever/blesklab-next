@@ -7,7 +7,9 @@ import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import { useModalContext } from '@/contexts/ModalContext';
-import ceramicPrices from '@/data/prices/ceramic.json';
+import { useSite } from '@/contexts/SiteContext';
+import { usePromotions } from '@/contexts/PromotionsContext';
+import PromoBanner from '@/components/promo/PromoBanner';
 
 const videoItems = [
   {
@@ -73,6 +75,10 @@ const steps = [
 export default function CeramicPageClient() {
   const router = useRouter();
   const { openModal } = useModalContext();
+  const site = useSite();
+  const { promotions } = usePromotions();
+  const ceramicPrices = site.prices.ceramic;
+  const promos = promotions.filter((p) => p.services.includes('all') || p.services.includes('ceramic'));
 
   const handleBooking = (type?: 'base' | 'premium') => {
     openModal({
@@ -83,6 +89,7 @@ export default function CeramicPageClient() {
           : type === 'premium'
             ? 'Керамика с обслуживанием'
             : 'Керамическое покрытие',
+      source: 'ceramic_page',
     });
   };
 
@@ -90,6 +97,7 @@ export default function CeramicPageClient() {
     openModal({
       serviceType: 'ceramic',
       serviceName: 'Керамическое покрытие + бронирование ручек в подарок',
+      source: 'ceramic_page',
     });
   };
 
@@ -122,6 +130,12 @@ export default function CeramicPageClient() {
           </div>
         </div>
       </section>
+
+      {promos.length > 0 && (
+        <section className="py-6">
+          <PromoBanner promotions={promos} />
+        </section>
+      )}
 
       {/* Преимущества */}
       <section className="py-16 bg-bg-secondary">
@@ -301,13 +315,13 @@ export default function CeramicPageClient() {
               </p>
               <div className="pt-3 border-t border-accent/20">
                 <p className="text-text-secondary/60 text-xs mb-1">Затраты за 3 года</p>
-                <p className="text-accent text-lg font-bold">≈ {ceramicPrices.classes[0].base.toLocaleString()} – {ceramicPrices.classes[2].premium.toLocaleString()} ₽</p>
+                <p className="text-accent text-lg font-bold">≈ {(ceramicPrices.classes[0]?.base ?? 0).toLocaleString('ru-RU')} – {(ceramicPrices.classes[ceramicPrices.classes.length - 1]?.premium ?? 0).toLocaleString('ru-RU')} ₽</p>
               </div>
             </div>
           </div>
           <div className="text-center">
             <button
-              onClick={() => openModal({ serviceType: 'ceramic', serviceName: 'Полировку + Керамику' })}
+              onClick={() => openModal({ serviceType: 'ceramic', serviceName: 'Полировку + Керамику', source: 'ceramic_page' })}
               className="px-6 py-3 bg-accent hover:bg-accent-hover text-bg-primary rounded-xl transition-all font-medium"
             >
               Хочу полировку + керамику
@@ -330,7 +344,7 @@ export default function CeramicPageClient() {
                 <span className="bg-accent/20 text-accent text-xs px-3 py-1 rounded-full">Hendlex FC8</span>
               </div>
               <p className="text-text-secondary text-sm mb-4">Однократное нанесение профессиональной нанокерамики</p>
-              <div className="text-3xl font-bold text-accent mb-6">от {ceramicPrices.classes[0].base.toLocaleString()} ₽</div>
+              <div className="text-3xl font-bold text-accent mb-6">от {ceramicPrices.classes[0].base.toLocaleString('ru-RU')} ₽</div>
               <ul className="space-y-3 mb-6">
                 {['Срок службы: до 2 лет', 'Гидрофобность: 115°', 'Защита от УФ и реагентов', 'Насыщение цвета и глубокий блеск'].map((item) => (
                   <li key={item} className="flex items-center gap-2 text-sm">
@@ -348,7 +362,7 @@ export default function CeramicPageClient() {
                 <span className="bg-accent/20 text-accent text-xs px-3 py-1 rounded-full">FC8 + FC15</span>
               </div>
               <p className="text-text-secondary text-sm mb-4">Базовое покрытие + ежегодное обслуживание</p>
-              <div className="text-3xl font-bold text-accent mb-6">от {ceramicPrices.classes[0].premium.toLocaleString()} ₽</div>
+              <div className="text-3xl font-bold text-accent mb-6">от {ceramicPrices.classes[0].premium.toLocaleString('ru-RU')} ₽</div>
               <ul className="space-y-3 mb-6">
                 {['Срок службы: до 5 лет', 'Ежегодное обслуживание включено', 'Обновление гидрофобности каждый год', 'Дефектовка и диагностика покрытия'].map((item) => (
                   <li key={item} className="flex items-center gap-2 text-sm">
@@ -404,11 +418,11 @@ export default function CeramicPageClient() {
                 <div className="space-y-2">
                   <div>
                     <p className="text-text-secondary/50 text-[10px] mb-0.5">Базовое</p>
-                    <p className="text-accent font-bold text-lg"> {item.base.toLocaleString()} ₽</p>
+                    <p className="text-accent font-bold text-lg"> {item.base.toLocaleString('ru-RU')} ₽</p>
                   </div>
                   <div className="pt-2 border-t border-white/5">
                     <p className="text-text-secondary/50 text-[10px] mb-0.5">Премиум</p>
-                    <p className="text-accent font-bold text-lg"> {item.premium.toLocaleString()} ₽</p>
+                    <p className="text-accent font-bold text-lg"> {item.premium.toLocaleString('ru-RU')} ₽</p>
                   </div>
                 </div>
               </div>

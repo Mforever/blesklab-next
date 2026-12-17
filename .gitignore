@@ -35,6 +35,8 @@ tsc_check.txt
 
 # env files
 .env*.local
+.env*.production
+.env
 
 # vercel
 .vercel

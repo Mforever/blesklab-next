@@ -1,0 +1,341 @@
+{
+  "name": "Лаборатория блеска",
+  "legalName": "ИП Руденко Дмитрий Сергеевич",
+  "inn": "550608187157",
+  "url": "https://blesklab.ru",
+  "email": "mforever040@gmail.com",
+  "phoneDisplay": "+7 (962) 055-58-58",
+  "phoneRaw": "+79620555858",
+  "addressFull": "Омск, ул. Индустриальная, 5Б",
+  "addressStreet": "ул. Индустриальная, 5Б",
+  "addressCity": "Омск",
+  "hours": "Ежедневно 10:00 – 20:00",
+  "hoursShort": "Ежедневно 10:00–20:00",
+  "telegram": "https://t.me/rudenko_ds",
+  "telegramHandle": "@rudenko_ds",
+  "instagram": "https://www.instagram.com/labofgloss",
+  "instagramHandle": "@labofgloss",
+  "vkVideo": "https://vkvideo.ru/@labofgloss",
+  "coords": {
+    "lat": 54.9624,
+    "lng": 73.4361
+  },
+  "yandexMapOrgId": "224582731097",
+  "yandexReviewsUrl": "https://yandex.ru/maps/org/laboratoriya_bleska/224582731097/reviews/",
+  "twogisUrl": "https://2gis.ru/omsk/firm/70000001028325432/tab/reviews",
+  "socials": [
+    {
+      "name": "Telegram",
+      "icon": "FaTelegram",
+      "url": "https://t.me/rudenko_ds"
+    },
+    {
+      "name": "Instagram",
+      "icon": "FaInstagram",
+      "url": "https://www.instagram.com/labofgloss"
+    },
+    {
+      "name": "VK Видео",
+      "icon": "FaVk",
+      "url": "https://vkvideo.ru/@labofgloss"
+    }
+  ],
+  "prices": {
+    "polish": {
+      "title": "Полировка кузова",
+      "classes": [
+        {
+          "id": "sedan",
+          "name": "Легковой (седан / хетчбэк)",
+          "examples": "Solaris, Rio, Polo, Rapid",
+          "price": 12000
+        },
+        {
+          "id": "business",
+          "name": "Бизнес-седан / Кроссовер",
+          "examples": "BMW 5, Camry, RAV4, X3",
+          "price": 14000
+        },
+        {
+          "id": "suv",
+          "name": "Внедорожник / Минивэн",
+          "examples": "Land Cruiser, X7, GLS, Alphard",
+          "price": 18000
+        }
+      ],
+      "additional": [
+        {
+          "name": "Предпродажная полировка",
+          "price": 8000,
+          "description": "Освежение ЛКП перед продажей"
+        }
+      ],
+      "elements": [
+        {
+          "name": "Стандартный элемент",
+          "description": "Дверь, крыло, бампер",
+          "price": 2500
+        },
+        {
+          "name": "Крупный элемент",
+          "description": "Капот, крыша",
+          "price": 5000
+        }
+      ]
+    },
+    "ceramic": {
+      "title": "Керамическое покрытие",
+      "classes": [
+        {
+          "id": "sedan",
+          "name": "Легковой (седан / хетчбэк)",
+          "examples": "Solaris, Rio, Polo, Rapid",
+          "base": 24000,
+          "premium": 34000
+        },
+        {
+          "id": "business",
+          "name": "Бизнес-седан / Кроссовер",
+          "examples": "BMW 5, X3, Camry, RAV4",
+          "base": 27000,
+          "premium": 37000
+        },
+        {
+          "id": "suv",
+          "name": "Внедорожник / Минивэн",
+          "examples": "Land Cruiser, X7, GLS, Alphard",
+          "base": 35000,
+          "premium": 45000
+        }
+      ],
+      "types": [
+        {
+          "id": "base",
+          "name": "Базовое (FC8)",
+          "description": "Однократное нанесение, срок до 2 лет"
+        },
+        {
+          "id": "premium",
+          "name": "Премиум (FC8 + FC15)",
+          "description": "С ежегодным обслуживанием, срок до 5 лет"
+        }
+      ],
+      "discountNote": "Скидка на керамику — такая же, как на бронирование. Чем больше зон бронируете, тем выгоднее керамика."
+    },
+    "ppf": {
+      "title": "Бронирование плёнкой",
+      "note": "Полировка включена в стоимость бронирования каждой зоны",
+      "discounts": [
+        {
+          "zones": 3,
+          "percent": 5,
+          "label": "3+ зоны"
+        },
+        {
+          "zones": 5,
+          "percent": 7,
+          "label": "5+ зон"
+        },
+        {
+          "zones": 10,
+          "percent": 10,
+          "label": "10+ зон"
+        }
+      ],
+      "zones": [
+        {
+          "id": "hood",
+          "name": "Капот целиком",
+          "price": 18000,
+          "category": "front"
+        },
+        {
+          "id": "bumper_front",
+          "name": "Передний бампер",
+          "price": 18000,
+          "category": "front"
+        },
+        {
+          "id": "grille",
+          "name": "Решётка переднего бампера",
+          "price": 5000,
+          "category": "front"
+        },
+        {
+          "id": "headlights",
+          "name": "Фары",
+          "price": 6000,
+          "category": "front"
+        },
+        {
+          "id": "foglights",
+          "name": "Противотуманные фары",
+          "price": 3000,
+          "category": "front"
+        },
+        {
+          "id": "fenders_front",
+          "name": "Передние крылья",
+          "price": 16000,
+          "category": "front"
+        },
+        {
+          "id": "mirrors",
+          "name": "Зеркала боковые",
+          "price": 5000,
+          "category": "front"
+        },
+        {
+          "id": "pillars_windshield",
+          "name": "Стойки лобового стекла",
+          "price": 6000,
+          "category": "front"
+        },
+        {
+          "id": "roof_stripe",
+          "name": "Полоса на крышу",
+          "price": 4000,
+          "category": "roof"
+        },
+        {
+          "id": "roof",
+          "name": "Крыша полностью",
+          "price": 16000,
+          "category": "roof"
+        },
+        {
+          "id": "doors_all",
+          "name": "Все двери полностью",
+          "price": 38000,
+          "category": "sides"
+        },
+        {
+          "id": "doors_partial",
+          "name": "Двери частично (по низу полоса)",
+          "price": 16000,
+          "category": "sides"
+        },
+        {
+          "id": "door_pillars",
+          "name": "Стойки дверей (комплект 4 двери)",
+          "price": 6000,
+          "category": "sides"
+        },
+        {
+          "id": "rockers_outer",
+          "name": "Пороги внешние",
+          "price": 16000,
+          "category": "sides"
+        },
+        {
+          "id": "rockers_inner_standard",
+          "name": "Пороги внутренние стандарт",
+          "price": 6000,
+          "category": "sides"
+        },
+        {
+          "id": "rockers_inner_max",
+          "name": "Пороги внутренние до замков",
+          "price": 10000,
+          "category": "sides"
+        },
+        {
+          "id": "rear_fenders",
+          "name": "Задние крылья полностью (2 шт. со стойками)",
+          "price": 36000,
+          "category": "rear"
+        },
+        {
+          "id": "trunk",
+          "name": "Крышка багажника",
+          "price": 10000,
+          "category": "rear"
+        },
+        {
+          "id": "bumper_rear",
+          "name": "Задний бампер",
+          "price": 16000,
+          "category": "rear"
+        },
+        {
+          "id": "rear_lights",
+          "name": "Задние фонари",
+          "price": 6000,
+          "category": "rear"
+        },
+        {
+          "id": "full_body",
+          "name": "Полное бронирование кузова",
+          "price": 200000,
+          "category": "full"
+        }
+      ],
+      "packages": [
+        {
+          "id": "basic",
+          "name": "Базовый",
+          "description": "Защита самых уязвимых зон",
+          "zones": [
+            "bumper_front",
+            "headlights",
+            "foglights",
+            "mirrors"
+          ],
+          "price": 30000,
+          "discount": 5
+        },
+        {
+          "id": "optimal",
+          "name": "Оптимальный",
+          "description": "Полная защита передней части",
+          "zones": [
+            "hood",
+            "bumper_front",
+            "headlights",
+            "foglights",
+            "mirrors",
+            "fenders_front"
+          ],
+          "price": 67000,
+          "discount": 8,
+          "popular": true
+        },
+        {
+          "id": "premium",
+          "name": "Премиум",
+          "description": "Перед + крыша + стойки",
+          "zones": [
+            "hood",
+            "bumper_front",
+            "headlights",
+            "foglights",
+            "mirrors",
+            "fenders_front",
+            "roof",
+            "pillars_windshield"
+          ],
+          "price": 74000,
+          "discount": 10
+        },
+        {
+          "id": "full_body",
+          "name": "Полное бронирование",
+          "description": "Весь кузов под защитой",
+          "zones": [
+            "full_body"
+          ],
+          "price": 200000,
+          "discount": 0,
+          "bonus": "Антидождь на все стёкла в подарок"
+        }
+      ],
+      "categories": {
+        "front": "Передняя часть",
+        "roof": "Крыша",
+        "sides": "Боковые элементы",
+        "rear": "Задняя часть",
+        "full": "Полное бронирование"
+      }
+    }
+  }
+}

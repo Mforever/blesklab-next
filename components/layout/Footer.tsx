@@ -1,12 +1,7 @@
-// components/layout/Footer.tsx
+﻿// components/layout/Footer.tsx
 import Link from 'next/link';
 import Icon from '@/components/ui/Icon';
-
-const socialLinks = [
-  { name: 'Telegram', icon: 'FaTelegram', url: 'https://t.me/rudenko_ds' },
-  { name: 'VK Видео', icon: 'FaVk', url: 'https://vkvideo.ru/@labofgloss' },
-  { name: 'Instagram', icon: 'FaInstagram', url: 'https://instagram.com/labofgloss' },
-] as const;
+import type { SiteSettings } from '@/lib/content/schemas';
 
 const serviceLinks = [
   { href: '/polish', label: 'Полировка кузова' },
@@ -17,11 +12,12 @@ const serviceLinks = [
 
 const infoLinks = [
   { href: '/gallery', label: 'Наши работы' },
+  { href: '/promo', label: 'Акции и скидки' },
   { href: '/advice', label: 'Советы экспертов' },
   { href: '/contacts', label: 'Контакты' },
 ] as const;
 
-export default function Footer() {
+export default function Footer({ site }: { site: SiteSettings }) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -34,7 +30,7 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-2 group">
               <img
                 src="/images/logo/logo.svg"
-                alt="Лаборатория блеска"
+                alt={site.name}
                 className="w-8 h-8"
               />
               <span className="font-bold text-lg">
@@ -45,7 +41,7 @@ export default function Footer() {
               Детейлинг студия в Омске. Возвращаем автомобилям идеальный блеск и надёжную защиту. Опыт с 2012 года.
             </p>
             <div className="flex items-center gap-3">
-              {socialLinks.map((social) => (
+              {site.socials.map((social) => (
                 <a
                   key={social.name}
                   href={social.url}
@@ -107,33 +103,44 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <Icon name="FaPhoneAlt" className="w-4 h-4 text-accent mt-0.5 shrink-0" />
                 <a
-                  href="tel:+79620555858"
+                  href={`tel:${site.phoneRaw}`}
                   className="text-text-secondary hover:text-accent text-sm transition-colors"
                 >
-                  +7 (962) 055-58-58
+                  {site.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <Icon name="FaTelegram" className="w-4 h-4 text-accent mt-0.5 shrink-0" />
                 <a
-                  href="https://t.me/rudenko_ds"
+                  href={site.telegram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-text-secondary hover:text-accent text-sm transition-colors"
                 >
-                  @rudenko_ds
+                  {site.telegramHandle}
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <Icon name="FaInstagram" className="w-4 h-4 text-accent mt-0.5 shrink-0" />
+                <a
+                  href={site.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-text-secondary hover:text-accent text-sm transition-colors"
+                >
+                  {site.instagramHandle}
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <Icon name="FaMapMarkerAlt" className="w-4 h-4 text-accent mt-0.5 shrink-0" />
                 <span className="text-text-secondary text-sm">
-                  Омск, ул. Индустриальная, 5Б
+                  {site.addressFull}
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <Icon name="FaClockIcon" className="w-4 h-4 text-accent mt-0.5 shrink-0" />
                 <span className="text-text-secondary text-sm">
-                  Ежедневно 10:00 – 20:00
+                  {site.hours}
                 </span>
               </li>
             </ul>
@@ -143,14 +150,15 @@ export default function Footer() {
         {/* Bottom */}
         <div className="flex flex-col items-center gap-2 pt-6 text-text-secondary/50 text-xs">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
-            <p>© {currentYear} Лаборатория блеска. Все права защищены.</p>
+            <p>© {currentYear} {site.name}. Все права защищены.</p>
             <Link href="/privacy" className="hover:text-accent transition-colors">
               Политика конфиденциальности
             </Link>
           </div>
-          <p className="text-text-secondary/30">ИП Руденко Дмитрий Сергеевич · ИНН: 550608187157</p>
+          <p className="text-text-secondary/30">{site.legalName} · ИНН: {site.inn}</p>
         </div>
       </div>
     </footer>
   );
 }
+

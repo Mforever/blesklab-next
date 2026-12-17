@@ -1,55 +1,59 @@
-import { NextResponse } from 'next/server';
+﻿import { NextResponse } from 'next/server';
 import { sendMaxMessage } from '@/lib/max';
-import zonesData from '@/data/ppf-zones.json';
+import { getSiteSettings } from '@/lib/content/repository';
+import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rate-limit';
+import { formatZodError, normalizePhoneForDisplay, orderSchema, type OrderInput } from '@/lib/validation';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-interface OrderPayload {
-  name?: string;
-  phone?: string;
-  car?: string;
-  service?: string;
-  message?: string;
-  source?: string;
-  selectedZones?: string | string[];
-  totalPrice?: number;
-}
-
-// Словарь названий зон строится из единого источника данных (data/ppf-zones.json),
+// Словарь названий зон строится из единого источника данных (site.json),
 // чтобы не дублировать названия и всегда быть синхронизированным с калькулятором PPF.
-const ZONE_LABELS: Record<string, string> = Object.fromEntries(
-  zonesData.map((zone) => [zone.id, zone.name])
-);
-
-function zoneLabel(key: string): string {
-  return ZONE_LABELS[key] || key;
+function getZoneLabels(): Record<string, string> {
+  try {
+    const site = getSiteSettings();
+    return Object.fromEntries(site.prices.ppf.zones.map((zone) => [zone.id, zone.name]));
+  } catch {
+    return {};
+  }
 }
 
-// Приводит выбранные зоны (строка "a, b" или массив ["a", "b"]) к массиву читаемых названий,
-// отбрасывая пустые элементы.
-function zonesToLabels(raw: string | string[] | undefined): string {
+function zoneLabel(key: string, labels: Record<string, string>): string {
+  return labels[key] || key;
+}
+
+function zonesToLabels(raw: string | string[] | undefined, labels: Record<string, string>): string {
   if (!raw) return '';
   const keys = Array.isArray(raw) ? raw : raw.split(',');
   return keys
     .map((key) => key.trim())
     .filter(Boolean)
-    .map(zoneLabel)
+    .map((key) => zoneLabel(key, labels))
     .join(', ');
 }
 
-function formatOrderMessage(body: OrderPayload): string {
-  const zones = zonesToLabels(body.selectedZones);
+export function formatOrderMessage(body: OrderInput): string {
+  const zones = zonesToLabels(body.selectedZones, getZoneLabels());
   const lines: string[] = [];
-  lines.push('*Новая заявка с сайта!*');
+  lines.push('Новая заявка с сайта!');
   lines.push('');
-  lines.push('Имя: ' + (body.name || 'не указано'));
-  lines.push('Телефон: ' + (body.phone || 'не указан'));
+  lines.push('Имя: ' + body.name);
+  lines.push('Телефон: ' + normalizePhoneForDisplay(body.phone));
   if (body.car) lines.push('Автомобиль: ' + body.car);
   if (body.service) lines.push('Услуга: ' + body.service);
+  if (body.packageName) lines.push('Пакет: ' + body.packageName);
   if (body.source) lines.push('Источник: ' + body.source);
-  if (zones && zones.trim()) lines.push('Зоны: ' + zones.trim());
-  if (typeof body.totalPrice === 'number' && body.totalPrice > 0) lines.push('Сумма: ' + body.totalPrice.toLocaleString('ru-RU') + ' руб');
+  if (zones) lines.push('Зоны: ' + zones);
+  if (typeof body.totalPrice === 'number' && body.totalPrice > 0) {
+    lines.push('Сумма: ' + body.totalPrice.toLocaleString('ru-RU') + ' руб');
+  }
+  if (body.ceramicClass || body.ceramicType) {
+    const parts = [body.ceramicClass, body.ceramicType].filter(Boolean).join(' / ');
+    lines.push('Керамика: ' + parts + (body.ceramicPrice ? ` (${body.ceramicPrice.toLocaleString('ru-RU')} руб)` : ''));
+  }
+  if (body.bonus) lines.push('Бонус: ' + body.bonus);
+  if (body.promotion) lines.push('Акция: ' + body.promotion);
+  if (body.promoCode) lines.push('Промокод: ' + body.promoCode);
   if (body.message) lines.push('Комментарий: ' + body.message);
   lines.push('');
   lines.push('Дата: ' + new Date().toLocaleString('ru-RU', { timeZone: 'Asia/Omsk' }));
@@ -57,25 +61,41 @@ function formatOrderMessage(body: OrderPayload): string {
 }
 
 export async function POST(request: Request) {
-  const token = process.env.MAX_BOT_TOKEN || '';
-  const chatId = process.env.MAX_CHAT_ID || '';
+  const ip = getClientIp(request);
+  const limit = checkRateLimit(`order:${ip}`, 5, 10 * 60 * 1000);
+  if (!limit.allowed) return rateLimitResponse(limit.retryAfterSec);
 
-  if (!token || !chatId) {
-    return NextResponse.json({ success: false, error: 'MAX not configured' }, { status: 500 });
-  }
-
-  let body: OrderPayload;
+  let json: unknown;
   try {
-    body = (await request.json()) as OrderPayload;
+    json = await request.json();
   } catch {
     return NextResponse.json({ success: false, error: 'Invalid JSON' }, { status: 400 });
   }
 
-  if (!body.name || !body.phone) {
-    return NextResponse.json({ success: false, error: 'name и phone обязательны' }, { status: 400 });
+  const parsed = orderSchema.safeParse(json);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { success: false, error: formatZodError(parsed.error) },
+      { status: 400 }
+    );
   }
 
-  const result = await sendMaxMessage(formatOrderMessage(body), chatId, token);
+  const body = parsed.data;
+
+  // Honeypot: бот заполнил скрытое поле — отвечаем успехом, но ничего не отправляем
+  if (body.honeypot && body.honeypot.trim().length > 0) {
+    return NextResponse.json({ success: true });
+  }
+
+  const token = process.env.MAX_BOT_TOKEN || '';
+  const chatId = process.env.MAX_CHAT_ID || '';
+
+  if (!token || !chatId) {
+    console.error('[order] MAX не настроен');
+    return NextResponse.json({ success: false, error: 'MAX not configured' }, { status: 500 });
+  }
+
+  const result = await sendMaxMessage(formatOrderMessage(body), chatId, token, { format: 'text' });
 
   if (!result) {
     return NextResponse.json({ success: false, error: 'MAX API error' }, { status: 502 });

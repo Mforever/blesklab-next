@@ -1,35 +1,37 @@
-// components/home/Contacts.tsx
+﻿// components/home/Contacts.tsx
 import Link from 'next/link';
 import Icon from '@/components/ui/Icon';
-
-const contactCards = [
-  {
-    id: 'address',
-    icon: 'FaMapMarkerAlt',
-    title: 'Адрес',
-    lines: ['Омск, ул. Индустриальная, 5Б'],
-    note: 'Ежедневно 10:00–20:00',
-    noteSmall: 'по предварительной записи',
-  },
-  {
-    id: 'phone',
-    icon: 'FaPhoneAlt',
-    title: 'Телефон',
-    lines: ['+7 (962) 055-58-58'],
-    link: 'tel:+79620555858',
-    linkText: 'Позвонить',
-  },
-  {
-    id: 'telegram',
-    icon: 'FaTelegram',
-    title: 'Telegram',
-    lines: ['@rudenko_ds'],
-    link: 'https://t.me/rudenko_ds',
-    linkText: 'Написать',
-  },
-];
+import { getSiteSettings } from '@/lib/content/repository';
 
 export default function Contacts() {
+  const site = getSiteSettings();
+  const contactCards = [
+    {
+      id: 'address',
+      icon: 'FaMapMarkerAlt',
+      title: 'Адрес',
+      lines: [site.addressFull],
+      note: site.hoursShort,
+      noteSmall: 'по предварительной записи',
+    },
+    {
+      id: 'phone',
+      icon: 'FaPhoneAlt',
+      title: 'Телефон',
+      lines: [site.phoneDisplay],
+      link: `tel:${site.phoneRaw}`,
+      linkText: 'Позвонить',
+    },
+    {
+      id: 'telegram',
+      icon: 'FaTelegram',
+      title: 'Telegram',
+      lines: [site.telegramHandle],
+      link: site.telegram,
+      linkText: 'Написать',
+    },
+  ];
+
   return (
     <section className="py-20 bg-bg-primary" id="contacts">
       <div className="container-custom">
@@ -92,3 +94,4 @@ export default function Contacts() {
     </section>
   );
 }
+
