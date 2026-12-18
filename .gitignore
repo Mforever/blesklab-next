@@ -33,10 +33,13 @@ build_output*.txt
 build_check.txt
 tsc_check.txt
 
-# env files
-.env*.local
-.env*.production
+# env files (только .env.example может быть в git)
 .env
+.env.*
+!.env.example
+
+# локальные инструкции по секретам (не публиковать)
+SECRETS.md
 
 # vercel
 .vercel
