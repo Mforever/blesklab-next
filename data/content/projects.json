@@ -38,19 +38,9 @@
     },
     "photos": [
       {
-        "src": "/images/gallery/mercedes-e-class-polish-ceramic/01.jpg",
+        "src": "/images/gallery/2026/12/wrong-washing-3fc14367.webp",
         "alt": "Mercedes E-Class до полировки",
         "caption": "До: голограммы и паутина по всему кузову"
-      },
-      {
-        "src": "/images/gallery/mercedes-e-class-polish-ceramic/02.jpg",
-        "alt": "Процесс полировки",
-        "caption": "Эксцентриковая машинка RUPES — щадящий режим"
-      },
-      {
-        "src": "/images/gallery/mercedes-e-class-polish-ceramic/03.jpg",
-        "alt": "Результат — глубокий чёрный",
-        "caption": "После: идеально ровная поверхность без дефектов"
       }
     ],
     "video": "",
@@ -63,7 +53,7 @@
     "status": "published",
     "order": 1,
     "createdAt": "2026-05-15T00:00:00.000Z",
-    "updatedAt": "2026-12-18T07:15:37.643Z"
+    "updatedAt": "2026-12-18T07:21:33.319Z"
   },
   {
     "id": "audi-q7-ppf-full",
