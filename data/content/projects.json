@@ -153,5 +153,51 @@
     "order": 3,
     "createdAt": "2026-05-05T00:00:00.000Z",
     "updatedAt": "2026-05-05T00:00:00.000Z"
+  },
+  {
+    "id": "pmxt9a684zyjw76",
+    "slug": "toyota-land-cruiser-200-2008-goda",
+    "title": "Toyota Land Cruiser 200 2008 года",
+    "description": "Восстановили прозрачность фар и защитили пленкой, Отполировали и покрыли керамикой, убрали вмятины с помощью технологии PDR. Сделали химчистку. Нанесли анти дождь.  В общем привели в достойное состояние автомобиль.",
+    "cover": {
+      "src": "/images/gallery/2026/12/img-20261218-223200-8d2b8160.webp",
+      "alt": "Toyota Land Cruiser 200 2008 года"
+    },
+    "photos": [
+      {
+        "src": "/images/gallery/2026/12/img-20261218-223200-fc954238.webp",
+        "alt": "Таета ленд крузер 200",
+        "caption": "Двухсотик старичок снова бодрячком."
+      }
+    ],
+    "video": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239040&hd=4",
+    "beforeAfter": [
+      {
+        "title": "Результат после полировки. Конечно лак сильно потрепало за долгое , но очевидно стало лучше.",
+        "before": "/images/before-after/2026/12/img-20261218-212936-9fb1bab4.webp",
+        "after": "/images/before-after/2026/12/img-20261218-212941-083914f7.webp"
+      },
+      {
+        "title": "Удалили старое покрытие с фары и защитили плёнкой ppf",
+        "before": "/images/before-after/2026/12/img-20261218-212833-a205d99b.webp",
+        "after": "/images/before-after/2026/12/img-20261218-212838-4b28e6a9.webp"
+      },
+      {
+        "title": "Наглядно как уходит паутинка после полировки",
+        "before": "/images/before-after/2026/12/img-20261218-212855-af6e7bca.webp",
+        "after": "/images/before-after/2026/12/img-20261218-212900-48e205af.webp"
+      }
+    ],
+    "services": [
+      "polish",
+      "ceramic",
+      "ppf_partial",
+      "scratch_repair"
+    ],
+    "date": "2026-12-18",
+    "status": "draft",
+    "order": 0,
+    "createdAt": "2026-12-18T15:16:37.783Z",
+    "updatedAt": "2026-12-18T17:22:17.476Z"
   }
 ]
