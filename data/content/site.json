@@ -135,6 +135,11 @@
           "zones": 5,
           "percent": 7,
           "label": "5+ зон"
+        },
+        {
+          "zones": 10,
+          "percent": 10,
+          "label": "10+ зон"
         }
       ],
       "zones": [
@@ -317,20 +322,21 @@
         {
           "id": "premium",
           "name": "Премиум",
-          "description": "Перед + крыша + стойки + пороги (внутри до замков)",
+          "description": "Полностью весь перед + пороги (внутри до замков)",
           "zones": [
             "hood",
             "bumper_front",
             "headlights",
             "foglights",
-            "mirrors",
             "fenders_front",
             "pillars_windshield",
             "grille",
             "roof_stripe",
-            "rockers_inner_max"
+            "rockers_inner_max",
+            "mirrors",
+            "zone-24"
           ],
-          "price": 94500,
+          "price": 100000,
           "discount": 10,
           "bonus": "места под ручками"
         },
