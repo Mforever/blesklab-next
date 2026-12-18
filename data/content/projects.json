@@ -172,22 +172,22 @@
       {
         "src": "/images/gallery/2026/12/img-20261218-212936-6af1b82d.webp",
         "alt": "",
-        "caption": ""
+        "caption": "до"
       },
       {
         "src": "/images/gallery/2026/12/img-20261218-212941-9aab19df.webp",
         "alt": "",
-        "caption": ""
+        "caption": "после"
       },
       {
         "src": "/images/gallery/2026/12/img-20261218-212855-52c1a5fb.webp",
         "alt": "",
-        "caption": ""
+        "caption": "до"
       },
       {
         "src": "/images/gallery/2026/12/img-20261218-212900-2263f074.webp",
         "alt": "",
-        "caption": ""
+        "caption": "после"
       }
     ],
     "video": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239040&hd=4",
@@ -218,6 +218,6 @@
     "status": "published",
     "order": 0,
     "createdAt": "2026-12-18T15:16:37.783Z",
-    "updatedAt": "2026-12-18T17:25:35.667Z"
+    "updatedAt": "2026-12-18T17:33:24.072Z"
   }
 ]
