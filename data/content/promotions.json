@@ -9,7 +9,9 @@
     "discountType": "percent",
     "discountValue": 15,
     "promoCode": "ZIMA15",
-    "services": ["all"],
+    "services": [
+      "all"
+    ],
     "startsAt": "2026-12-01",
     "endsAt": "2027-01-30",
     "showInTopBar": true,
@@ -20,7 +22,7 @@
     "seoTitle": "Зимняя распродажа — скидка 15% на услуги студии",
     "seoDescription": "Скидка 15% на полировку, керамику, бронирование плёнкой и реставрация сколов. Промокод ZIMA15.",
     "createdAt": "2026-11-20T09:00:00.000Z",
-    "updatedAt": "2026-12-17T13:02:15.682Z",
+    "updatedAt": "2026-12-18T07:12:23.393Z",
     "image": {
       "src": "/images/promotions/2026/12/ceramic-side-photo-080aa4e8.webp",
       "alt": "Зимняя распродажа"
@@ -36,7 +38,10 @@
     "discountType": "percent",
     "discountValue": 10,
     "promoCode": "ZASHCHITA10",
-    "services": ["ceramic", "ppf"],
+    "services": [
+      "ceramic",
+      "ppf"
+    ],
     "startsAt": "2027-02-01",
     "endsAt": "2027-02-28",
     "showInTopBar": true,
@@ -54,7 +59,9 @@
     "discountType": "fixed",
     "discountValue": 1500,
     "promoCode": "SKOL1500",
-    "services": ["scratch_repair"],
+    "services": [
+      "scratch_repair"
+    ],
     "startsAt": "2027-02-01",
     "endsAt": "2027-02-28",
     "showInTopBar": false,
@@ -72,7 +79,9 @@
     "discountType": "percent",
     "discountValue": 10,
     "promoCode": "23FEV",
-    "services": ["ppf"],
+    "services": [
+      "ppf"
+    ],
     "startsAt": "2027-02-10",
     "endsAt": "2027-03-10",
     "showInTopBar": false,
@@ -89,7 +98,10 @@
     "description": "К 8 Марта: керамика и защитные покрытия в подарок к заказу полировки или керамики.",
     "badge": "Подарок",
     "discountType": "gift",
-    "services": ["polish", "ceramic"],
+    "services": [
+      "polish",
+      "ceramic"
+    ],
     "startsAt": "2027-03-01",
     "endsAt": "2027-03-15",
     "showInTopBar": false,
@@ -106,7 +118,10 @@
     "description": "Комплекс «Полировка + керамика» со скидкой 20% на керамику. Скидка считается как спеццена комплекса, промокод не обязателен.",
     "badge": "Комплекс выгоднее",
     "discountType": "bundle",
-    "services": ["polish", "ceramic"],
+    "services": [
+      "polish",
+      "ceramic"
+    ],
     "startsAt": "2027-03-15",
     "endsAt": "2027-05-31",
     "showInTopBar": true,
@@ -124,7 +139,9 @@
     "discountType": "percent",
     "discountValue": 10,
     "promoCode": "GRAVEL10",
-    "services": ["ppf"],
+    "services": [
+      "ppf"
+    ],
     "startsAt": "2027-04-01",
     "endsAt": "2027-05-31",
     "showInTopBar": false,
@@ -142,7 +159,9 @@
     "discountType": "fixed",
     "discountValue": 1000,
     "promoCode": "SKOL1000",
-    "services": ["scratch_repair"],
+    "services": [
+      "scratch_repair"
+    ],
     "startsAt": "2027-04-15",
     "endsAt": "2027-06-15",
     "showInTopBar": false,
@@ -160,7 +179,10 @@
     "discountType": "percent",
     "discountValue": 10,
     "promoCode": "PUT10",
-    "services": ["ceramic", "ppf"],
+    "services": [
+      "ceramic",
+      "ppf"
+    ],
     "startsAt": "2027-06-01",
     "endsAt": "2027-07-14",
     "showInTopBar": true,
@@ -178,7 +200,9 @@
     "discountType": "percent",
     "discountValue": 15,
     "promoCode": "PUTI15",
-    "services": ["scratch_repair"],
+    "services": [
+      "scratch_repair"
+    ],
     "startsAt": "2027-07-15",
     "endsAt": "2027-08-19",
     "showInTopBar": true,
@@ -195,7 +219,9 @@
     "description": "К осени: защита стёкол и дисков в подарок к заказу полировки.",
     "badge": "Подарок",
     "discountType": "gift",
-    "services": ["polish"],
+    "services": [
+      "polish"
+    ],
     "startsAt": "2027-08-20",
     "endsAt": "2027-09-15",
     "showInTopBar": false,
@@ -213,7 +239,10 @@
     "discountType": "percent",
     "discountValue": 10,
     "promoCode": "GOTOV10",
-    "services": ["ceramic", "ppf"],
+    "services": [
+      "ceramic",
+      "ppf"
+    ],
     "startsAt": "2027-09-01",
     "endsAt": "2027-10-31",
     "showInTopBar": true,
@@ -230,7 +259,10 @@
     "description": "Зимний комплекс: бронирование плёнкой зоны риска + керамика со спецценой комплекса.",
     "badge": "Комплекс выгоднее",
     "discountType": "bundle",
-    "services": ["ceramic", "ppf"],
+    "services": [
+      "ceramic",
+      "ppf"
+    ],
     "startsAt": "2027-10-15",
     "endsAt": "2027-11-30",
     "showInTopBar": false,
@@ -248,7 +280,9 @@
     "discountType": "percent",
     "discountValue": 10,
     "promoCode": "NY2027",
-    "services": ["polish"],
+    "services": [
+      "polish"
+    ],
     "startsAt": "2027-11-15",
     "endsAt": "2027-12-31",
     "showInTopBar": false,
@@ -267,7 +301,9 @@
     "discountType": "percent",
     "discountValue": 15,
     "promoCode": "ZIMA25",
-    "services": ["all"],
+    "services": [
+      "all"
+    ],
     "startsAt": "2027-12-01",
     "endsAt": "2028-01-30",
     "showInTopBar": true,
