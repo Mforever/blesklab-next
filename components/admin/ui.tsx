@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { slugify } from '@/lib/content/schemas';
 import { uploadImageFile } from '@/lib/admin/client';
 
@@ -116,8 +116,31 @@ export function SlugInput({
 function useUpload(folder: string) {
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingCallback = useRef<((src: string) => void) | null>(null);
+  const previewUrlRef = useRef<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
+  const [previewSrc, setPreviewSrc] = useState('');
+
+  const revokePreview = () => {
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
+        previewUrlRef.current = null;
+      }
+    };
+  }, []);
+
+  const clearPreview = () => {
+    revokePreview();
+    setPreviewSrc('');
+  };
 
   const openFileDialog = () => inputRef.current?.click();
 
@@ -127,6 +150,12 @@ function useUpload(folder: string) {
     setError('');
     try {
       const result = await uploadImageFile(file, folder);
+      // Локальное превью: файл попадёт на сервер только после деплоя,
+      // поэтому показываем выбранное изображение сразу из памяти браузера.
+      revokePreview();
+      const localUrl = URL.createObjectURL(file);
+      previewUrlRef.current = localUrl;
+      setPreviewSrc(localUrl);
       pendingCallback.current?.(result.src);
     } catch (e) {
       setError((e as Error).message || 'Ошибка загрузки');
@@ -155,7 +184,7 @@ function useUpload(folder: string) {
     );
   };
 
-  return { uploadButton, fileInput, error };
+  return { uploadButton, fileInput, error, previewSrc, clearPreview };
 }
 
 export function ImageRefField({
@@ -171,22 +200,40 @@ export function ImageRefField({
   folder: string;
   hint?: string;
 }) {
-  const { uploadButton, fileInput, error } = useUpload(folder);
+  const { uploadButton, fileInput, error, previewSrc, clearPreview } = useUpload(folder);
+  const [failedSrc, setFailedSrc] = useState('');
+  const displaySrc = value.src ? previewSrc || value.src : '';
+  const failed = !!displaySrc && failedSrc === displaySrc;
 
   return (
     <div className="space-y-2">
       <label className={labelClass}>{label}</label>
-      {value.src && (
+      {displaySrc && (
         <div className="relative w-full max-w-xs aspect-video rounded-lg overflow-hidden bg-bg-secondary border border-white/10">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={value.src} alt={value.alt || label} className="w-full h-full object-cover" />
+          {failed ? (
+            <div className="w-full h-full flex items-center justify-center px-3 text-center text-[11px] text-text-secondary">
+              Изображение пока недоступно на сервере. Оно появится после сохранения и деплоя.
+            </div>
+          ) : (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              key={displaySrc}
+              src={displaySrc}
+              alt={value.alt || label}
+              className="w-full h-full object-cover"
+              onError={() => setFailedSrc(displaySrc)}
+            />
+          )}
         </div>
       )}
       <div className="flex flex-col sm:flex-row gap-2">
         <input
           className={inputClass}
           value={value.src}
-          onChange={(e) => onChange({ ...value, src: e.target.value })}
+          onChange={(e) => {
+            clearPreview();
+            onChange({ ...value, src: e.target.value });
+          }}
           placeholder="/images/... или https://..."
         />
         {uploadButton((src) => onChange({ ...value, src }))}
@@ -217,22 +264,40 @@ export function ImageUrlField({
   folder: string;
   hint?: string;
 }) {
-  const { uploadButton, fileInput, error } = useUpload(folder);
+  const { uploadButton, fileInput, error, previewSrc, clearPreview } = useUpload(folder);
+  const [failedSrc, setFailedSrc] = useState('');
+  const displaySrc = value ? previewSrc || value : '';
+  const failed = !!displaySrc && failedSrc === displaySrc;
 
   return (
     <div className="space-y-2">
       <label className={labelClass}>{label}</label>
-      {value && (
+      {displaySrc && (
         <div className="relative w-full max-w-[220px] aspect-video rounded-lg overflow-hidden bg-bg-secondary border border-white/10">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={value} alt={label} className="w-full h-full object-cover" />
+          {failed ? (
+            <div className="w-full h-full flex items-center justify-center px-3 text-center text-[11px] text-text-secondary">
+              Изображение пока недоступно на сервере. Оно появится после сохранения и деплоя.
+            </div>
+          ) : (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              key={displaySrc}
+              src={displaySrc}
+              alt={label}
+              className="w-full h-full object-cover"
+              onError={() => setFailedSrc(displaySrc)}
+            />
+          )}
         </div>
       )}
       <div className="flex flex-col sm:flex-row gap-2">
         <input
           className={inputClass}
           value={value}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) => {
+            clearPreview();
+            onChange(e.target.value);
+          }}
           placeholder="/images/... или https://..."
         />
         {uploadButton((src) => onChange(src))}
