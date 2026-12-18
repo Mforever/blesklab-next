@@ -57,9 +57,12 @@ done
 git fetch --prune origin "$BRANCH"
 git reset --hard "origin/$BRANCH"
 
-# Зависимости и сборка
-npm ci --no-audit --no-fund
-npm run build
+# Зависимости и сборка.
+# --include=dev и NODE_ENV=development обязательны: скрипт запускается из pm2-процесса
+# с NODE_ENV=production, и без этого npm ci пропускает devDependencies
+# (нужен @tailwindcss/postcss для сборки).
+NODE_ENV=development npm ci --include=dev --no-audit --no-fund
+NODE_ENV=production npm run build
 
 # Перезапуск только нашего pm2-процесса
 pm2 restart "$PM2_APP" --update-env

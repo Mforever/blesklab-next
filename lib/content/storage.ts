@@ -47,12 +47,12 @@ async function githubRequest(
   config: GitHubConfig,
   method: string,
   remotePath: string,
-  body?: unknown
+  body?: unknown,
+  query?: Record<string, string>
 ): Promise<Response> {
-  const url = `https://api.github.com/repos/${config.repo}/contents/${remotePath
-    .split('/')
-    .map(encodeURIComponent)
-    .join('/')}`;
+  const encodedPath = remotePath.split('/').map(encodeURIComponent).join('/');
+  const search = query ? new URLSearchParams(query).toString() : '';
+  const url = `https://api.github.com/repos/${config.repo}/contents/${encodedPath}${search ? `?${search}` : ''}`;
   return fetch(url, {
     method,
     headers: {
@@ -71,7 +71,9 @@ async function githubGetSha(config: GitHubConfig, remotePath: string): Promise<s
   const response = await githubRequest(
     config,
     'GET',
-    `${remotePath}?ref=${encodeURIComponent(config.branch)}`
+    remotePath,
+    undefined,
+    { ref: config.branch }
   );
   if (response.status === 404) return undefined;
   if (!response.ok) {
