@@ -54,19 +54,19 @@
           "id": "business",
           "name": "Бизнес-седан / Кроссовер",
           "examples": "BMW 5, Camry, RAV4, X3",
-          "price": 14000
+          "price": 15000
         },
         {
           "id": "suv",
           "name": "Внедорожник / Минивэн",
           "examples": "Land Cruiser, X7, GLS, Alphard",
-          "price": 18000
+          "price": 20000
         }
       ],
       "additional": [
         {
           "name": "Предпродажная полировка",
-          "price": 8000,
+          "price": 10000,
           "description": "Освежение ЛКП перед продажей"
         }
       ],
