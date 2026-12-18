@@ -4,7 +4,7 @@ import { createContext, useContext, useMemo, useState, useEffect, type ReactNode
 import type { PromotionRecord } from '@/lib/content/schemas';
 import { isPromotionActive } from '@/lib/content/schemas';
 
-export type PromoServiceKey = 'polish' | 'ceramic' | 'ppf' | 'scratch_repair';
+export type PromoServiceKey = 'polish' | 'ceramic' | 'ppf' | 'scratch_repair' | 'pdr';
 
 interface PromotionsContextValue {
   promotions: PromotionRecord[];

@@ -32,6 +32,9 @@ export const orderSchema = z.object({
   ceramicPrice: z.number().finite().min(0).max(10_000_000).optional(),
   promotion: trimmedString(0, 200).optional(),
   promoCode: trimmedString(0, 60).optional(),
+  consent: z
+    .boolean()
+    .refine((value) => value === true, 'Нужно согласие на обработку персональных данных'),
   honeypot: z.string().max(200).optional(),
 });
 

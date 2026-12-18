@@ -19,8 +19,8 @@ export const imageRefSchema = z.object({
 export const statusSchema = z.enum(['draft', 'published']);
 export const publicationStatusSchema = z.enum(['draft', 'published', 'archived']);
 
-export const serviceEnum = z.enum(['polish', 'ceramic', 'ppf_partial', 'ppf_full', 'scratch_repair']);
-export const promoServiceEnum = z.enum(['polish', 'ceramic', 'ppf', 'scratch_repair', 'all']);
+export const serviceEnum = z.enum(['polish', 'ceramic', 'ppf_partial', 'ppf_full', 'scratch_repair', 'pdr']);
+export const promoServiceEnum = z.enum(['polish', 'ceramic', 'ppf', 'scratch_repair', 'pdr', 'all']);
 export const articleCategoryEnum = z.enum(['ceramic', 'polish', 'ppf', 'headlights', 'general']);
 
 // -------------------- Статьи --------------------
@@ -59,7 +59,7 @@ export const beforeAfterItemSchema = z.object({
   title: z.string().trim().min(1).max(150),
   before: z.string().trim().min(1),
   after: z.string().trim().min(1),
-  service: z.enum(['polish', 'scratch_repair', 'ceramic', 'ppf']).default('polish'),
+  service: z.enum(['polish', 'scratch_repair', 'ceramic', 'ppf', 'pdr']).default('polish'),
   status: statusSchema.default('published'),
   order: z.number().int().default(0),
 });
@@ -245,6 +245,19 @@ export const ppfPriceSchema = z.object({
   categories: z.record(z.string(), z.string()).default({}),
 });
 
+export const pdrPriceSchema = z.object({
+  title: z.string().trim().min(1),
+  note: z.string().trim().default(''),
+  items: z.array(
+    z.object({
+      id: z.string().trim().min(1),
+      name: z.string().trim().min(1),
+      description: z.string().trim().default(''),
+      priceFrom: z.number().int().min(0),
+    })
+  ),
+});
+
 export const siteSettingsSchema = z.object({
   name: z.string().trim().min(1),
   legalName: z.string().trim().min(1),
@@ -272,6 +285,7 @@ export const siteSettingsSchema = z.object({
     polish: polishPriceSchema,
     ceramic: ceramicPriceSchema,
     ppf: ppfPriceSchema,
+    pdr: pdrPriceSchema,
   }),
 });
 
@@ -279,6 +293,7 @@ export type SiteSettings = z.infer<typeof siteSettingsSchema>;
 export type PolishPrice = z.infer<typeof polishPriceSchema>;
 export type CeramicPrice = z.infer<typeof ceramicPriceSchema>;
 export type PpfPrice = z.infer<typeof ppfPriceSchema>;
+export type PdrPrice = z.infer<typeof pdrPriceSchema>;
 
 // -------------------- Вспомогательные типы --------------------
 export type CollectionName =

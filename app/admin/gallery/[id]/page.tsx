@@ -7,6 +7,7 @@ import {
   Field,
   ImageRefField,
   ImageUrlField,
+  PhotoCardField,
   Notice,
   PageHeader,
   Panel,
@@ -27,6 +28,7 @@ const SERVICE_OPTIONS: { id: ProjectRecord['services'][number]; label: string }[
   { id: 'ppf_partial', label: 'Бронирование PPF (частично)' },
   { id: 'ppf_full', label: 'Бронирование PPF (полностью)' },
   { id: 'scratch_repair', label: 'Реставрация сколов и царапин' },
+  { id: 'pdr', label: 'Беспокрасочное удаление вмятин (PDR)' },
 ];
 
 function emptyProject(): ProjectRecord {
@@ -308,8 +310,8 @@ export default function AdminProjectEditorPage() {
               </div>
               {project.photos.map((photo, index) => (
                 <div key={index} className="bg-bg-secondary rounded-xl p-3 sm:p-4 border border-white/10 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-text-secondary">Фото {index + 1}</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-text-secondary">Фото {index + 1}</span>
                     <div className="flex gap-1.5">
                       <button
                         type="button"
@@ -339,28 +341,11 @@ export default function AdminProjectEditorPage() {
                       </button>
                     </div>
                   </div>
-                  <ImageUrlField
-                    label="Файл или URL"
-                    value={photo.src}
-                    onChange={(src) => updatePhoto(index, { src })}
+                  <PhotoCardField
+                    value={photo}
+                    onChange={(next) => updatePhoto(index, next)}
                     folder="gallery"
                   />
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    <Field label="Alt-текст">
-                      <input
-                        className={inputClass}
-                        value={photo.alt}
-                        onChange={(e) => updatePhoto(index, { alt: e.target.value })}
-                      />
-                    </Field>
-                    <Field label="Подпись">
-                      <input
-                        className={inputClass}
-                        value={photo.caption}
-                        onChange={(e) => updatePhoto(index, { caption: e.target.value })}
-                      />
-                    </Field>
-                  </div>
                 </div>
               ))}
             </Panel>

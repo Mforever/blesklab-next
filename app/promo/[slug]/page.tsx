@@ -50,6 +50,7 @@ export default async function PromoPage({
     ceramic: 'Керамическое покрытие',
     ppf: 'Бронирование плёнкой',
     scratch_repair: 'Реставрация сколов и царапин',
+    pdr: 'PDR — удаление вмятин',
     all: 'Все услуги',
   };
 

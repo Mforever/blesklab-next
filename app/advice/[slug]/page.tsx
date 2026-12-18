@@ -2,6 +2,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
 import ArticleRating from '@/components/ui/ArticleRating';
 import PromoBanner from '@/components/promo/PromoBanner';
 import { getActivePromotions, getAllArticles, getArticleBySlug, getSiteSettings } from '@/lib/content/repository';
@@ -50,12 +51,6 @@ export async function generateMetadata({
       images: [{ url: article.cover.src, width: 1200, height: 675, alt: article.cover.alt || article.title }],
     },
   };
-}
-
-function withVideoParams(url: string): string {
-  if (!url) return url;
-  const sep = url.includes('?') ? '&' : '?';
-  return `${url}${sep}autoplay=0&loop=1&rel=0&showinfo=0`;
 }
 
 export default async function ArticlePage({
@@ -143,16 +138,11 @@ export default async function ArticlePage({
 
         {articleVideo && (
           <div className="mb-8">
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
-              <iframe
-                src={withVideoParams(articleVideo)}
-                className="absolute top-0 left-0 w-full h-full"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                frameBorder="0"
-                allowFullScreen
-                title={article.title}
-              />
-            </div>
+            <VkVideoPlayer
+              src={articleVideo}
+              className="rounded-xl shadow-lg"
+              title={article.title}
+            />
           </div>
         )}
 

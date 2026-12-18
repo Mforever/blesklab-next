@@ -18,6 +18,7 @@ describe('content repository', () => {
     expect(site.prices.ppf.zones.length).toBeGreaterThan(0);
     expect(site.prices.polish.classes.length).toBeGreaterThan(0);
     expect(site.prices.ceramic.classes.length).toBeGreaterThan(0);
+    expect(site.prices.pdr.items.length).toBeGreaterThan(0);
   });
 
   it('возвращает только опубликованный контент', () => {

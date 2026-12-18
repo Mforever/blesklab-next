@@ -7,6 +7,8 @@ import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider';
 import PromoBanner from '@/components/promo/PromoBanner';
+import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
+import PhotoEstimateForm from '@/components/forms/PhotoEstimateForm';
 import { useModalContext } from '@/contexts/ModalContext';
 import { usePromotions } from '@/contexts/PromotionsContext';
 import type { BeforeAfterItem } from '@/lib/content/schemas';
@@ -130,15 +132,12 @@ export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAf
               </div>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-black">
-              <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4&autoplay=1&loop=1&mute=1&rel=0&showinfo=0"
-                className="absolute top-0 left-0 w-full h-full"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
-                frameBorder="0"
-                title="Реставрация сколов и царапин"
-              />
-            </div>
+            <VkVideoPlayer
+              src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4"
+              className="rounded-2xl shadow-2xl"
+              loading="eager"
+              title="Реставрация сколов и царапин"
+            />
           </div>
         </div>
       </section>
@@ -269,6 +268,25 @@ export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAf
           <div className="text-center mt-6 text-text-secondary/60 text-xs">
             * Точная стоимость после диагностики. Подбор краски по VIN-коду включён.
           </div>
+        </div>
+      </section>
+
+      {/* Оценка по фото */}
+      <section id="photo-estimate" className="py-16 scroll-mt-28">
+        <div className="container-custom max-w-2xl">
+          <div className="text-center mb-8">
+            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Быстрая оценка</span>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Оценим ремонт по фото</h2>
+            <p className="text-text-secondary max-w-2xl mx-auto">
+              Пришлите фото скола или царапины — мастер посмотрит и перезвонит с ориентировочной стоимостью.
+            </p>
+          </div>
+          <PhotoEstimateForm
+            serviceName="Реставрацию сколов и царапин"
+            source="scratch_repair_page"
+            title="Фото повреждения"
+            description="1–4 фото при хорошем освещении. Сделайте общий кадр детали и крупный план повреждения."
+          />
         </div>
       </section>
 

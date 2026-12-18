@@ -18,6 +18,7 @@ const navItems = [
       { href: '/ceramic', label: 'Керамическое покрытие' },
       { href: '/ppf', label: 'Бронирование плёнкой' },
       { href: '/scratch-repair', label: 'Реставрация сколов и царапин' },
+      { href: '/pdr', label: 'PDR — удаление вмятин' },
     ],
   },
   { href: '/gallery', label: 'Галерея' },

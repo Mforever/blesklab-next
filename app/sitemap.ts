@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/ceramic', priority: 0.9, changeFreq: 'monthly' as const },
     { path: '/ppf', priority: 0.9, changeFreq: 'monthly' as const },
     { path: '/scratch-repair', priority: 0.9, changeFreq: 'monthly' as const },
+    { path: '/pdr', priority: 0.9, changeFreq: 'monthly' as const },
     { path: '/gallery', priority: 0.8, changeFreq: 'weekly' as const },
     { path: '/promo', priority: 0.7, changeFreq: 'weekly' as const },
     { path: '/advice', priority: 0.7, changeFreq: 'weekly' as const },

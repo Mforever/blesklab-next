@@ -36,5 +36,16 @@ describe('formatOrderMessage', () => {
     expect(message).not.toContain('Автомобиль:');
     expect(message).not.toContain('Акция:');
     expect(message).not.toContain('Промокод:');
+    expect(message).not.toContain('Согласие на обработку ПД');
+  });
+
+  it('отмечает согласие и фото', () => {
+    const message = formatOrderMessage(
+      { name: 'Анна', phone: '+79620555858', consent: true },
+      { attached: 2, failed: 1 }
+    );
+    expect(message).toContain('Согласие на обработку ПД: получено');
+    expect(message).toContain('Фото: 2 шт. во вложении');
+    expect(message).toContain('Фото: 1 шт. не удалось прикрепить');
   });
 });

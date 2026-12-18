@@ -8,6 +8,7 @@ import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import CarProtectionCalculator from '@/components/ppf/CarProtectionCalculator';
 import PromoBanner from '@/components/promo/PromoBanner';
+import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
 import { useModalContext } from '@/contexts/ModalContext';
 import { usePromotions } from '@/contexts/PromotionsContext';
 
@@ -140,15 +141,12 @@ export default function PPFPageClient() {
               </div>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-black">
-              <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4&autoplay=1&loop=1&mute=1&rel=0&showinfo=0"
-                className="absolute top-0 left-0 w-full h-full"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
-                frameBorder="0"
-                title="Бронирование плёнкой"
-              />
-            </div>
+            <VkVideoPlayer
+              src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4"
+              className="rounded-2xl shadow-2xl"
+              loading="eager"
+              title="Бронирование плёнкой"
+            />
           </div>
         </div>
       </section>
@@ -204,15 +202,13 @@ export default function PPFPageClient() {
 
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {/* Видео */}
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-black">
-              <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4&autoplay=1&loop=1&mute=1&rel=0&showinfo=0"
-                className="absolute top-0 left-0 w-full h-full"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
-                frameBorder="0"
+            <div className="relative">
+              <VkVideoPlayer
+                src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4"
+                className="rounded-2xl shadow-2xl"
                 title="Самовосстановление царапин"
               />
-              <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm rounded-lg px-3 py-1.5">
+              <div className="absolute bottom-4 left-4 z-20 bg-black/50 backdrop-blur-sm rounded-lg px-3 py-1.5 pointer-events-none">
                 <span className="text-white text-xs">Самовосстановление царапин</span>
               </div>
             </div>

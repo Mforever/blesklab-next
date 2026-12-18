@@ -10,12 +10,13 @@ const SERVICE_ROUTES: Record<string, { href: string; label: string }> = {
   ceramic: { href: '/ceramic', label: 'Керамическое покрытие' },
   ppf: { href: '/ppf', label: 'Бронирование плёнкой' },
   scratch_repair: { href: '/scratch-repair', label: 'Реставрация сколов и царапин' },
+  pdr: { href: '/pdr', label: 'PDR — удаление вмятин' },
 };
 
 export default function PromoActions({ promo }: { promo: PromotionRecord }) {
   const { openModal } = useModalContext();
   const service = promo.services.find((s) => s !== 'all');
-  const primaryService = service && service !== 'scratch_repair' ? service : 'general';
+  const primaryService = service && service !== 'scratch_repair' && service !== 'pdr' ? service : 'general';
 
   return (
     <div className="flex flex-col sm:flex-row gap-3">

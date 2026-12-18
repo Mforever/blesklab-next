@@ -30,6 +30,7 @@ const SERVICE_OPTIONS: { id: PromotionRecord['services'][number]; label: string 
   { id: 'ceramic', label: 'Керамическое покрытие' },
   { id: 'ppf', label: 'Бронирование плёнкой' },
   { id: 'scratch_repair', label: 'Реставрация сколов и царапин' },
+  { id: 'pdr', label: 'Беспокрасочное удаление вмятин (PDR)' },
 ];
 
 const DISCOUNT_OPTIONS: { id: PromotionRecord['discountType']; label: string }[] = [

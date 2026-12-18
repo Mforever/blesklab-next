@@ -15,12 +15,13 @@ import {
 import { getSiteSettingsAdmin, saveSiteSettingsAdmin } from '@/lib/admin/client';
 import type {
   CeramicPrice,
+  PdrPrice,
   PolishPrice,
   PpfPrice,
   SiteSettings,
 } from '@/lib/content/schemas';
 
-type Tab = 'contacts' | 'socials' | 'polish' | 'ceramic' | 'ppf';
+type Tab = 'contacts' | 'socials' | 'polish' | 'ceramic' | 'ppf' | 'pdr';
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'contacts', label: 'Контакты и реквизиты' },
@@ -28,6 +29,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'polish', label: 'Цены: полировка' },
   { id: 'ceramic', label: 'Цены: керамика' },
   { id: 'ppf', label: 'Цены: бронирование PPF' },
+  { id: 'pdr', label: 'Цены: PDR' },
 ];
 
 export default function AdminSettingsPage() {
@@ -67,6 +69,9 @@ export default function AdminSettingsPage() {
   };
   const patchPpf = (updater: (p: PpfPrice) => PpfPrice) => {
     setSite((prev) => (prev ? { ...prev, prices: { ...prev.prices, ppf: updater(prev.prices.ppf) } } : prev));
+  };
+  const patchPdr = (updater: (p: PdrPrice) => PdrPrice) => {
+    setSite((prev) => (prev ? { ...prev, prices: { ...prev.prices, pdr: updater(prev.prices.pdr) } } : prev));
   };
 
   const handleSave = async () => {
@@ -1163,6 +1168,121 @@ export default function AdminSettingsPage() {
                     />
                     <span>Пометка «Рекомендуем»</span>
                   </label>
+                </div>
+              ))}
+            </Panel>
+          </div>
+        )}
+
+        {tab === 'pdr' && (
+          <div className="space-y-4">
+            <Panel className="space-y-4">
+              <Field label="Заголовок раздела цен">
+                <input
+                  className={inputClass}
+                  value={site.prices.pdr.title}
+                  onChange={(e) => patchPdr((p) => ({ ...p, title: e.target.value }))}
+                />
+              </Field>
+              <Field label="Примечание под ценами">
+                <textarea
+                  className={inputClass}
+                  rows={2}
+                  value={site.prices.pdr.note}
+                  onChange={(e) => patchPdr((p) => ({ ...p, note: e.target.value }))}
+                />
+              </Field>
+            </Panel>
+
+            <Panel className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-semibold">Позиции и цены «от»</h2>
+                <button
+                  type="button"
+                  className={btnSecondary}
+                  onClick={() =>
+                    patchPdr((p) => ({
+                      ...p,
+                      items: [
+                        ...p.items,
+                        { id: `item-${p.items.length + 1}`, name: '', description: '', priceFrom: 0 },
+                      ],
+                    }))
+                  }
+                >
+                  + Добавить позицию
+                </button>
+              </div>
+              {site.prices.pdr.items.map((item, index) => (
+                <div
+                  key={index}
+                  className="grid sm:grid-cols-[100px_1.2fr_1.5fr_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10"
+                >
+                  <div>
+                    <label className={labelClass}>ID</label>
+                    <input
+                      className={inputClass}
+                      value={item.id}
+                      onChange={(e) =>
+                        patchPdr((p) => ({
+                          ...p,
+                          items: p.items.map((x, i) => (i === index ? { ...x, id: e.target.value } : x)),
+                        }))
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Название</label>
+                    <input
+                      className={inputClass}
+                      value={item.name}
+                      onChange={(e) =>
+                        patchPdr((p) => ({
+                          ...p,
+                          items: p.items.map((x, i) => (i === index ? { ...x, name: e.target.value } : x)),
+                        }))
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Описание</label>
+                    <input
+                      className={inputClass}
+                      value={item.description}
+                      onChange={(e) =>
+                        patchPdr((p) => ({
+                          ...p,
+                          items: p.items.map((x, i) =>
+                            i === index ? { ...x, description: e.target.value } : x
+                          ),
+                        }))
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Цена от, ₽</label>
+                    <input
+                      type="number"
+                      min={0}
+                      className={inputClass}
+                      value={item.priceFrom}
+                      onChange={(e) =>
+                        patchPdr((p) => ({
+                          ...p,
+                          items: p.items.map((x, i) =>
+                            i === index ? { ...x, priceFrom: Number(e.target.value) || 0 } : x
+                          ),
+                        }))
+                      }
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    className={btnDanger}
+                    onClick={() => patchPdr((p) => ({ ...p, items: p.items.filter((_, i) => i !== index) }))}
+                  >
+                    Убрать
+                  </button>
                 </div>
               ))}
             </Panel>

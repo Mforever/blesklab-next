@@ -12,6 +12,7 @@ const SERVICE_LABELS: Record<string, string> = {
   ppf_partial: 'PPF (частично)',
   ppf_full: 'PPF (полностью)',
   scratch_repair: 'Реставрация',
+  pdr: 'PDR (удаление вмятин)',
 };
 
 export default function AdminGalleryPage() {

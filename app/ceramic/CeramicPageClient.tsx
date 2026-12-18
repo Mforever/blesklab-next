@@ -10,6 +10,7 @@ import { useModalContext } from '@/contexts/ModalContext';
 import { useSite } from '@/contexts/SiteContext';
 import { usePromotions } from '@/contexts/PromotionsContext';
 import PromoBanner from '@/components/promo/PromoBanner';
+import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
 
 const videoItems = [
   {
@@ -118,15 +119,12 @@ export default function CeramicPageClient() {
                 <Button variant="outline" size="large" onClick={() => router.push('/gallery')}>Смотреть работы</Button>
               </div>
             </div>
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-black">
-              <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239037&hash=fcdd6247d4c3aa76&hd=4&autoplay=1&loop=1&mute=1"
-                className="absolute top-0 left-0 w-full h-full"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
-                frameBorder="0"
-                title="Керамическое покрытие"
-              />
-            </div>
+            <VkVideoPlayer
+              src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239037&hash=fcdd6247d4c3aa76&hd=4"
+              className="rounded-2xl shadow-2xl"
+              loading="eager"
+              title="Керамическое покрытие"
+            />
           </div>
         </div>
       </section>
@@ -177,24 +175,24 @@ export default function CeramicPageClient() {
           </div>
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {videoItems.map((item, index) => (
-              <div key={index} className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-black">
+              <div key={index} className="relative">
                 {item.type === 'video' ? (
-                  <iframe
-                    src={`${item.url}&autoplay=1&loop=1&mute=1&rel=0&showinfo=0`}
-                    className="absolute top-0 left-0 w-full h-full"
-                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
-                    frameBorder="0"
+                  <VkVideoPlayer
+                    src={item.url}
+                    className="rounded-2xl shadow-2xl"
                     title={item.title}
                   />
                 ) : (
-                  <img
-                    src={item.url}
-                    alt={item.title}
-                    className="absolute top-0 left-0 w-full h-full object-cover"
-                    loading="lazy"
-                  />
+                  <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-black">
+                    <img
+                      src={item.url}
+                      alt={item.title}
+                      className="absolute top-0 left-0 w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
                 )}
-                <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm rounded-lg px-3 py-1.5">
+                <div className="absolute bottom-4 left-4 z-20 bg-black/50 backdrop-blur-sm rounded-lg px-3 py-1.5 pointer-events-none">
                   <span className="text-white text-xs">{item.title}</span>
                 </div>
               </div>

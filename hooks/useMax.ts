@@ -18,6 +18,7 @@ export interface SendOrderParams {
   ceramicPrice?: number;
   promotion?: string;
   promoCode?: string;
+  consent: boolean;
   honeypot?: string;
 }
 
@@ -32,15 +33,20 @@ export interface SendReviewParams {
 
 // Заявки и отзывы отправляются на собственные API-роуты Next.js.
 // Токен бота хранится только на сервере (MAX_BOT_TOKEN) и в браузер не попадает.
-async function postJSON(url: string, payload: unknown): Promise<boolean> {
+async function postRequest(
+  url: string,
+  body: BodyInit,
+  headers?: HeadersInit,
+  timeoutMs = 20_000
+): Promise<boolean> {
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20_000);
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
 
     const response = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      headers,
+      body,
       signal: controller.signal,
     }).finally(() => clearTimeout(timer));
 
@@ -58,9 +64,25 @@ async function postJSON(url: string, payload: unknown): Promise<boolean> {
   }
 }
 
+function postJSON(url: string, payload: unknown): Promise<boolean> {
+  return postRequest(url, JSON.stringify(payload), { 'Content-Type': 'application/json' });
+}
+
 export function useMax() {
   const sendOrder = useCallback(
-    (params: SendOrderParams) => postJSON('/api/order', params),
+    (params: SendOrderParams, photos: File[] = []) => {
+      if (photos.length === 0) {
+        return postJSON('/api/order', params);
+      }
+
+      const formData = new FormData();
+      formData.append('payload', JSON.stringify(params));
+      photos.forEach((photo) => {
+        formData.append('photos', photo, photo.name);
+      });
+      // Загрузка фото и пересылка в MAX может занять чуть больше времени.
+      return postRequest('/api/order', formData, undefined, 45_000);
+    },
     []
   );
 

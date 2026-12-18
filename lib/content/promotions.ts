@@ -1,6 +1,6 @@
 import { isPromotionActive, type PromotionRecord, type SiteSettings } from './schemas';
 
-export type PromoService = 'polish' | 'ceramic' | 'ppf' | 'scratch_repair';
+export type PromoService = 'polish' | 'ceramic' | 'ppf' | 'scratch_repair' | 'pdr';
 
 export function promotionAppliesTo(promo: PromotionRecord, service: PromoService): boolean {
   return promo.services.includes('all') || promo.services.includes(service);

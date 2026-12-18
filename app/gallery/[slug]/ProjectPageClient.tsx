@@ -5,6 +5,8 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Icon from '@/components/ui/Icon';
+import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider';
+import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
 import { useModalContext } from '@/contexts/ModalContext';
 import { parseVkVideoUrl } from '@/lib/content/vk';
 import type { ProjectRecord } from '@/lib/content/schemas';
@@ -15,6 +17,7 @@ const SERVICE_LABELS: Record<string, string> = {
   ppf_partial: 'Бронирование зон',
   ppf_full: 'Полное бронирование',
   scratch_repair: 'Реставрация',
+  pdr: 'PDR (удаление вмятин)',
 };
 
 export function ProjectPageClient({
@@ -186,13 +189,8 @@ export function ProjectPageClient({
           </div>
 
           {projectVideo && (
-            <div className="rounded-xl overflow-hidden bg-black aspect-video border border-white/10">
-              <iframe
-                src={projectVideo}
-                title={`Видео: ${project.title}`}
-                className="w-full h-full"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
-              />
+            <div className="rounded-xl overflow-hidden border border-white/10">
+              <VkVideoPlayer src={projectVideo} title={`Видео: ${project.title}`} />
             </div>
           )}
 
@@ -205,6 +203,29 @@ export function ProjectPageClient({
           </button>
         </div>
       </div>
+
+      {/* До / После */}
+      {project.beforeAfter && project.beforeAfter.length > 0 && (
+        <section className="px-4 sm:px-6 lg:px-8 pb-12 max-w-7xl mx-auto w-full">
+          <div className="text-center mb-5">
+            <span className="inline-block text-accent font-medium text-xs uppercase tracking-[0.2em] mb-2">
+              Результат
+            </span>
+            <h2 className="text-xl sm:text-2xl font-bold">До / После</h2>
+            <p className="text-text-secondary/60 text-xs mt-1">
+              Передвигайте ползунок, чтобы увидеть разницу
+            </p>
+          </div>
+          <BeforeAfterSlider
+            items={project.beforeAfter.map((item, index) => ({
+              id: index,
+              title: item.title || `Пара ${index + 1}`,
+              before: item.before,
+              after: item.after,
+            }))}
+          />
+        </section>
+      )}
     </div>
   );
 }

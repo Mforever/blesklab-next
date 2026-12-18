@@ -20,6 +20,7 @@ const SERVICE_OPTIONS: { id: BeforeAfterItem['service']; label: string }[] = [
   { id: 'scratch_repair', label: 'Реставрация сколов и царапин' },
   { id: 'ceramic', label: 'Керамическое покрытие' },
   { id: 'ppf', label: 'Бронирование плёнкой' },
+  { id: 'pdr', label: 'Беспокрасочное удаление вмятин (PDR)' },
 ];
 
 function emptyItem(order: number): BeforeAfterItem {

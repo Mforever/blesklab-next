@@ -2,13 +2,17 @@
 'use client';
 
 import { useState, useEffect, useRef, type FormEvent, type ChangeEvent } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import Icon from '@/components/ui/Icon';
+import PhotoField from '@/components/forms/PhotoField';
 import { useMax } from '@/hooks/useMax';
 import { useYandexGoal } from '@/hooks/useYandexGoal';
-import { useRouter } from 'next/navigation';
+import { usePhotoAttachments } from '@/hooks/usePhotoAttachments';
 import type { ModalCeramicInfo } from '@/hooks/useModal';
 import { useSite } from '@/contexts/SiteContext';
 import { usePromotions } from '@/contexts/PromotionsContext';
+import { normalizePhoneInput } from '@/lib/phone';
 
 interface ModalFormProps {
   isOpen: boolean;
@@ -29,27 +33,7 @@ const SERVICE_LABELS: Record<string, string> = {
   ppf: 'Бронирование плёнкой',
 };
 
-const EMPTY_FORM = { name: '', phone: '+7', car: '', message: '', website: '' };
-
-function normalizePhoneInput(input: string): string {
-  let digits = input.replace(/\D/g, '');
-  if (!digits) return '+7';
-  if (digits.startsWith('8')) digits = '7' + digits.slice(1);
-  else if (digits.startsWith('9')) digits = '7' + digits;
-  else if (!digits.startsWith('7')) digits = '7' + digits;
-  digits = digits.slice(0, 11);
-  return formatPhone(digits);
-}
-
-function formatPhone(digits: string): string {
-  if (!digits) return '+7';
-  let result = '+7';
-  if (digits.length > 1) result += ' ' + digits.slice(1, 4);
-  if (digits.length > 4) result += ' ' + digits.slice(4, 7);
-  if (digits.length > 7) result += ' ' + digits.slice(7, 9);
-  if (digits.length > 9) result += ' ' + digits.slice(9, 11);
-  return result;
-}
+const EMPTY_FORM = { name: '', phone: '+7', car: '', message: '', website: '', consent: false };
 
 export default function ModalForm({
   isOpen,
@@ -63,7 +47,6 @@ export default function ModalForm({
   ceramic,
   source,
 }: ModalFormProps) {
-  const router = useRouter();
   const site = useSite();
   const { sendOrder } = useMax();
   const { sendGoal } = useYandexGoal();
@@ -73,8 +56,9 @@ export default function ModalForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
   const [phoneError, setPhoneError] = useState<string | null>(null);
-  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const { photos, processing: photosProcessing, error: photoError, addFiles, removePhoto, clearPhotos } =
+    usePhotoAttachments();
 
   // Сброс формы при закрытии
   useEffect(() => {
@@ -84,10 +68,11 @@ export default function ModalForm({
         setPhoneError(null);
         setSubmitStatus(null);
         setIsSubmitting(false);
+        clearPhotos();
       }, 300);
       return () => clearTimeout(timer);
     }
-  }, [isOpen]);
+  }, [isOpen, clearPhotos]);
 
   // Фокус на первом поле при открытии
   useEffect(() => {
@@ -117,13 +102,6 @@ export default function ModalForm({
     return () => window.removeEventListener('keydown', handleEsc);
   }, [isOpen, onClose]);
 
-  // Очистка таймера закрытия
-  useEffect(() => {
-    return () => {
-      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    };
-  }, []);
-
   const handlePhoneChange = (e: ChangeEvent<HTMLInputElement>) => {
     const formatted = normalizePhoneInput(e.target.value);
     setFormData((prev) => ({ ...prev, phone: formatted }));
@@ -144,6 +122,9 @@ export default function ModalForm({
     const digitsOnly = formData.phone.replace(/\D/g, '');
     if (digitsOnly.length !== 11) {
       setPhoneError('Введите номер телефона полностью');
+      return;
+    }
+    if (!formData.consent) {
       return;
     }
 
@@ -176,24 +157,28 @@ export default function ModalForm({
     const servicePromo = promoService ? getPromoForService(promoService) : null;
     const promo = sourcePromo || codePromo || servicePromo || (promoService ? null : promotions[0] || null);
 
-    const success = await sendOrder({
-      name: formData.name.trim(),
-      phone: formData.phone,
-      car: formData.car.trim() || undefined,
-      service: effectiveServiceName,
-      message: formData.message.trim() || undefined,
-      source: source || 'site',
-      selectedZones: selectedZones.length > 0 ? selectedZones.join(', ') : undefined,
-      totalPrice: totalPrice > 0 ? totalPrice : undefined,
-      packageName: packageName || undefined,
-      bonus: bonus || undefined,
-      ceramicClass: ceramic?.className,
-      ceramicType: ceramic?.typeName,
-      ceramicPrice: ceramic?.price,
-      promotion: promo?.title || undefined,
-      promoCode: promoFromUrl || promo?.promoCode || undefined,
-      honeypot: formData.website || undefined,
-    });
+    const success = await sendOrder(
+      {
+        name: formData.name.trim(),
+        phone: formData.phone,
+        car: formData.car.trim() || undefined,
+        service: effectiveServiceName,
+        message: formData.message.trim() || undefined,
+        source: source || 'site',
+        selectedZones: selectedZones.length > 0 ? selectedZones.join(', ') : undefined,
+        totalPrice: totalPrice > 0 ? totalPrice : undefined,
+        packageName: packageName || undefined,
+        bonus: bonus || undefined,
+        ceramicClass: ceramic?.className,
+        ceramicType: ceramic?.typeName,
+        ceramicPrice: ceramic?.price,
+        promotion: promo?.title || undefined,
+        promoCode: promoFromUrl || promo?.promoCode || undefined,
+        consent: formData.consent,
+        honeypot: formData.website || undefined,
+      },
+      photos.map((photo) => photo.file)
+    );
 
     if (success) {
       sendGoal('form_submit', {
@@ -205,7 +190,7 @@ export default function ModalForm({
         promo: promo?.slug || 'none',
       });
       setSubmitStatus('success');
-      closeTimerRef.current = setTimeout(() => onClose(), 2000);
+      clearPhotos();
     } else {
       setSubmitStatus('error');
     }
@@ -297,135 +282,188 @@ export default function ModalForm({
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="p-6 space-y-4" noValidate>
-                {/* Honeypot для ботов */}
-                <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
-                  <label htmlFor="order-website">Сайт</label>
-                  <input
-                    id="order-website"
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={formData.website}
-                    onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                  />
-                </div>
-
-                {/* Имя */}
-                <div>
-                  <label htmlFor="order-name" className="sr-only">Ваше имя</label>
-                  <input
-                    ref={nameInputRef}
-                    id="order-name"
-                    type="text"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Ваше имя *"
-                    required
-                    maxLength={100}
-                    autoComplete="name"
-                    className="w-full px-4 py-3 bg-bg-secondary rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 text-text-primary placeholder-text-secondary/50 text-sm transition-all"
-                  />
-                </div>
-
-                {/* Телефон */}
-                <div>
-                  <label htmlFor="order-phone" className="sr-only">Телефон</label>
-                  <input
-                    id="order-phone"
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    value={formData.phone}
-                    onChange={handlePhoneChange}
-                    placeholder="+7 (___) ___-__-__"
-                    className={`w-full px-4 py-3 bg-bg-secondary rounded-xl focus:outline-none focus:ring-2 text-text-primary text-base tracking-wider transition-all ${formData.phone.length > 2 && phoneError
-                        ? 'ring-1 ring-red-500/30 focus:ring-red-500/50'
-                        : isPhoneValid
-                          ? 'ring-1 ring-green-500/30 focus:ring-green-500/50'
-                          : 'focus:ring-accent/50'
-                      }`}
-                  />
-                  {phoneError && formData.phone.length > 2 && (
-                    <p className="text-red-400/80 text-xs mt-1" role="alert">{phoneError}</p>
-                  )}
-                </div>
-
-                {/* Авто */}
-                <div>
-                  <label htmlFor="order-car" className="sr-only">Марка и модель авто</label>
-                  <input
-                    id="order-car"
-                    type="text"
-                    value={formData.car}
-                    onChange={(e) => setFormData({ ...formData, car: e.target.value })}
-                    placeholder="Марка и модель авто"
-                    maxLength={120}
-                    className="w-full px-4 py-3 bg-bg-secondary rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 text-text-primary placeholder-text-secondary/50 text-sm transition-all"
-                  />
-                </div>
-
-                {/* Сообщение */}
-                <div>
-                  <label htmlFor="order-message" className="sr-only">Комментарий</label>
-                  <textarea
-                    id="order-message"
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Ваш вопрос (необязательно)"
-                    maxLength={2000}
-                    rows={2}
-                    className="w-full px-4 py-3 bg-bg-secondary rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 text-text-primary placeholder-text-secondary/50 text-sm resize-none transition-all"
-                  />
-                </div>
-
-                {/* Кнопка */}
-                <button
-                  type="submit"
-                  disabled={isSubmitting || !formData.name.trim() || !isPhoneValid}
-                  className="w-full py-3 bg-accent hover:bg-accent-hover text-bg-primary font-medium rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed text-sm"
+              {submitStatus === 'success' ? (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  role="status"
+                  className="p-6 text-center space-y-5"
                 >
-                  {isSubmitting ? 'Отправка...' : 'Отправить'}
-                </button>
+                  <div className="w-16 h-16 rounded-full bg-green-400/10 text-green-400 flex items-center justify-center mx-auto">
+                    <Icon name="FaCheckCircle" className="w-8 h-8" />
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="text-xl font-semibold">Заявка отправлена!</h3>
+                    <p className="text-text-secondary text-sm">
+                      Продолжим в Telegram… Там удобнее обсудить детали и при необходимости прислать фото.
+                    </p>
+                  </div>
+                  <div className="space-y-2.5">
+                    <a
+                      href={site.telegram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-3 px-4 bg-accent hover:bg-accent-hover text-bg-primary font-medium rounded-xl transition-all text-sm inline-flex items-center justify-center gap-2"
+                    >
+                      <Icon name="FaTelegram" className="w-4 h-4" />
+                      Продолжить в Telegram
+                    </a>
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="w-full py-3 px-4 border border-white/15 hover:border-accent hover:text-accent text-text-secondary font-medium rounded-xl transition-all text-sm"
+                    >
+                      Закрыть
+                    </button>
+                  </div>
+                  <p className="text-xs text-text-secondary/50">
+                    Или просто дождитесь звонка — мастер свяжется с вами.
+                  </p>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleSubmit} className="p-6 space-y-4" noValidate>
+                  {/* Honeypot для ботов */}
+                  <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                    <label htmlFor="order-website">Сайт</label>
+                    <input
+                      id="order-website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                    />
+                  </div>
 
-                {/* Статусы */}
-                {submitStatus === 'success' && (
-                  <motion.div
-                    initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                    role="status"
-                    className="text-green-400 text-xs text-center p-2 bg-green-400/10 rounded-xl"
-                  >
-                    Заявка отправлена! Ответим в ближайшее время.
-                  </motion.div>
-                )}
+                  {/* Имя */}
+                  <div>
+                    <label htmlFor="order-name" className="sr-only">Ваше имя</label>
+                    <input
+                      ref={nameInputRef}
+                      id="order-name"
+                      type="text"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="Ваше имя *"
+                      required
+                      maxLength={100}
+                      autoComplete="name"
+                      className="w-full px-4 py-3 bg-bg-secondary rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 text-text-primary placeholder-text-secondary/50 text-sm transition-all"
+                    />
+                  </div>
 
-                {submitStatus === 'error' && (
-                  <motion.div
-                    initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                    role="alert"
-                    className="text-red-400 text-xs text-center p-2 bg-red-400/10 rounded-xl"
-                  >
-                    Ошибка отправки. Попробуйте ещё раз или позвоните нам: {site.phoneDisplay}
-                  </motion.div>
-                )}
-              </form>
+                  {/* Телефон */}
+                  <div>
+                    <label htmlFor="order-phone" className="sr-only">Телефон</label>
+                    <input
+                      id="order-phone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      value={formData.phone}
+                      onChange={handlePhoneChange}
+                      placeholder="+7 (___) ___-__-__"
+                      className={`w-full px-4 py-3 bg-bg-secondary rounded-xl focus:outline-none focus:ring-2 text-text-primary text-base tracking-wider transition-all ${formData.phone.length > 2 && phoneError
+                          ? 'ring-1 ring-red-500/30 focus:ring-red-500/50'
+                          : isPhoneValid
+                            ? 'ring-1 ring-green-500/30 focus:ring-green-500/50'
+                            : 'focus:ring-accent/50'
+                        }`}
+                    />
+                    {phoneError && formData.phone.length > 2 && (
+                      <p className="text-red-400/80 text-xs mt-1" role="alert">{phoneError}</p>
+                    )}
+                  </div>
 
-              {/* Политика */}
-              <div className="px-6 pb-6">
-                <p className="text-xs text-text-secondary/40 text-center">
-                  Нажимая кнопку, вы соглашаетесь с{' '}
+                  {/* Авто */}
+                  <div>
+                    <label htmlFor="order-car" className="sr-only">Марка и модель авто</label>
+                    <input
+                      id="order-car"
+                      type="text"
+                      value={formData.car}
+                      onChange={(e) => setFormData({ ...formData, car: e.target.value })}
+                      placeholder="Марка и модель авто"
+                      maxLength={120}
+                      className="w-full px-4 py-3 bg-bg-secondary rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 text-text-primary placeholder-text-secondary/50 text-sm transition-all"
+                    />
+                  </div>
+
+                  {/* Сообщение */}
+                  <div>
+                    <label htmlFor="order-message" className="sr-only">Комментарий</label>
+                    <textarea
+                      id="order-message"
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Ваш вопрос (необязательно)"
+                      maxLength={2000}
+                      rows={2}
+                      className="w-full px-4 py-3 bg-bg-secondary rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 text-text-primary placeholder-text-secondary/50 text-sm resize-none transition-all"
+                    />
+                  </div>
+
+                  {/* Фото повреждения */}
+                  <PhotoField
+                    id="order-photos"
+                    photos={photos}
+                    processing={photosProcessing}
+                    error={photoError}
+                    onAdd={addFiles}
+                    onRemove={removePhoto}
+                    label="Фото повреждения (необязательно)"
+                    hint="До 4 фото, сжимаем автоматически"
+                  />
+
+                  {/* Согласие на обработку персональных данных */}
+                  <div className="flex items-start gap-2.5">
+                    <input
+                      id="order-consent"
+                      type="checkbox"
+                      checked={formData.consent}
+                      onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                      className="mt-0.5 w-4 h-4 shrink-0 rounded bg-bg-secondary border border-white/20 accent-[var(--color-accent)] cursor-pointer"
+                    />
+                    <label htmlFor="order-consent" className="text-[11px] leading-snug text-text-secondary cursor-pointer">
+                      Согласен на обработку персональных данных и связь по заявке.{' '}
+                      <Link
+                        href="/privacy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-accent/80 hover:text-accent underline underline-offset-2"
+                      >
+                        Политика конфиденциальности
+                      </Link>
+                    </label>
+                  </div>
+
+                  {/* Кнопка */}
                   <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      setTimeout(() => router.push('/privacy'), 300);
-                    }}
-                    className="text-accent/70 hover:text-accent transition-colors"
+                    type="submit"
+                    disabled={
+                      isSubmitting ||
+                      photosProcessing ||
+                      !formData.name.trim() ||
+                      !isPhoneValid ||
+                      !formData.consent
+                    }
+                    className="w-full py-3 bg-accent hover:bg-accent-hover text-bg-primary font-medium rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed text-sm"
                   >
-                    политикой конфиденциальности
+                    {isSubmitting ? 'Отправка...' : 'Отправить'}
                   </button>
-                </p>
-              </div>
+
+                  {submitStatus === 'error' && (
+                    <motion.div
+                      initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                      role="alert"
+                      className="text-red-400 text-xs text-center p-2 bg-red-400/10 rounded-xl"
+                    >
+                      Ошибка отправки. Попробуйте ещё раз или позвоните нам: {site.phoneDisplay}
+                    </motion.div>
+                  )}
+                </form>
+              )}
             </div>
           </motion.div>
         </>

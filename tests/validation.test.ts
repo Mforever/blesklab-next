@@ -15,6 +15,7 @@ describe('orderSchema', () => {
       promotion: 'Весенняя акция',
       promoCode: 'SPRING15',
       totalPrice: 12000,
+      consent: true,
     });
     expect(parsed.success).toBe(true);
     if (parsed.success) {
@@ -26,8 +27,14 @@ describe('orderSchema', () => {
   });
 
   it('отклоняет слишком короткий телефон и пустое имя', () => {
-    expect(orderSchema.safeParse({ name: 'Иван', phone: '+7 962' }).success).toBe(false);
-    expect(orderSchema.safeParse({ name: '', phone: '+79620555858' }).success).toBe(false);
+    expect(orderSchema.safeParse({ name: 'Иван', phone: '+7 962', consent: true }).success).toBe(false);
+    expect(orderSchema.safeParse({ name: '', phone: '+79620555858', consent: true }).success).toBe(false);
+  });
+
+  it('требует согласие на обработку персональных данных', () => {
+    expect(orderSchema.safeParse({ name: 'Иван', phone: '+79620555858' }).success).toBe(false);
+    expect(orderSchema.safeParse({ name: 'Иван', phone: '+79620555858', consent: false }).success).toBe(false);
+    expect(orderSchema.safeParse({ name: 'Иван', phone: '+79620555858', consent: true }).success).toBe(true);
   });
 
   it('принимает массив зон', () => {
@@ -35,6 +42,7 @@ describe('orderSchema', () => {
       name: 'Иван',
       phone: '+79620555858',
       selectedZones: ['hood', 'roof'],
+      consent: true,
     });
     expect(parsed.success).toBe(true);
   });
@@ -74,7 +82,7 @@ describe('normalizePhoneForDisplay', () => {
 
 describe('formatZodError', () => {
   it('возвращает сообщение первой ошибки', () => {
-    const parsed = orderSchema.safeParse({ name: '', phone: '+79620555858' });
+    const parsed = orderSchema.safeParse({ name: '', phone: '+79620555858', consent: true });
     expect(parsed.success).toBe(false);
     if (!parsed.success) {
       expect(typeof formatZodError(parsed.error)).toBe('string');

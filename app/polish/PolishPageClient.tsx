@@ -10,6 +10,8 @@ import { useSite } from '@/contexts/SiteContext';
 import { usePromotions } from '@/contexts/PromotionsContext';
 import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider';
 import PromoBanner from '@/components/promo/PromoBanner';
+import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
+import PhotoEstimateForm from '@/components/forms/PhotoEstimateForm';
 import type { BeforeAfterItem } from '@/lib/content/schemas';
 
 const benefits = [
@@ -112,15 +114,12 @@ export default function PolishPageClient({ beforeAfterItems }: { beforeAfterItem
                 <Button variant="outline" size="large" onClick={() => router.push('/gallery')}>Смотреть работы</Button>
               </div>
             </div>
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-black">
-              <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4&autoplay=1&loop=1&mute=1&rel=0&showinfo=0"
-                className="absolute top-0 left-0 w-full h-full"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
-                frameBorder="0"
-                title="Полировка кузова — процесс"
-              />
-            </div>
+            <VkVideoPlayer
+              src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4"
+              className="rounded-2xl shadow-2xl"
+              loading="eager"
+              title="Полировка кузова — процесс"
+            />
           </div>
         </div>
       </section>
@@ -315,6 +314,25 @@ export default function PolishPageClient({ beforeAfterItems }: { beforeAfterItem
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Оценка по фото */}
+      <section id="photo-estimate" className="py-16 bg-bg-secondary scroll-mt-28">
+        <div className="container-custom max-w-2xl">
+          <div className="text-center mb-8">
+            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Быстрая оценка</span>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Оценим полировку по фото</h2>
+            <p className="text-text-secondary max-w-2xl mx-auto">
+              Пришлите фото царапин и состояния ЛКП — мастер посмотрит и перезвонит с ориентировочной стоимостью.
+            </p>
+          </div>
+          <PhotoEstimateForm
+            serviceName="Полировку кузова"
+            source="polish_page"
+            title="Фото повреждений"
+            description="1–4 фото при хорошем освещении. Если сомневаетесь, подойдёт ли полировка, — приложите общий план и крупный кадр."
+          />
         </div>
       </section>
 

@@ -175,11 +175,11 @@ function useUpload(folder: string) {
     />
   );
 
-  const uploadButton = (onUploaded: (src: string) => void) => {
+  const uploadButton = (onUploaded: (src: string) => void, label = 'Загрузить файл') => {
     pendingCallback.current = onUploaded;
     return (
       <button type="button" className={btnSecondary} onClick={openFileDialog} disabled={uploading}>
-        {uploading ? 'Загрузка...' : 'Загрузить файл'}
+        {uploading ? 'Загрузка...' : label}
       </button>
     );
   };
@@ -305,6 +305,97 @@ export function ImageUrlField({
       {fileInput}
       {hint && <p className="text-[11px] text-text-secondary/50">{hint}</p>}
       {error && <p className="text-[11px] text-red-400">{error}</p>}
+    </div>
+  );
+}
+
+// Компактная карточка фото для галереи кейса:
+// миниатюра слева, справа alt-текст и подпись с авто-ростом, ниже — URL и замена файла.
+export function PhotoCardField({
+  value,
+  onChange,
+  folder,
+}: {
+  value: { src: string; alt: string; caption: string };
+  onChange: (value: { src: string; alt: string; caption: string }) => void;
+  folder: string;
+}) {
+  const { uploadButton, fileInput, error, previewSrc, clearPreview } = useUpload(folder);
+  const [failedSrc, setFailedSrc] = useState('');
+  const displaySrc = value.src ? previewSrc || value.src : '';
+  const failed = !!displaySrc && failedSrc === displaySrc;
+  const captionRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const el = captionRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+  }, [value.caption]);
+
+  return (
+    <div className="flex flex-col sm:flex-row gap-3">
+      {/* Миниатюра */}
+      <div className="w-full sm:w-32 h-32 sm:h-24 shrink-0 rounded-lg overflow-hidden bg-bg-element border border-white/10">
+        {displaySrc ? (
+          failed ? (
+            <div className="w-full h-full flex items-center justify-center px-2 text-center text-[10px] text-text-secondary">
+              Появится после сохранения и деплоя
+            </div>
+          ) : (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              key={displaySrc}
+              src={displaySrc}
+              alt={value.alt || value.caption || 'Фото кейса'}
+              className="w-full h-full object-cover"
+              onError={() => setFailedSrc(displaySrc)}
+            />
+          )
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-center px-2 text-[10px] text-text-secondary/50">
+            Нет фото
+          </div>
+        )}
+      </div>
+
+      {/* Поля */}
+      <div className="flex-1 min-w-0 space-y-2">
+        <input
+          className={inputClass}
+          value={value.alt}
+          onChange={(e) => onChange({ ...value, alt: e.target.value })}
+          placeholder="Alt-текст (для SEO и доступности)"
+        />
+        <div>
+          <textarea
+            ref={captionRef}
+            className={`${inputClass} resize-none overflow-hidden leading-snug`}
+            rows={1}
+            maxLength={500}
+            value={value.caption}
+            onChange={(e) => onChange({ ...value, caption: e.target.value })}
+            placeholder="Подпись к фото"
+          />
+          <div className="flex justify-end mt-0.5">
+            <span className="text-[10px] text-text-secondary/40">{value.caption.length}/500</span>
+          </div>
+        </div>
+        <div className="flex gap-2">
+          <input
+            className={`${inputClass} min-w-0 flex-1`}
+            value={value.src}
+            onChange={(e) => {
+              clearPreview();
+              onChange({ ...value, src: e.target.value });
+            }}
+            placeholder="/images/gallery/... или https://..."
+          />
+          {uploadButton((src) => onChange({ ...value, src }), value.src ? 'Заменить' : 'Загрузить')}
+        </div>
+        {error && <p className="text-[11px] text-red-400">{error}</p>}
+        {fileInput}
+      </div>
     </div>
   );
 }
