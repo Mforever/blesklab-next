@@ -306,7 +306,7 @@
         {
           "id": "optimal",
           "name": "Оптимальный",
-          "description": "Полная защита передней части",
+          "description": "Защита передней части",
           "zones": [
             "hood",
             "headlights",
