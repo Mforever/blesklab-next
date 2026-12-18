@@ -78,7 +78,7 @@ export async function POST(request: Request) {
   const chatId = process.env.MAX_CHAT_ID || '';
 
   if (token && chatId) {
-    const result = await sendMaxMessage(formatReviewMessage(body, reviewId), chatId, token, { format: 'text' });
+    const result = await sendMaxMessage(formatReviewMessage(body, reviewId), chatId, token);
     if (!result) {
       console.error('[review] Не удалось отправить уведомление в MAX');
     }

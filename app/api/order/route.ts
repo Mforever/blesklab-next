@@ -95,7 +95,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: false, error: 'MAX not configured' }, { status: 500 });
   }
 
-  const result = await sendMaxMessage(formatOrderMessage(body), chatId, token, { format: 'text' });
+  const result = await sendMaxMessage(formatOrderMessage(body), chatId, token);
 
   if (!result) {
     return NextResponse.json({ success: false, error: 'MAX API error' }, { status: 502 });

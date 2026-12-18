@@ -1,17 +1,19 @@
 // Отправка сообщений через API мессенджера MAX.
-// Проверка TLS всегда включена. Если на сервере отсутствует корневой сертификат
-// Russian Trusted Root CA, укажите путь к нему в MAX_CA_CERT_PATH или NODE_EXTRA_CA_CERTS.
+// По умолчанию используем botapi.max.ru: у него публичный сертификат,
+// который доверен стандартным хранилищам. Если задан MAX_API_HOST (можно
+// несколько хостов через запятую), используем его; иначе при сетевой ошибке
+// пробуем platform-api.max.ru. Для нестандартных CA поддерживается MAX_CA_CERT_PATH.
 import fs from 'fs';
 import https from 'https';
 
-const MAX_API_HOST = 'platform-api2.max.ru';
+const DEFAULT_MAX_API_HOSTS = ['botapi.max.ru', 'platform-api.max.ru'];
 const MAX_API_PATH = '/messages';
 const MAX_TIMEOUT_MS = 10_000;
 
 export interface MaxMessagePayload {
   text: string;
   notify?: boolean;
-  format?: 'markdown' | 'html' | 'text';
+  format?: 'markdown' | 'html';
 }
 
 function loadCaCertificate(): string | undefined {
@@ -25,29 +27,31 @@ function loadCaCertificate(): string | undefined {
   }
 }
 
-/**
- * Отправить сообщение в MAX.
- * @returns объект ответа MAX API при успехе, или null при ошибке.
- */
-export function sendMaxMessage(
-  text: string,
+function getApiHosts(): string[] {
+  const raw = process.env.MAX_API_HOST;
+  if (raw && raw.trim()) {
+    const hosts = raw
+      .split(',')
+      .map((host) => host.trim())
+      .filter(Boolean);
+    if (hosts.length > 0) return hosts;
+  }
+  return DEFAULT_MAX_API_HOSTS;
+}
+
+function postToHost(
+  host: string,
   chatId: string,
   token: string,
-  opts: { notify?: boolean; format?: 'markdown' | 'html' | 'text' } = {}
-): Promise<unknown | null> {
-  return new Promise((resolve) => {
-    const body = JSON.stringify({
-      text,
-      notify: opts.notify ?? true,
-      format: opts.format ?? 'text',
-    });
-
+  body: string
+): Promise<{ status: number; raw: string }> {
+  return new Promise((resolve, reject) => {
     const fullPath = `${MAX_API_PATH}?chat_id=${encodeURIComponent(chatId)}`;
     const ca = loadCaCertificate();
 
     const req = https.request(
       {
-        hostname: MAX_API_HOST,
+        hostname: host,
         path: fullPath,
         method: 'POST',
         headers: {
@@ -64,35 +68,56 @@ export function sendMaxMessage(
         res.on('data', (chunk) => {
           raw += chunk;
         });
-        res.on('end', () => {
-          const status = res.statusCode || 0;
-          if (status >= 300) {
-            console.error('[max] HTTP error:', status, raw.slice(0, 500));
-            resolve(null);
-            return;
-          }
-          try {
-            resolve(raw ? JSON.parse(raw) : { ok: true });
-          } catch {
-            console.error('[max] Некорректный JSON ответа:', raw.slice(0, 200));
-            resolve(null);
-          }
-        });
+        res.on('end', () => resolve({ status: res.statusCode || 0, raw }));
       }
     );
 
-    req.on('timeout', () => {
-      console.error('[max] Таймаут запроса');
-      req.destroy();
-      resolve(null);
-    });
-
-    req.on('error', (error) => {
-      console.error('[max] Ошибка запроса:', error.message);
-      resolve(null);
-    });
-
+    req.on('error', reject);
     req.write(body);
     req.end();
   });
+}
+
+/**
+ * Отправить сообщение в MAX.
+ * @returns объект ответа MAX API при успехе, или null при ошибке.
+ */
+export async function sendMaxMessage(
+  text: string,
+  chatId: string,
+  token: string,
+  opts: { notify?: boolean; format?: 'markdown' | 'html' } = {}
+): Promise<unknown | null> {
+  const payload: MaxMessagePayload = {
+    text,
+    notify: opts.notify ?? true,
+  };
+  // В API MAX поле format принимает только markdown/html; для обычного текста его нельзя передавать.
+  if (opts.format) payload.format = opts.format;
+  const body = JSON.stringify(payload);
+
+  const hosts = getApiHosts();
+  let lastError = '';
+
+  for (const host of hosts) {
+    try {
+      const { status, raw } = await postToHost(host, chatId, token, body);
+      if (status >= 300) {
+        console.error(`[max] ${host} HTTP error:`, status, raw.slice(0, 500));
+        return null;
+      }
+      try {
+        return raw ? JSON.parse(raw) : { ok: true };
+      } catch {
+        console.error('[max] Некорректный JSON ответа:', raw.slice(0, 200));
+        return null;
+      }
+    } catch (error) {
+      lastError = (error as Error).message;
+      console.error(`[max] ${host}: ошибка запроса:`, lastError);
+    }
+  }
+
+  console.error('[max] Не удалось отправить сообщение ни через один хост:', lastError);
+  return null;
 }
