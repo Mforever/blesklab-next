@@ -147,7 +147,7 @@
         {
           "id": "bumper_front",
           "name": "Передний бампер",
-          "price": 18000,
+          "price": 20000,
           "category": "front"
         },
         {
@@ -324,7 +324,7 @@
             "roof_stripe",
             "rockers_inner_max"
           ],
-          "price": 92500,
+          "price": 94500,
           "discount": 10,
           "bonus": "места под ручками"
         },
