@@ -275,6 +275,12 @@
           "name": "Полоса на крылья (2 крыла)",
           "price": 5000,
           "category": "front"
+        },
+        {
+          "id": "zone-24",
+          "name": "Зона разгрузки (полоса на заднем бампере)",
+          "price": 3500,
+          "category": "rear"
         }
       ],
       "packages": [
@@ -311,7 +317,7 @@
         {
           "id": "premium",
           "name": "Премиум",
-          "description": "Перед + крыша + стойки",
+          "description": "Перед + крыша + стойки + пороги (внутри до замков)",
           "zones": [
             "hood",
             "bumper_front",
