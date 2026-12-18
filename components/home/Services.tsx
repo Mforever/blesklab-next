@@ -48,7 +48,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-bg-secondary overflow-hidden" id="services">
+    <section className="py-16 sm:py-20 bg-bg-secondary overflow-hidden" id="services">
       <div className="container-custom">
         <div className="text-center mb-8 sm:mb-12 lg:mb-14">
           <span className="inline-block text-accent font-medium text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] mb-3 sm:mb-4">

@@ -9,7 +9,7 @@ export default function GalleryPreview({ projects }: { projects: ProjectRecord[]
     .slice(0, 4);
 
   return (
-    <section className="py-16 sm:py-20 bg-bg-secondary">
+    <section className="py-16 sm:py-20 bg-bg-primary">
       <div className="container-custom">
         <div className="text-center mb-10 sm:mb-12">
           <span className="inline-block text-accent font-medium text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] mb-3 sm:mb-4">
@@ -24,12 +24,12 @@ export default function GalleryPreview({ projects }: { projects: ProjectRecord[]
         {previewProjects.length === 0 ? (
           <p className="text-center text-text-secondary text-sm">Проекты скоро появятся.</p>
         ) : (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
             {previewProjects.map((project) => (
               <Link
                 key={project.slug}
                 href={`/gallery/${project.slug}`}
-                className="group"
+                className="group w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.5rem)]"
               >
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
                   <Image

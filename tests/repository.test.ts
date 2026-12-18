@@ -47,9 +47,9 @@ describe('content repository', () => {
     const promos = getActivePromotions();
     const winter = promos.find((p) => p.slug === 'winter-2026');
     expect(winter).toBeDefined();
-    expect(winter?.promoCode).toBe('ZIMA10');
+    expect(winter?.promoCode).toBe('ZIMA15');
     expect(winter?.discountType).toBe('percent');
-    expect(winter?.discountValue).toBe(10);
+    expect(winter?.discountValue).toBe(15);
   });
 
   it('все файлы контента на месте', () => {

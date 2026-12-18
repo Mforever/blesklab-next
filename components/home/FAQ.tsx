@@ -60,7 +60,7 @@ export default function FAQ() {
   };
 
   return (
-    <section className="py-20 bg-bg-secondary">
+    <section className="py-16 sm:py-20 bg-bg-primary">
       <div className="container-custom max-w-3xl">
         <div className="text-center mb-12">
           <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">

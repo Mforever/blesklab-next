@@ -1,5 +1,5 @@
 // app/advice/page.tsx
-import { getAllArticles } from '@/lib/content/repository';
+import { getActivePromotions, getAllArticles } from '@/lib/content/repository';
 import AdvicePageClient from './AdvicePageClient';
 import type { Metadata } from 'next';
 
@@ -18,5 +18,6 @@ export const metadata: Metadata = {
 
 export default function AdvicePage() {
   const articles = getAllArticles();
-  return <AdvicePageClient articles={articles} />;
+  const promos = getActivePromotions();
+  return <AdvicePageClient articles={articles} promos={promos} />;
 }

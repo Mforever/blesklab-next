@@ -30,10 +30,18 @@ export default function Contacts() {
       link: site.telegram,
       linkText: 'Написать',
     },
+    {
+      id: 'instagram',
+      icon: 'FaInstagram',
+      title: 'Instagram',
+      lines: [site.instagramHandle],
+      link: site.instagram,
+      linkText: 'Открыть',
+    },
   ];
 
   return (
-    <section className="py-20 bg-bg-primary" id="contacts">
+    <section className="py-16 sm:py-20 bg-bg-secondary" id="contacts">
       <div className="container-custom">
         <div className="text-center mb-12">
           <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
@@ -46,7 +54,7 @@ export default function Contacts() {
         </div>
 
         {/* Карточки контактов */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {contactCards.map((card) => (
             <div
               key={card.id}

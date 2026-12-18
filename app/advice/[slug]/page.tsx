@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ArticleRating from '@/components/ui/ArticleRating';
-import { getAllArticles, getArticleBySlug, getSiteSettings } from '@/lib/content/repository';
+import PromoBanner from '@/components/promo/PromoBanner';
+import { getActivePromotions, getAllArticles, getArticleBySlug, getSiteSettings } from '@/lib/content/repository';
 import { sanitizeArticleHtml } from '@/lib/content/sanitize';
 import { parseVkVideoUrl } from '@/lib/content/vk';
 
@@ -64,6 +65,7 @@ export default async function ArticlePage({
 }) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
+  const promos = getActivePromotions();
 
   if (!article) {
     notFound();
@@ -160,6 +162,12 @@ export default async function ArticlePage({
         />
 
         <ArticleRating slug={slug} />
+
+        {promos.length > 0 && (
+          <div className="mt-8">
+            <PromoBanner promotions={promos} />
+          </div>
+        )}
       </div>
     </div>
   );

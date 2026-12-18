@@ -1,7 +1,7 @@
 // app/gallery/page.tsx
 import GalleryPageClient from './GalleryPageClient';
 import type { Metadata } from 'next';
-import { getAllProjects } from '@/lib/content/repository';
+import { getActivePromotions, getAllProjects } from '@/lib/content/repository';
 
 export const metadata: Metadata = {
   title: 'Портфолио работ — детейлинг в Омске',
@@ -19,5 +19,6 @@ export const metadata: Metadata = {
 
 export default function GalleryPage() {
   const projects = getAllProjects();
-  return <GalleryPageClient projects={projects} />;
+  const promos = getActivePromotions();
+  return <GalleryPageClient projects={projects} promos={promos} />;
 }

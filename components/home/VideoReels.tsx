@@ -124,7 +124,7 @@ export default function VideoReels({ items }: { items: ReelRecord[] }) {
   };
 
   return (
-    <section className="py-16 sm:py-20 bg-bg-primary overflow-hidden">
+    <section className="py-16 sm:py-20 bg-bg-secondary overflow-hidden">
       <div className="container-custom">
         <div className="text-center mb-8 sm:mb-10">
           <span className="inline-block text-accent font-medium text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] mb-3 sm:mb-4">
@@ -169,7 +169,7 @@ export default function VideoReels({ items }: { items: ReelRecord[] }) {
             style={{ scrollSnapType: 'x mandatory' }}
           >
             {/* Левый спейсер для центрирования крайних карточек */}
-            <div className="shrink-0" style={{ width: 'calc(50vw - 140px)' }} />
+            <div className="shrink-0" style={{ width: 'calc(50% - 140px)' }} />
 
             {reels.map((reel, idx) => {
               const isActive = idx === currentIndex;
@@ -264,7 +264,7 @@ export default function VideoReels({ items }: { items: ReelRecord[] }) {
             })}
 
             {/* Правый спейсер */}
-            <div className="shrink-0" style={{ width: 'calc(50vw - 140px)' }} />
+            <div className="shrink-0" style={{ width: 'calc(50% - 140px)' }} />
           </div>
         </div>
       </div>

@@ -37,10 +37,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <PromoBlock promotions={promotions} />
       <Services />
       <Advantages />
       <BeforeAfterBlock items={beforeAfter} />
+      <PromoBlock promotions={promotions} />
       <VideoReels items={reels} />
       <GalleryPreview projects={projects} />
       <Reviews reviews={reviews} />

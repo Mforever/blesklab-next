@@ -3,7 +3,8 @@
 
 import Link from 'next/link';
 import Icon from '@/components/ui/Icon';
-import type { ArticleRecord } from '@/lib/content/schemas';
+import PromoBanner from '@/components/promo/PromoBanner';
+import type { ArticleRecord, PromotionRecord } from '@/lib/content/schemas';
 
 const CATEGORY_LABELS: Record<string, string> = {
   ceramic: 'Керамика',
@@ -15,9 +16,10 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 interface AdvicePageClientProps {
   articles: ArticleRecord[];
+  promos: PromotionRecord[];
 }
 
-export default function AdvicePageClient({ articles }: AdvicePageClientProps) {
+export default function AdvicePageClient({ articles, promos }: AdvicePageClientProps) {
   return (
     <div className="min-h-screen bg-bg-primary pt-24 sm:pt-32 pb-20">
       <div className="container-custom">
@@ -76,6 +78,11 @@ export default function AdvicePageClient({ articles }: AdvicePageClientProps) {
                 </div>
               </Link>
             ))}
+          </div>
+        )}
+        {promos.length > 0 && (
+          <div className="mt-12">
+            <PromoBanner promotions={promos} />
           </div>
         )}
       </div>

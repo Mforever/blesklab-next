@@ -4,9 +4,10 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ProjectRecord } from '@/lib/content/schemas';
+import PromoBanner from '@/components/promo/PromoBanner';
+import type { ProjectRecord, PromotionRecord } from '@/lib/content/schemas';
 
-export default function GalleryPageClient({ projects }: { projects: ProjectRecord[] }) {
+export default function GalleryPageClient({ projects, promos }: { projects: ProjectRecord[]; promos: PromotionRecord[] }) {
   const sortedProjects = [...projects].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
@@ -57,6 +58,11 @@ export default function GalleryPageClient({ projects }: { projects: ProjectRecor
                 </Link>
               </motion.div>
             ))}
+          </div>
+        )}
+        {promos.length > 0 && (
+          <div className="mt-12">
+            <PromoBanner promotions={promos} />
           </div>
         )}
       </div>

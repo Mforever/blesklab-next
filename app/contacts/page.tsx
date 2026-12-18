@@ -1,7 +1,8 @@
 ﻿// app/contacts/page.tsx
 import Icon from '@/components/ui/Icon';
 import type { Metadata } from 'next';
-import { getSiteSettings } from '@/lib/content/repository';
+import PromoBanner from '@/components/promo/PromoBanner';
+import { getActivePromotions, getSiteSettings } from '@/lib/content/repository';
 
 export const metadata: Metadata = {
   title: 'Контакты детейлинг-студии в Омске — адрес, телефон, карта',
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 
 export default function ContactsPage() {
   const site = getSiteSettings();
+  const promos = getActivePromotions();
   const contactCards = [
     {
       id: 'address',
@@ -59,6 +61,12 @@ export default function ContactsPage() {
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Контакты — детейлинг-студия в Омске</h1>
           <div className="w-20 h-1 bg-accent mx-auto mb-6 rounded-full" />
         </div>
+
+        {promos.length > 0 && (
+          <div className="mb-12">
+            <PromoBanner promotions={promos} />
+          </div>
+        )}
 
         {/* Карточки */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">

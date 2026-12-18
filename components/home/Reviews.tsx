@@ -83,7 +83,7 @@ export default function Reviews({ reviews }: { reviews: ReviewRecord[] }) {
   };
 
   return (
-    <section className="py-16 sm:py-20 bg-bg-primary">
+    <section className="py-16 sm:py-20 bg-bg-secondary">
       <div className="container-custom">
         <div className="text-center mb-10 sm:mb-12">
           <span className="inline-block text-accent font-medium text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] mb-3 sm:mb-4">
@@ -122,11 +122,11 @@ export default function Reviews({ reviews }: { reviews: ReviewRecord[] }) {
         </div>
 
         {/* Карточки отзывов */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mb-6 sm:mb-8">
           {visibleReviews.map((review) => (
             <div
               key={review.id}
-              className="bg-bg-element rounded-xl p-4 sm:p-5 border border-white/5 hover:border-accent/20 transition-all"
+              className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-bg-element rounded-xl p-4 sm:p-5 border border-white/5 hover:border-accent/20 transition-all"
             >
               <div className="flex justify-between items-start mb-3">
                 <div>
