@@ -135,11 +135,6 @@
           "zones": 5,
           "percent": 7,
           "label": "5+ зон"
-        },
-        {
-          "zones": 10,
-          "percent": 10,
-          "label": "10+ зон"
         }
       ],
       "zones": [
@@ -158,7 +153,7 @@
         {
           "id": "grille",
           "name": "Решётка переднего бампера",
-          "price": 5000,
+          "price": 6000,
           "category": "front"
         },
         {
@@ -176,7 +171,7 @@
         {
           "id": "fenders_front",
           "name": "Передние крылья",
-          "price": 16000,
+          "price": 17000,
           "category": "front"
         },
         {
@@ -188,13 +183,13 @@
         {
           "id": "pillars_windshield",
           "name": "Стойки лобового стекла",
-          "price": 6000,
+          "price": 7000,
           "category": "front"
         },
         {
           "id": "roof_stripe",
           "name": "Полоса на крышу",
-          "price": 4000,
+          "price": 4500,
           "category": "roof"
         },
         {
@@ -266,8 +261,20 @@
         {
           "id": "full_body",
           "name": "Полное бронирование кузова",
-          "price": 200000,
+          "price": 240000,
           "category": "full"
+        },
+        {
+          "id": "zone-22",
+          "name": "Полоса на капот 50см",
+          "price": 8000,
+          "category": "front"
+        },
+        {
+          "id": "zone-23",
+          "name": "Полоса на крылья (2 крыла)",
+          "price": 5000,
+          "category": "front"
         }
       ],
       "packages": [
@@ -276,10 +283,11 @@
           "name": "Базовый",
           "description": "Защита самых уязвимых зон",
           "zones": [
-            "bumper_front",
             "headlights",
-            "foglights",
-            "mirrors"
+            "mirrors",
+            "rockers_inner_standard",
+            "zone-23",
+            "zone-22"
           ],
           "price": 30000,
           "discount": 5
@@ -290,14 +298,14 @@
           "description": "Полная защита передней части",
           "zones": [
             "hood",
-            "bumper_front",
             "headlights",
-            "foglights",
             "mirrors",
+            "pillars_windshield",
+            "roof_stripe",
             "fenders_front"
           ],
-          "price": 67000,
-          "discount": 8,
+          "price": 57500,
+          "discount": 7,
           "popular": true
         },
         {
@@ -311,11 +319,14 @@
             "foglights",
             "mirrors",
             "fenders_front",
-            "roof",
-            "pillars_windshield"
+            "pillars_windshield",
+            "grille",
+            "roof_stripe",
+            "rockers_inner_max"
           ],
-          "price": 74000,
-          "discount": 10
+          "price": 92500,
+          "discount": 10,
+          "bonus": "места под ручками"
         },
         {
           "id": "full_body",
@@ -324,7 +335,7 @@
           "zones": [
             "full_body"
           ],
-          "price": 200000,
+          "price": 240000,
           "discount": 0,
           "bonus": "Антидождь на все стёкла в подарок"
         }
@@ -336,36 +347,6 @@
         "rear": "Задняя часть",
         "full": "Полное бронирование"
       }
-    },
-    "pdr": {
-      "title": "PDR — беспокрасочное удаление вмятин",
-      "note": "Цены ориентировочные, «от». Точная стоимость — после осмотра автомобиля: она зависит от размера вмятины, расположения и доступа к обратной стороне детали.",
-      "items": [
-        {
-          "id": "small",
-          "name": "Мелкая вмятина",
-          "description": "До 3 см, без повреждения лака",
-          "priceFrom": 2000
-        },
-        {
-          "id": "medium",
-          "name": "Средняя вмятина",
-          "description": "До 7 см, ровная поверхность",
-          "priceFrom": 3500
-        },
-        {
-          "id": "large",
-          "name": "Крупная или сложная вмятина",
-          "description": "Более 7 см, ребро жёсткости, сложная геометрия",
-          "priceFrom": 6000
-        },
-        {
-          "id": "hail",
-          "name": "Град (за элемент)",
-          "description": "Множественные вмятины на одной детали",
-          "priceFrom": 4000
-        }
-      ]
     }
   }
 }
