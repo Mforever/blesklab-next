@@ -168,6 +168,26 @@
         "src": "/images/gallery/2026/12/img-20261218-223200-fc954238.webp",
         "alt": "Таета ленд крузер 200",
         "caption": "Двухсотик старичок снова бодрячком."
+      },
+      {
+        "src": "/images/gallery/2026/12/img-20261218-212936-6af1b82d.webp",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "src": "/images/gallery/2026/12/img-20261218-212941-9aab19df.webp",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "src": "/images/gallery/2026/12/img-20261218-212855-52c1a5fb.webp",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "src": "/images/gallery/2026/12/img-20261218-212900-2263f074.webp",
+        "alt": "",
+        "caption": ""
       }
     ],
     "video": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239040&hd=4",
@@ -198,6 +218,6 @@
     "status": "published",
     "order": 0,
     "createdAt": "2026-12-18T15:16:37.783Z",
-    "updatedAt": "2026-12-18T17:23:55.297Z"
+    "updatedAt": "2026-12-18T17:25:35.667Z"
   }
 ]
