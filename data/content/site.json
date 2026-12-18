@@ -345,10 +345,27 @@
           "name": "Полное бронирование",
           "description": "Весь кузов под защитой",
           "zones": [
-            "full_body"
+            "full_body",
+            "hood",
+            "bumper_front",
+            "grille",
+            "headlights",
+            "foglights",
+            "fenders_front",
+            "mirrors",
+            "pillars_windshield",
+            "roof",
+            "doors_all",
+            "door_pillars",
+            "rockers_outer",
+            "rockers_inner_max",
+            "rear_fenders",
+            "trunk",
+            "bumper_rear",
+            "rear_lights"
           ],
-          "price": 240000,
-          "discount": 0,
+          "price": 236000,
+          "discount": 10,
           "bonus": "Антидождь на все стёкла в подарок"
         }
       ],
