@@ -1,6 +1,7 @@
 ﻿// components/home/Contacts.tsx
 import Link from 'next/link';
 import Icon from '@/components/ui/Icon';
+import Reveal from '@/components/ui/Reveal';
 import { getSiteSettings } from '@/lib/content/repository';
 
 export default function Contacts() {
@@ -41,65 +42,63 @@ export default function Contacts() {
   ];
 
   return (
-    <section className="py-16 sm:py-20 bg-bg-secondary" id="contacts">
+    <section className="section-surface section-surface-reverse bg-bg-secondary py-16 sm:py-20" id="contacts">
       <div className="container-custom">
-        <div className="text-center mb-12">
-          <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
-            Свяжитесь с нами
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Контакты</h2>
-          <p className="text-text-secondary max-w-2xl mx-auto">
-            Ответим на все вопросы и поможем подобрать оптимальную услугу
-          </p>
-        </div>
+        <Reveal className="mb-12">
+          <div className="text-center">
+            <span className="mb-4 inline-block text-sm font-medium uppercase tracking-[0.2em] text-accent">
+              Свяжитесь с нами
+            </span>
+            <h2 className="mb-4 text-3xl font-bold md:text-4xl">Контакты</h2>
+            <p className="mx-auto max-w-2xl text-text-secondary">
+              Ответим на все вопросы и поможем подобрать оптимальную услугу
+            </p>
+          </div>
+        </Reveal>
 
         {/* Карточки контактов */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {contactCards.map((card) => (
-            <div
-              key={card.id}
-              className="group bg-bg-element rounded-xl p-6 text-center border border-white/5 hover:border-accent/20 transition-all duration-300 hover:scale-[1.02]"
-            >
-              <div className="w-14 h-14 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/20 group-hover:scale-110 transition-all duration-300">
-                <Icon name={card.icon} className="text-accent text-xl" />
+        <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {contactCards.map((card, index) => (
+            <Reveal key={card.id} delay={index * 0.07} className="h-full">
+              <div className="group h-full rounded-xl border border-white/5 bg-bg-element p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-[0_16px_40px_rgba(0,0,0,0.3),0_0_24px_rgba(145,203,125,0.08)]">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-accent/10 transition-all duration-300 group-hover:scale-110 group-hover:bg-accent/20">
+                  <Icon name={card.icon} className="text-xl text-accent" />
+                </div>
+                <h3 className="mb-3 text-lg font-bold">{card.title}</h3>
+                {card.lines.map((line, i) => (
+                  <p key={i} className="text-sm text-text-secondary">
+                    {line}
+                  </p>
+                ))}
+                {card.note && <p className="mt-2 text-xs text-text-secondary/70">{card.note}</p>}
+                {card.noteSmall && <p className="mt-1 text-xs text-accent">{card.noteSmall}</p>}
+                {card.link && (
+                  <a
+                    href={card.link}
+                    target={card.link.startsWith('http') ? '_blank' : undefined}
+                    rel={card.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="mt-4 inline-flex items-center gap-2 rounded-md text-sm font-medium text-accent transition-all hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-element"
+                  >
+                    {card.linkText}
+                    <Icon name="FaArrowRight" className="h-3 w-3" />
+                  </a>
+                )}
               </div>
-              <h3 className="font-bold text-lg mb-3">{card.title}</h3>
-              {card.lines.map((line, i) => (
-                <p key={i} className="text-text-secondary text-sm">
-                  {line}
-                </p>
-              ))}
-              {card.note && <p className="text-text-secondary/70 text-xs mt-2">{card.note}</p>}
-              {card.noteSmall && (
-                <p className="text-accent text-xs mt-1">{card.noteSmall}</p>
-              )}
-              {card.link && (
-                <a
-                  href={card.link}
-                  target={card.link.startsWith('http') ? '_blank' : undefined}
-                  rel={card.link.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="inline-flex items-center gap-2 mt-4 text-accent hover:gap-3 transition-all text-sm font-medium"
-                >
-                  {card.linkText}
-                  <Icon name="FaArrowRight" className="w-3 h-3" />
-                </a>
-              )}
-            </div>
+            </Reveal>
           ))}
         </div>
 
         {/* Отсылка на полные контакты */}
-        <div className="text-center">
+        <Reveal className="text-center" delay={0.12}>
           <Link
             href="/contacts"
-            className="inline-flex items-center gap-2 text-accent hover:gap-3 transition-all text-sm font-medium"
+            className="inline-flex items-center gap-2 rounded-md text-sm font-medium text-accent transition-all hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-secondary"
           >
             Все контакты и карта проезда
-            <Icon name="FaArrowRight" className="w-3 h-3" />
+            <Icon name="FaArrowRight" className="h-3 w-3" />
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
 }
-

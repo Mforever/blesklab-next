@@ -3,6 +3,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Icon from '@/components/ui/Icon';
+import Reveal from '@/components/ui/Reveal';
 import type { ReelRecord } from '@/lib/content/schemas';
 
 interface Reel {
@@ -124,19 +125,22 @@ export default function VideoReels({ items }: { items: ReelRecord[] }) {
   };
 
   return (
-    <section className="py-16 sm:py-20 bg-bg-secondary overflow-hidden">
+    <section className="section-surface section-surface-reverse overflow-hidden bg-bg-secondary py-16 sm:py-20">
       <div className="container-custom">
-        <div className="text-center mb-8 sm:mb-10">
-          <span className="inline-block text-accent font-medium text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] mb-3 sm:mb-4">
-            Короткие видео
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">Это интересно</h2>
-          <p className="text-text-secondary max-w-2xl mx-auto text-sm sm:text-base">
-            Быстрые ответы на частые вопросы и демонстрация наших работ
-          </p>
-        </div>
+        <Reveal className="mb-8 sm:mb-10">
+          <div className="text-center">
+            <span className="mb-3 inline-block text-xs font-medium uppercase tracking-[0.15em] text-accent sm:mb-4 sm:text-sm sm:tracking-[0.2em]">
+              Короткие видео
+            </span>
+            <h2 className="mb-3 text-2xl font-bold sm:mb-4 sm:text-3xl md:text-4xl">Это интересно</h2>
+            <p className="mx-auto max-w-2xl text-sm text-text-secondary sm:text-base">
+              Быстрые ответы на частые вопросы и демонстрация наших работ
+            </p>
+          </div>
+        </Reveal>
 
         {/* Лента + стрелки */}
+        <Reveal delay={0.08} y={20}>
         <div className="relative max-w-6xl mx-auto group/lenta">
           {/* Стрелка влево — только десктоп, проявляется при наведении на ленту */}
           <button
@@ -267,6 +271,7 @@ export default function VideoReels({ items }: { items: ReelRecord[] }) {
             <div className="shrink-0" style={{ width: 'calc(50% - 140px)' }} />
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

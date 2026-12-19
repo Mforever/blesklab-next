@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Icon from '@/components/ui/Icon';
+import Reveal from '@/components/ui/Reveal';
 import { useModalContext } from '@/contexts/ModalContext';
 
 const faqs = [
@@ -60,69 +61,78 @@ export default function FAQ() {
   };
 
   return (
-    <section className="py-16 sm:py-20 bg-bg-primary">
+    <section className="section-surface bg-bg-primary py-16 sm:py-20">
       <div className="container-custom max-w-3xl">
-        <div className="text-center mb-12">
-          <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
-            Вопросы и ответы
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Часто спрашивают</h2>
-          <p className="text-text-secondary">
-            Собрали ответы на самые популярные вопросы клиентов
-          </p>
-        </div>
+        <Reveal className="mb-12">
+          <div className="text-center">
+            <span className="mb-4 inline-block text-sm font-medium uppercase tracking-[0.2em] text-accent">
+              Вопросы и ответы
+            </span>
+            <h2 className="mb-4 text-3xl font-bold md:text-4xl">Часто спрашивают</h2>
+            <p className="text-text-secondary">
+              Собрали ответы на самые популярные вопросы клиентов
+            </p>
+          </div>
+        </Reveal>
 
         <div className="space-y-3">
-          {faqs.map((faq) => {
+          {faqs.map((faq, index) => {
             const isOpen = openId === faq.id;
 
             return (
-              <div
-                key={faq.id}
-                className="bg-bg-element rounded-xl border border-white/5 hover:border-accent/20 transition-all overflow-hidden"
-              >
-                <button
-                  onClick={() => toggle(faq.id)}
-                  className="w-full px-6 py-5 text-left flex justify-between items-center gap-4 hover:bg-white/[0.02] transition-colors"
-                  aria-expanded={isOpen}
+              <Reveal key={faq.id} delay={index * 0.035} y={12}>
+                <div
+                  className={`overflow-hidden rounded-xl border bg-bg-element transition-all duration-300 ${
+                    isOpen ? 'border-accent/30 shadow-[0_12px_35px_rgba(0,0,0,0.25)]' : 'border-white/5 hover:border-accent/20'
+                  }`}
                 >
-                  <span className="font-medium text-sm pr-4">{faq.question}</span>
-                  <Icon
-                    name={isOpen ? 'FaChevronUp' : 'FaChevronDown'}
-                    className={`text-accent w-4 h-4 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''
-                      }`}
-                  />
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => toggle(faq.id)}
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-white/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/70"
+                    aria-expanded={isOpen}
+                  >
+                    <span className={`pr-4 text-sm font-medium transition-colors ${isOpen ? 'text-accent' : ''}`}>
+                      {faq.question}
+                    </span>
+                    <Icon
+                      name={isOpen ? 'FaChevronUp' : 'FaChevronDown'}
+                      className={`w-4 h-4 shrink-0 text-accent transition-transform duration-300 ${isOpen ? 'rotate-180' : ''
+                        }`}
+                    />
+                  </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-6 pb-5 text-text-secondary text-sm leading-relaxed border-t border-white/5 pt-4">
-                        {faq.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="border-t border-white/5 px-6 pb-5 pt-4 text-sm leading-relaxed text-text-secondary">
+                          {faq.answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </Reveal>
             );
           })}
         </div>
 
-        <div className="text-center mt-8">
+        <Reveal className="mt-8 text-center" delay={0.1}>
           <button
+            type="button"
             onClick={() => openModal({ serviceType: 'general', serviceName: 'консультацию' })}
-            className="inline-flex items-center gap-2 text-text-secondary hover:text-accent transition-colors text-sm group"
+            className="group inline-flex items-center gap-2 rounded-md text-sm text-text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
           >
             Остались вопросы? Задайте их нам
-            <Icon name="FaArrowRight" className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+            <Icon name="FaArrowRight" className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
           </button>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -8,7 +8,7 @@ export default function PromoCard({ promo }: { promo: PromotionRecord }) {
   return (
     <Link
       href={`/promo/${promo.slug}`}
-      className="group block rounded-2xl border border-white/10 bg-bg-element hover:border-accent/40 transition-all overflow-hidden"
+      className="group block overflow-hidden rounded-2xl border border-white/10 bg-bg-element transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35),0_0_28px_rgba(145,203,125,0.1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
     >
       {promo.image?.src && (
         <div className="relative aspect-[16/7] overflow-hidden">

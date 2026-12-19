@@ -18,6 +18,7 @@ interface BeforeAfterSliderProps {
 export default function BeforeAfterSlider({ items }: BeforeAfterSliderProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [sliderPos, setSliderPos] = useState(50);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
 
@@ -34,26 +35,32 @@ export default function BeforeAfterSlider({ items }: BeforeAfterSliderProps) {
   const handleMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
     isDragging.current = true;
+    setHasInteracted(true);
     updatePosition(e.clientX);
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
     isDragging.current = true;
+    setHasInteracted(true);
     updatePosition(e.touches[0].clientX);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
       e.preventDefault();
+      setHasInteracted(true);
       setSliderPos((p) => Math.max(2, p - 5));
     } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
       e.preventDefault();
+      setHasInteracted(true);
       setSliderPos((p) => Math.min(98, p + 5));
     } else if (e.key === 'Home') {
       e.preventDefault();
+      setHasInteracted(true);
       setSliderPos(2);
     } else if (e.key === 'End') {
       e.preventDefault();
+      setHasInteracted(true);
       setSliderPos(98);
     }
   };
@@ -92,11 +99,11 @@ export default function BeforeAfterSlider({ items }: BeforeAfterSliderProps) {
   if (!current) return null;
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="mx-auto max-w-4xl">
       {/* Шторка */}
       <div
         ref={containerRef}
-        className="relative w-full overflow-hidden rounded-2xl bg-bg-element select-none mb-4 touch-none"
+        className="relative mb-4 w-full touch-none select-none overflow-hidden rounded-2xl border border-white/10 bg-bg-element shadow-2xl shadow-black/30"
         style={{ aspectRatio: '16/10' }}
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}
@@ -132,7 +139,7 @@ export default function BeforeAfterSlider({ items }: BeforeAfterSliderProps) {
 
         {/* Линия разделения */}
         <div
-          className="absolute inset-y-0 w-0.5 bg-white shadow-lg pointer-events-none"
+          className="pointer-events-none absolute inset-y-0 z-10 w-[3px] -translate-x-1/2 bg-white/90 shadow-[0_0_18px_rgba(145,203,125,0.35)]"
           style={{ left: `${sliderPos}%` }}
         />
 
@@ -141,38 +148,30 @@ export default function BeforeAfterSlider({ items }: BeforeAfterSliderProps) {
           role="slider"
           tabIndex={0}
           aria-label={`Сравнение до и после: ${current.title}`}
+          aria-orientation="horizontal"
           aria-valuemin={2}
           aria-valuemax={98}
           aria-valuenow={Math.round(sliderPos)}
+          aria-valuetext={`${Math.round(sliderPos)}%`}
           onKeyDown={handleKeyDown}
-          className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white shadow-xl flex items-center justify-center cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          className={`absolute top-1/2 z-20 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-grab items-center justify-center rounded-full border-2 border-white/80 bg-accent text-bg-primary shadow-xl transition-transform duration-200 hover:scale-105 active:cursor-grabbing active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
+            hasInteracted ? '' : 'animate-slider-hint'
+          }`}
           style={{ left: `${sliderPos}%` }}
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M7 3L13 10L7 17" stroke="#050505" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M13 3L7 10L13 17" stroke="#050505" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M7 3L13 10L7 17" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M13 3L7 10L13 17" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
 
         {/* Метки */}
-        <div
-          className="absolute top-3 text-white text-[10px] font-medium pointer-events-none transition-opacity duration-200"
-          style={{
-            left: `${Math.max(4, sliderPos - 10)}%`,
-            opacity: sliderPos < 15 ? 0 : 1,
-          }}
-        >
-          <span className="bg-black/40 backdrop-blur-sm rounded-lg px-2.5 py-1">ДО</span>
-        </div>
-        <div
-          className="absolute top-3 text-white text-[10px] font-medium pointer-events-none transition-opacity duration-200"
-          style={{
-            left: `${Math.min(sliderPos + 2, 94)}%`,
-            opacity: sliderPos > 85 ? 0 : 1,
-          }}
-        >
-          <span className="bg-black/40 backdrop-blur-sm rounded-lg px-2.5 py-1">ПОСЛЕ</span>
-        </div>
+        <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-lg border border-white/10 bg-black/55 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-white backdrop-blur-sm">
+          ДО
+        </span>
+        <span className="pointer-events-none absolute right-3 top-3 z-10 rounded-lg bg-accent px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-bg-primary shadow-lg shadow-accent/20">
+          ПОСЛЕ
+        </span>
       </div>
 
       {/* Выбор автомобиля */}
@@ -184,10 +183,11 @@ export default function BeforeAfterSlider({ items }: BeforeAfterSliderProps) {
               type="button"
               onClick={() => handleChangeAuto(index)}
               aria-pressed={activeIndex === index}
-              className={`px-4 py-2 rounded-lg text-xs font-medium transition-all ${activeIndex === index
+              className={`rounded-lg px-4 py-2 text-xs font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-secondary ${
+                activeIndex === index
                   ? 'bg-accent text-bg-primary'
-                  : 'bg-bg-element text-text-secondary hover:text-accent border border-white/5'
-                }`}
+                  : 'border border-white/5 bg-bg-element text-text-secondary hover:-translate-y-0.5 hover:text-accent'
+              }`}
             >
               {item.title}
             </button>

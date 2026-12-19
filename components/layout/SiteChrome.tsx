@@ -1,11 +1,16 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import type { ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { AnimatePresence, cubicBezier, motion, useReducedMotion } from 'framer-motion';
 import PromoTopBar from '@/components/promo/PromoTopBar';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import type { PromotionRecord, SiteSettings } from '@/lib/content/schemas';
+
+const PROMO_APPEAR_DELAY_MS = 400;
+const PROMO_BAR_HEIGHT = 40;
+const EASE_OUT = cubicBezier(0.22, 1, 0.36, 1);
 
 export default function SiteChrome({
   site,
@@ -17,16 +22,41 @@ export default function SiteChrome({
   children: ReactNode;
 }) {
   const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
+  const [promoVisible, setPromoVisible] = useState(false);
+  const promoId = topPromo?.id ?? null;
+
+  useEffect(() => {
+    if (!promoId) return;
+    const timeout = window.setTimeout(() => setPromoVisible(true), PROMO_APPEAR_DELAY_MS);
+    return () => window.clearTimeout(timeout);
+  }, [promoId]);
+
+  const hidePromo = useCallback(() => setPromoVisible(false), []);
 
   if (pathname?.startsWith('/admin')) {
     return <>{children}</>;
   }
 
+  const headerHasPromo = Boolean(topPromo) && promoVisible;
+
   return (
     <>
-      <PromoTopBar promo={topPromo} />
-      {topPromo && <div className="h-10" aria-hidden="true" />}
-      <Header hasPromoBar={!!topPromo} />
+      <PromoTopBar promo={topPromo} visible={promoVisible} onHide={hidePromo} />
+      <AnimatePresence initial={false}>
+        {headerHasPromo && (
+          <motion.div
+            key="promo-spacer"
+            initial={reduceMotion ? false : { height: 0 }}
+            animate={{ height: PROMO_BAR_HEIGHT }}
+            exit={{ height: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.35, ease: EASE_OUT }}
+            className="overflow-hidden"
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
+      <Header hasPromoBar={headerHasPromo} />
       <main className="flex-grow">{children}</main>
       <Footer site={site} />
     </>

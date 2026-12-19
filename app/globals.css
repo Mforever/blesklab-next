@@ -55,6 +55,47 @@ section[id] {
       padding-right: 2rem;
     }
   }
+
+  /* Мягкие фоновые свечения и сетка для секций */
+  .section-surface {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .section-surface::before,
+  .section-surface::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .section-surface::before {
+    background:
+      radial-gradient(56rem 28rem at 12% 0%, rgba(145, 203, 125, 0.075), transparent 65%),
+      radial-gradient(48rem 26rem at 88% 100%, rgba(145, 203, 125, 0.05), transparent 65%);
+  }
+
+  .section-surface-reverse::before {
+    background:
+      radial-gradient(56rem 28rem at 88% 0%, rgba(145, 203, 125, 0.07), transparent 65%),
+      radial-gradient(48rem 26rem at 12% 100%, rgba(145, 203, 125, 0.045), transparent 65%);
+  }
+
+  .section-surface::after {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, black 0%, transparent 82%);
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, black 0%, transparent 82%);
+  }
+
+  .section-surface > * {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 /* Содержимое статей */
@@ -242,4 +283,34 @@ section[id] {
 
 .animate-mouse-scroll {
   animation: mouseScroll 1.5s ease-out infinite;
+}
+
+/* Пульс-подсказка на ползунке «до/после» */
+@keyframes sliderHint {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(145, 203, 125, 0.5), 0 10px 25px rgba(0, 0, 0, 0.35);
+  }
+  55% {
+    box-shadow: 0 0 0 10px rgba(145, 203, 125, 0), 0 10px 25px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.animate-slider-hint {
+  animation: sliderHint 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -29,7 +29,8 @@ export default function Button({
   disabled = false,
   fullWidth = false,
 }: ButtonProps) {
-  const baseClasses = 'font-medium rounded-xl transition-all duration-300 inline-flex items-center justify-center gap-2';
+  const baseClasses =
+    'font-medium rounded-xl transition-all duration-300 inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:translate-y-0';
 
   const sizeClasses: Record<ButtonSize, string> = {
     small: 'px-4 py-2 text-sm',
@@ -38,8 +39,10 @@ export default function Button({
   };
 
   const variantClasses: Record<ButtonVariant, string> = {
-    primary: 'bg-accent hover:bg-accent-hover text-bg-primary hover:scale-105 hover:shadow-lg hover:shadow-accent/25',
-    outline: 'border-2 border-accent text-accent hover:bg-accent hover:text-bg-primary',
+    primary:
+      'bg-accent hover:bg-accent-hover text-bg-primary hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/25',
+    outline:
+      'border-2 border-accent text-accent hover:bg-accent hover:text-bg-primary hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/15',
     ghost: 'text-text-secondary hover:text-accent',
   };
 

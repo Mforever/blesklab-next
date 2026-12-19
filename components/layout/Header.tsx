@@ -27,6 +27,19 @@ const navItems = [
   { href: '/contacts', label: 'Контакты' },
 ];
 
+const isPathActive = (pathname: string | null, href: string) =>
+  pathname === href || (href !== '/' && Boolean(pathname?.startsWith(`${href}/`)));
+
+const navLinkClass = (active: boolean) =>
+  `relative py-2 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary ${
+    active
+      ? 'text-accent after:scale-x-100'
+      : 'text-text-secondary hover:text-accent after:scale-x-0 hover:after:scale-x-100'
+  }`;
+
+const iconButtonClass =
+  'flex h-9 w-9 items-center justify-center rounded-lg bg-bg-element/30 text-text-secondary transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent/20 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary';
+
 export default function Header({ hasPromoBar = false }: { hasPromoBar?: boolean }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -65,10 +78,11 @@ export default function Header({ hasPromoBar = false }: { hasPromoBar?: boolean 
 
   return (
     <header
-      className={`fixed ${hasPromoBar ? 'top-10' : 'top-0'} left-0 w-full z-50 transition-all duration-300 ${isScrolled
-          ? 'bg-bg-primary shadow-lg shadow-black/30 py-2'
-          : 'bg-bg-primary/0 py-4'
-        }`}
+      className={`fixed ${hasPromoBar ? 'top-10' : 'top-0'} left-0 z-50 w-full border-b transition-all duration-300 ${
+        isScrolled
+          ? 'border-white/10 bg-bg-primary/80 py-2 shadow-lg shadow-black/25 backdrop-blur-xl'
+          : 'border-transparent bg-bg-primary/0 py-4'
+      }`}
     >
       <div className="container-custom">
         <div className="flex items-center justify-between">
@@ -76,140 +90,152 @@ export default function Header({ hasPromoBar = false }: { hasPromoBar?: boolean 
           <Link
             href="/"
             onClick={handleLogoClick}
-            className="flex items-center gap-2 group shrink-0"
+            className="group flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
             aria-label="На главную"
           >
             <img
               src="/images/logo/logo.svg"
               alt={site.name}
-              className="w-8 h-8"
+              className="h-8 w-8 transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="font-bold text-base sm:text-lg whitespace-nowrap">
+            <span className="whitespace-nowrap text-base font-bold sm:text-lg">
               Лаборатория <span className="text-accent">блеска</span>
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-5" aria-label="Основная навигация">
-            {navItems.map((item) =>
-              item.children ? (
-                <div
-                  key={item.label}
-                  className="relative"
-                  onMouseEnter={() => setActiveDropdown(item.label)}
-                  onMouseLeave={() => setActiveDropdown(null)}
-                >
-                  <button
-                    type="button"
-                    className="flex items-center gap-1 text-text-secondary hover:text-accent transition-colors text-sm py-2"
-                    aria-expanded={activeDropdown === item.label}
+          <nav className="hidden items-center gap-5 lg:flex" aria-label="Основная навигация">
+            {navItems.map((item) => {
+              if (item.children) {
+                const isSectionActive = item.children.some((child) => isPathActive(pathname, child.href));
+                return (
+                  <div
+                    key={item.label}
+                    className="relative"
+                    onMouseEnter={() => setActiveDropdown(item.label)}
+                    onMouseLeave={() => setActiveDropdown(null)}
                   >
-                    {item.label}
-                    <Icon name="FaChevronDown" className="w-3 h-3" />
-                  </button>
-                  <AnimatePresence>
-                    {activeDropdown === item.label && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute top-full left-0 mt-1 w-64 bg-bg-secondary rounded-xl shadow-xl overflow-hidden border border-white/10"
-                      >
-                        {item.children.map((child) => (
-                          <Link
-                            key={child.href}
-                            href={child.href}
-                            onClick={closeMenus}
-                            className="block px-4 py-3 text-text-secondary hover:text-accent hover:bg-bg-element transition-colors text-sm"
-                          >
-                            {child.label}
-                          </Link>
-                        ))}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              ) : (
+                    <button
+                      type="button"
+                      className={`flex items-center gap-1 ${navLinkClass(isSectionActive || activeDropdown === item.label)}`}
+                      aria-expanded={activeDropdown === item.label}
+                    >
+                      {item.label}
+                      <Icon
+                        name="FaChevronDown"
+                        className={`h-3 w-3 transition-transform duration-300 ${
+                          activeDropdown === item.label ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    <AnimatePresence>
+                      {activeDropdown === item.label && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -8 }}
+                          transition={{ duration: 0.15 }}
+                          className="absolute left-0 top-full mt-1 w-64 overflow-hidden rounded-xl border border-white/10 bg-bg-secondary/95 shadow-2xl shadow-black/40 backdrop-blur-xl"
+                        >
+                          {item.children.map((child) => (
+                            <Link
+                              key={child.href}
+                              href={child.href}
+                              onClick={closeMenus}
+                              className={`block px-4 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/70 ${
+                                isPathActive(pathname, child.href)
+                                  ? 'bg-accent/10 text-accent'
+                                  : 'text-text-secondary hover:bg-bg-element hover:text-accent'
+                              }`}
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
+
+              return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={closeMenus}
-                  className={`text-sm py-2 transition-colors ${pathname === item.href
-                      ? 'text-accent'
-                      : 'text-text-secondary hover:text-accent'
-                    }`}
+                  aria-current={pathname === item.href ? 'page' : undefined}
+                  className={navLinkClass(pathname === item.href)}
                 >
                   {item.label}
                 </Link>
-              )
-            )}
+              );
+            })}
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-2.5">
+          <div className="hidden items-center gap-2.5 lg:flex">
             <a
               href={`tel:${site.phoneRaw}`}
-              className="w-9 h-9 rounded-lg bg-bg-element/30 hover:bg-accent/20 text-text-secondary hover:text-accent flex items-center justify-center transition-all"
+              className={iconButtonClass}
               aria-label={`Позвонить ${site.phoneDisplay}`}
             >
-              <Icon name="FaPhoneAlt" className="w-4 h-4" />
+              <Icon name="FaPhoneAlt" className="h-4 w-4" />
             </a>
             <a
               href={site.telegram}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-lg bg-bg-element/30 hover:bg-accent/20 text-text-secondary hover:text-accent flex items-center justify-center transition-all"
+              className={iconButtonClass}
               aria-label="Написать в Telegram"
             >
-              <Icon name="FaTelegram" className="w-4 h-4" />
+              <Icon name="FaTelegram" className="h-4 w-4" />
             </a>
             <a
               href={site.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-lg bg-bg-element/30 hover:bg-accent/20 text-text-secondary hover:text-accent flex items-center justify-center transition-all"
+              className={iconButtonClass}
               aria-label="Instagram"
             >
-              <Icon name="FaInstagram" className="w-4 h-4" />
+              <Icon name="FaInstagram" className="h-4 w-4" />
             </a>
             <button
               type="button"
               onClick={handleBookingClick}
-              className="px-4 py-2 bg-accent hover:bg-accent-hover text-bg-primary text-sm font-medium rounded-lg transition-all hover:scale-105"
+              className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-bg-primary transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:translate-y-0"
             >
               Записаться
             </button>
           </div>
 
           {/* Mobile CTA + Burger */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex items-center gap-2 lg:hidden">
             <a
               href={`tel:${site.phoneRaw}`}
-              className="w-9 h-9 rounded-lg bg-bg-element/50 flex items-center justify-center"
+              className="flex h-9 w-9 items-center justify-center rounded-lg bg-bg-element/50 transition-colors hover:bg-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
               aria-label={`Позвонить ${site.phoneDisplay}`}
             >
-              <Icon name="FaPhoneAlt" className="w-4 h-4 text-accent" />
+              <Icon name="FaPhoneAlt" className="h-4 w-4 text-accent" />
             </a>
             <a
               href={site.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-lg bg-bg-element/50 flex items-center justify-center"
+              className="flex h-9 w-9 items-center justify-center rounded-lg bg-bg-element/50 transition-colors hover:bg-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
               aria-label="Instagram"
             >
-              <Icon name="FaInstagram" className="w-4 h-4 text-accent" />
+              <Icon name="FaInstagram" className="h-4 w-4 text-accent" />
             </a>
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="w-9 h-9 rounded-lg bg-accent flex items-center justify-center"
+              className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent transition-all duration-300 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
               aria-label={isMobileMenuOpen ? 'Закрыть меню' : 'Открыть меню'}
               aria-expanded={isMobileMenuOpen}
             >
               <Icon
                 name={isMobileMenuOpen ? 'FaTimes' : 'FaBars'}
-                className="w-4 h-4 text-bg-primary"
+                className="h-4 w-4 text-bg-primary"
               />
             </button>
           </div>
@@ -223,46 +249,55 @@ export default function Header({ hasPromoBar = false }: { hasPromoBar?: boolean 
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2 }}
-              className="lg:hidden mt-3 bg-bg-secondary rounded-xl overflow-hidden border border-white/10"
+              className="mt-3 overflow-hidden rounded-xl border border-white/10 bg-bg-secondary/95 shadow-2xl shadow-black/40 backdrop-blur-xl lg:hidden"
             >
-              <nav className="p-4 space-y-1" aria-label="Мобильная навигация">
-                {navItems.map((item) =>
-                  item.children ? (
-                    <div key={item.label} className="space-y-1">
-                      <div className="text-text-secondary px-4 py-2 text-sm font-medium">
-                        {item.label}
+              <nav className="space-y-1 p-4" aria-label="Мобильная навигация">
+                {navItems.map((item) => {
+                  if (item.children) {
+                    return (
+                      <div key={item.label} className="space-y-1">
+                        <div className="px-4 py-2 text-sm font-medium text-text-secondary">
+                          {item.label}
+                        </div>
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className={`block rounded-lg px-8 py-2 text-sm transition-colors ${
+                              isPathActive(pathname, child.href)
+                                ? 'bg-accent/10 text-accent'
+                                : 'text-text-secondary hover:text-accent'
+                            }`}
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
                       </div>
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          className="block px-8 py-2 text-text-secondary hover:text-accent transition-colors text-sm rounded-lg"
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
-                    </div>
-                  ) : (
+                    );
+                  }
+
+                  return (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`block px-4 py-2 rounded-lg text-sm transition-colors ${pathname === item.href
+                      className={`block rounded-lg px-4 py-2 text-sm transition-colors ${
+                        pathname === item.href
                           ? 'bg-accent text-bg-primary'
                           : 'text-text-secondary hover:bg-bg-element'
-                        }`}
+                      }`}
                     >
                       {item.label}
                     </Link>
-                  )
-                )}
-                <div className="pt-3 mt-3 border-t border-white/10 flex gap-2">
+                  );
+                })}
+                <div className="mt-3 flex gap-2 border-t border-white/10 pt-3">
                   <a
                     href={site.telegram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 px-4 py-2.5 border border-white/10 rounded-lg text-center text-sm text-text-secondary"
+                    className="flex-1 rounded-lg border border-white/10 px-4 py-2.5 text-center text-sm text-text-secondary transition-colors hover:border-accent/40 hover:text-accent"
                   >
                     Telegram
                   </a>
@@ -270,7 +305,7 @@ export default function Header({ hasPromoBar = false }: { hasPromoBar?: boolean 
                     href={site.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 px-4 py-2.5 border border-white/10 rounded-lg text-center text-sm text-text-secondary"
+                    className="flex-1 rounded-lg border border-white/10 px-4 py-2.5 text-center text-sm text-text-secondary transition-colors hover:border-accent/40 hover:text-accent"
                   >
                     Instagram
                   </a>
@@ -279,7 +314,7 @@ export default function Header({ hasPromoBar = false }: { hasPromoBar?: boolean 
                   <button
                     type="button"
                     onClick={handleBookingClick}
-                    className="w-full px-4 py-3 bg-accent hover:bg-accent-hover text-bg-primary rounded-lg transition-all text-sm font-medium"
+                    className="w-full rounded-lg bg-accent px-4 py-3 text-sm font-medium text-bg-primary transition-all duration-300 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-secondary"
                   >
                     Записаться онлайн
                   </button>
@@ -292,4 +327,3 @@ export default function Header({ hasPromoBar = false }: { hasPromoBar?: boolean 
     </header>
   );
 }
-
