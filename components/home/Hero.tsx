@@ -81,7 +81,8 @@ export default function Hero() {
             <div className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-bg-primary/40 px-4 py-1.5 backdrop-blur-md">
               <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
               <span className="text-balance text-xs font-medium text-text-primary/90 sm:text-sm">
-                Работаем ежедневно 10:00–20:00 · только по записи
+                Работаем ежедневно 10:00–20:00 ·{' '}
+                <span className="font-semibold text-accent">только по записи</span>
               </span>
             </div>
           </motion.div>
