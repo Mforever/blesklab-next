@@ -72,14 +72,37 @@ export default function Hero() {
       <div className="container-custom relative z-10 py-20 lg:py-24">
         <div className="grid items-center lg:grid-cols-2">
         <motion.div
-          className="max-w-2xl text-center lg:text-left"
+          className="max-w-2xl"
           variants={containerVariants}
           initial={reduceMotion ? false : 'hidden'}
           animate="show"
         >
+          {/* Матовое стекло в духе доски объявлений */}
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-bg-secondary/55 p-6 text-center shadow-2xl shadow-black/45 backdrop-blur-xl sm:p-8 lg:p-9 lg:text-left">
+            <div
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_15%_0%,rgba(145,203,125,0.12),transparent_65%)]"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(rgba(255,255,255,0.9)_1px,transparent_1px)] [background-size:18px_18px]"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+              aria-hidden="true"
+            />
+            <span
+              className="pointer-events-none absolute left-5 top-5 h-3 w-3 rounded-full border border-white/30 bg-accent shadow-[0_2px_6px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(255,255,255,0.45)]"
+              aria-hidden="true"
+            />
+            <span
+              className="pointer-events-none absolute right-5 top-5 h-3 w-3 rounded-full border border-white/30 bg-accent shadow-[0_2px_6px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(255,255,255,0.45)]"
+              aria-hidden="true"
+            />
+            <div className="relative">
           {/* Бейдж */}
           <motion.div variants={itemVariants} className="mb-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-bg-primary/40 px-4 py-1.5 backdrop-blur-md">
+            <div className="inline-flex -rotate-1 items-center gap-2 rounded-lg border border-accent/25 bg-bg-primary/55 px-4 py-1.5 shadow-lg shadow-black/25 backdrop-blur-md">
               <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
               <span className="text-balance text-xs font-medium text-text-primary/90 sm:text-sm">
                 Работаем ежедневно 10:00–20:00 ·{' '}
@@ -90,7 +113,7 @@ export default function Hero() {
 
           <motion.h1
             variants={itemVariants}
-            className="mb-6 text-balance text-4xl font-bold leading-[1.05] tracking-tight drop-shadow-[0_2px_20px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-6xl"
+            className="mb-6 text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
           >
             <span className="block">
               Снова <span className="text-accent">как новый</span>
@@ -102,7 +125,7 @@ export default function Hero() {
 
           <motion.p
             variants={itemVariants}
-            className="mx-auto mb-8 max-w-xl text-balance text-base leading-relaxed text-text-secondary/95 drop-shadow-[0_1px_12px_rgba(0,0,0,0.5)] sm:text-lg lg:mx-0 lg:text-xl"
+            className="mx-auto mb-8 max-w-xl text-balance text-base leading-relaxed text-text-secondary sm:text-lg lg:mx-0 lg:text-xl"
           >
             Вернём блеск нового авто. Полировка, керамика, бронирование в Омске
           </motion.p>
@@ -110,7 +133,7 @@ export default function Hero() {
           {/* Кнопки */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4 lg:justify-start"
+            className="flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4 lg:justify-start"
           >
             <Link href="/polish" className={primaryButtonClass}>
               Полировка
@@ -126,12 +149,19 @@ export default function Hero() {
           {/* Короткие преимущества */}
           <motion.div
             variants={itemVariants}
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 border-t border-white/10 pt-6 text-xs text-text-secondary/90 sm:text-sm lg:justify-start"
+            className="mt-8 flex flex-wrap items-center justify-center gap-2 border-t border-white/10 pt-6 sm:gap-2.5 lg:justify-start"
           >
             {trustItems.map((label) => (
-              <span key={label}>{label}</span>
+              <span
+                key={label}
+                className="rounded-md border border-dashed border-white/15 bg-white/[0.03] px-2.5 py-1 text-xs text-text-secondary/90 sm:text-sm"
+              >
+                {label}
+              </span>
             ))}
           </motion.div>
+            </div>
+          </div>
         </motion.div>
         </div>
       </div>
