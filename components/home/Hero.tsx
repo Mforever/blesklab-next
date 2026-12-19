@@ -69,7 +69,7 @@ export default function Hero() {
       />
 
       {/* Контент */}
-      <div className="container-custom relative z-10 max-w-[110rem] py-20 lg:py-24">
+      <div className="container-custom relative z-10 py-20 lg:py-24">
         <motion.div
           className="max-w-3xl text-center lg:text-left"
           variants={containerVariants}
