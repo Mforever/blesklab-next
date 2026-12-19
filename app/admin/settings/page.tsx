@@ -18,10 +18,11 @@ import type {
   PdrPrice,
   PolishPrice,
   PpfPrice,
+  ScratchRepairPrice,
   SiteSettings,
 } from '@/lib/content/schemas';
 
-type Tab = 'contacts' | 'socials' | 'polish' | 'ceramic' | 'ppf' | 'pdr';
+type Tab = 'contacts' | 'socials' | 'polish' | 'ceramic' | 'ppf' | 'pdr' | 'scratch_repair';
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'contacts', label: 'Контакты и реквизиты' },
@@ -30,6 +31,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'ceramic', label: 'Цены: керамика' },
   { id: 'ppf', label: 'Цены: бронирование PPF' },
   { id: 'pdr', label: 'Цены: PDR' },
+  { id: 'scratch_repair', label: 'Цены: реставрация' },
 ];
 
 export default function AdminSettingsPage() {
@@ -72,6 +74,13 @@ export default function AdminSettingsPage() {
   };
   const patchPdr = (updater: (p: PdrPrice) => PdrPrice) => {
     setSite((prev) => (prev ? { ...prev, prices: { ...prev.prices, pdr: updater(prev.prices.pdr) } } : prev));
+  };
+  const patchScratchRepair = (updater: (p: ScratchRepairPrice) => ScratchRepairPrice) => {
+    setSite((prev) =>
+      prev
+        ? { ...prev, prices: { ...prev.prices, scratch_repair: updater(prev.prices.scratch_repair) } }
+        : prev
+    );
   };
 
   const handleSave = async () => {
@@ -1280,6 +1289,123 @@ export default function AdminSettingsPage() {
                     type="button"
                     className={btnDanger}
                     onClick={() => patchPdr((p) => ({ ...p, items: p.items.filter((_, i) => i !== index) }))}
+                  >
+                    Убрать
+                  </button>
+                </div>
+              ))}
+            </Panel>
+          </div>
+        )}
+
+        {tab === 'scratch_repair' && (
+          <div className="space-y-4">
+            <Panel className="space-y-4">
+              <Field label="Заголовок раздела цен">
+                <input
+                  className={inputClass}
+                  value={site.prices.scratch_repair.title}
+                  onChange={(e) => patchScratchRepair((p) => ({ ...p, title: e.target.value }))}
+                />
+              </Field>
+              <Field label="Примечание под ценами">
+                <textarea
+                  className={inputClass}
+                  rows={2}
+                  value={site.prices.scratch_repair.note}
+                  onChange={(e) => patchScratchRepair((p) => ({ ...p, note: e.target.value }))}
+                />
+              </Field>
+            </Panel>
+
+            <Panel className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-semibold">Позиции и цены «от»</h2>
+                <button
+                  type="button"
+                  className={btnSecondary}
+                  onClick={() =>
+                    patchScratchRepair((p) => ({
+                      ...p,
+                      items: [
+                        ...p.items,
+                        { id: `item-${p.items.length + 1}`, name: '', description: '', priceFrom: 0 },
+                      ],
+                    }))
+                  }
+                >
+                  + Добавить позицию
+                </button>
+              </div>
+              {site.prices.scratch_repair.items.map((item, index) => (
+                <div
+                  key={index}
+                  className="grid sm:grid-cols-[100px_1.2fr_1.5fr_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10"
+                >
+                  <div>
+                    <label className={labelClass}>ID</label>
+                    <input
+                      className={inputClass}
+                      value={item.id}
+                      onChange={(e) =>
+                        patchScratchRepair((p) => ({
+                          ...p,
+                          items: p.items.map((x, i) => (i === index ? { ...x, id: e.target.value } : x)),
+                        }))
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Название</label>
+                    <input
+                      className={inputClass}
+                      value={item.name}
+                      onChange={(e) =>
+                        patchScratchRepair((p) => ({
+                          ...p,
+                          items: p.items.map((x, i) => (i === index ? { ...x, name: e.target.value } : x)),
+                        }))
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Описание</label>
+                    <input
+                      className={inputClass}
+                      value={item.description}
+                      onChange={(e) =>
+                        patchScratchRepair((p) => ({
+                          ...p,
+                          items: p.items.map((x, i) =>
+                            i === index ? { ...x, description: e.target.value } : x
+                          ),
+                        }))
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Цена от, ₽</label>
+                    <input
+                      type="number"
+                      min={0}
+                      className={inputClass}
+                      value={item.priceFrom}
+                      onChange={(e) =>
+                        patchScratchRepair((p) => ({
+                          ...p,
+                          items: p.items.map((x, i) =>
+                            i === index ? { ...x, priceFrom: Number(e.target.value) || 0 } : x
+                          ),
+                        }))
+                      }
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    className={btnDanger}
+                    onClick={() =>
+                      patchScratchRepair((p) => ({ ...p, items: p.items.filter((_, i) => i !== index) }))
+                    }
                   >
                     Убрать
                   </button>

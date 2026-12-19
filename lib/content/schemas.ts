@@ -245,7 +245,7 @@ export const ppfPriceSchema = z.object({
   categories: z.record(z.string(), z.string()).default({}),
 });
 
-export const pdrPriceSchema = z.object({
+export const servicePriceSchema = z.object({
   title: z.string().trim().min(1),
   note: z.string().trim().default(''),
   items: z.array(
@@ -257,6 +257,9 @@ export const pdrPriceSchema = z.object({
     })
   ),
 });
+
+export const pdrPriceSchema = servicePriceSchema;
+export const scratchRepairPriceSchema = servicePriceSchema;
 
 export const siteSettingsSchema = z.object({
   name: z.string().trim().min(1),
@@ -286,6 +289,7 @@ export const siteSettingsSchema = z.object({
     ceramic: ceramicPriceSchema,
     ppf: ppfPriceSchema,
     pdr: pdrPriceSchema,
+    scratch_repair: scratchRepairPriceSchema,
   }),
 });
 
@@ -293,7 +297,9 @@ export type SiteSettings = z.infer<typeof siteSettingsSchema>;
 export type PolishPrice = z.infer<typeof polishPriceSchema>;
 export type CeramicPrice = z.infer<typeof ceramicPriceSchema>;
 export type PpfPrice = z.infer<typeof ppfPriceSchema>;
-export type PdrPrice = z.infer<typeof pdrPriceSchema>;
+export type ServicePrice = z.infer<typeof servicePriceSchema>;
+export type PdrPrice = ServicePrice;
+export type ScratchRepairPrice = ServicePrice;
 
 // -------------------- Вспомогательные типы --------------------
 export type CollectionName =

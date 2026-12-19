@@ -11,6 +11,7 @@ import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
 import PhotoEstimateForm from '@/components/forms/PhotoEstimateForm';
 import { useModalContext } from '@/contexts/ModalContext';
 import { usePromotions } from '@/contexts/PromotionsContext';
+import { useSite } from '@/contexts/SiteContext';
 import type { BeforeAfterItem } from '@/lib/content/schemas';
 
 const problems = [
@@ -57,13 +58,6 @@ const steps = [
   { number: '05', title: 'Защита', description: 'Нанесение защитного слоя для долговечности' },
 ];
 
-const prices = [
-  { name: 'Мелкий скол', price: '1 500 ₽', description: 'До 5 мм, без ржавчины' },
-  { name: 'Средний скол', price: '2 500 ₽', description: '5–10 мм, с обработкой ржавчины' },
-  { name: 'Крупный скол', price: 'от 3 500 ₽', description: '10–20 мм, многослойное заполнение' },
-  { name: 'Царапина (за элемент)', price: 'от 2 000 ₽', description: 'Глубокая царапина, без перекраски' },
-];
-
 const faqs = [
   {
     question: 'Сколько держится реставрация скола?',
@@ -96,6 +90,8 @@ export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAf
   const router = useRouter();
   const { openModal } = useModalContext();
   const { promotions } = usePromotions();
+  const site = useSite();
+  const scratchPrices = site.prices.scratch_repair;
   const promos = promotions.filter((p) => p.services.includes('all') || p.services.includes('scratch_repair'));
 
   const handleBooking = () => {
@@ -247,12 +243,12 @@ export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAf
         <div className="container-custom">
           <div className="text-center mb-12">
             <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Цены</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Стоимость реставрации</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">{scratchPrices.title}</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
-            {prices.map((item, index) => (
+            {scratchPrices.items.map((item, index) => (
               <motion.div
-                key={index}
+                key={item.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -260,14 +256,18 @@ export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAf
                 className="bg-bg-element rounded-xl p-5 text-center border border-white/5"
               >
                 <h3 className="text-sm font-semibold mb-1">{item.name}</h3>
-                <p className="text-text-secondary/50 text-[10px] mb-3">{item.description}</p>
-                <p className="text-accent font-bold text-xl">{item.price}</p>
+                <p className="text-text-secondary/50 text-[10px] mb-3 min-h-[28px]">{item.description}</p>
+                <p className="text-accent font-bold text-xl">
+                  от {item.priceFrom.toLocaleString('ru-RU')} ₽
+                </p>
               </motion.div>
             ))}
           </div>
-          <div className="text-center mt-6 text-text-secondary/60 text-xs">
-            * Точная стоимость после диагностики. Подбор краски по VIN-коду включён.
-          </div>
+          {scratchPrices.note && (
+            <div className="text-center mt-6 text-text-secondary/60 text-xs">
+              {scratchPrices.note}
+            </div>
+          )}
         </div>
       </section>
 
