@@ -29,15 +29,14 @@ export default function PromoTopBar({
       transition={{ duration: reduceMotion ? 0.2 : 0.55, ease: EASE_OUT }}
       className="promo-attention fixed inset-x-0 top-0 z-[60] h-10 border-b border-accent/35 bg-bg-secondary/90 text-text-primary backdrop-blur-xl"
     >
-      <div className="relative mx-auto flex h-full max-w-7xl items-center justify-center overflow-hidden px-4 sm:px-6">
+      <div className="relative mx-auto flex h-full max-w-7xl items-center justify-center px-4 sm:px-6">
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_140%_at_50%_0%,rgba(145,203,125,0.2),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
           aria-hidden="true"
-        />
-        <span
-          className="promo-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-          aria-hidden="true"
-        />
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(65%_140%_at_50%_0%,rgba(145,203,125,0.2),transparent_70%)]" />
+          <span className="promo-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+        </div>
         <Link
           href={`/promo/${promo.slug}`}
           className="group relative flex min-w-0 items-center gap-2.5 rounded-md px-1 text-xs font-medium text-text-primary transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-secondary sm:text-sm"
