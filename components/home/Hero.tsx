@@ -51,12 +51,12 @@ export default function Hero() {
           src="/images/hero-background.jpg"
           alt=""
           fill
-          className="object-cover object-right brightness-[0.88]"
+          className="object-cover object-right brightness-[0.82] saturate-[0.8]"
           priority
           fetchPriority="high"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-bg-primary/90 via-bg-primary/70 to-bg-primary/15" />
+        <div className="absolute inset-0 bg-gradient-to-r from-bg-primary/92 via-bg-primary/72 to-bg-primary/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-primary via-transparent to-transparent lg:hidden" />
         <div
           className="absolute inset-0 bg-[radial-gradient(55%_70%_at_75%_45%,rgba(145,203,125,0.08),transparent_70%)]"
@@ -70,7 +70,7 @@ export default function Hero() {
 
       {/* Контент */}
       <div className="container-custom relative z-10 py-20 lg:py-24">
-        <div className="grid items-center lg:grid-cols-2">
+        <div className="grid items-center lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <motion.div
           className="max-w-2xl"
           variants={containerVariants}
@@ -78,9 +78,9 @@ export default function Hero() {
           animate="show"
         >
           {/* Матовое стекло в духе доски объявлений */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-bg-secondary/30 p-6 text-center shadow-[0_24px_80px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl backdrop-saturate-150 sm:p-8 lg:p-8 xl:p-9 lg:text-left">
+          <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-white/[0.06] p-6 text-center shadow-[0_24px_80px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-2xl backdrop-saturate-150 sm:p-8 lg:p-8 xl:p-9 lg:text-left">
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.10] via-white/[0.02] to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.14] via-white/[0.04] to-transparent"
               aria-hidden="true"
             />
             <div
@@ -88,11 +88,11 @@ export default function Hero() {
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:radial-gradient(rgba(255,255,255,0.9)_1px,transparent_1px)] [background-size:18px_18px]"
+              className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:radial-gradient(rgba(255,255,255,0.9)_1px,transparent_1px)] [background-size:18px_18px]"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
               aria-hidden="true"
             />
             <span
@@ -117,12 +117,12 @@ export default function Hero() {
 
           <motion.h1
             variants={itemVariants}
-            className="mb-6 text-balance text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl"
+            className="mb-6 text-balance text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl lg:text-4xl xl:text-5xl"
           >
             <span className="block">
-              Снова <span className="text-accent">как новый</span>
+              Снова <span className="whitespace-nowrap text-accent">как новый</span>
             </span>
-            <span className="mt-2 block text-2xl font-semibold text-white/90 sm:text-3xl lg:text-4xl xl:text-5xl">
+            <span className="mt-2 block text-2xl font-semibold text-white/90 sm:text-3xl lg:text-3xl xl:text-4xl">
               детейлинг в Омске
             </span>
           </motion.h1>
@@ -153,14 +153,14 @@ export default function Hero() {
           {/* Короткие преимущества */}
           <motion.div
             variants={itemVariants}
-            className="mt-8 flex flex-wrap items-center justify-center gap-2 border-t border-white/10 pt-6 sm:gap-2.5 lg:justify-start"
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-white/15 pt-6 text-xs text-text-secondary/90 sm:gap-x-4 sm:text-sm lg:justify-start"
           >
-            {trustItems.map((label) => (
-              <span
-                key={label}
-                className="rounded-md border border-dashed border-white/15 bg-white/[0.03] px-2.5 py-1 text-xs text-text-secondary/90 sm:text-sm"
-              >
-                {label}
+            {trustItems.map((label, index) => (
+              <span key={label} className="inline-flex items-center gap-3 sm:gap-4">
+                {index > 0 && (
+                  <span className="h-1 w-1 rounded-full bg-accent/60" aria-hidden="true" />
+                )}
+                <span className="whitespace-nowrap">{label}</span>
               </span>
             ))}
           </motion.div>
