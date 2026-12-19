@@ -51,12 +51,12 @@ export default function Hero() {
           src="/images/hero-background.jpg"
           alt=""
           fill
-          className="object-cover object-right"
+          className="object-cover object-right brightness-[0.88]"
           priority
           fetchPriority="high"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-bg-primary/95 via-bg-primary/80 to-bg-primary/15" />
+        <div className="absolute inset-0 bg-gradient-to-r from-bg-primary/95 via-bg-primary/85 to-bg-primary/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-primary via-transparent to-transparent lg:hidden" />
         <div
           className="absolute inset-0 bg-[radial-gradient(55%_70%_at_75%_45%,rgba(145,203,125,0.08),transparent_70%)]"
@@ -69,7 +69,7 @@ export default function Hero() {
       />
 
       {/* Контент */}
-      <div className="container-custom relative z-10 py-20 lg:py-24">
+      <div className="container-custom relative z-10 max-w-[90rem] py-20 lg:py-24">
         <motion.div
           className="max-w-3xl text-center lg:text-left"
           variants={containerVariants}
