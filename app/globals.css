@@ -300,6 +300,62 @@ section[id] {
   animation: sliderHint 2s ease-out infinite;
 }
 
+/* Периодическое привлечение внимания к промо-плашке */
+@keyframes promoGlow {
+  0%,
+  100% {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), inset 0 -1px 0 rgba(145, 203, 125, 0.16);
+  }
+  50% {
+    box-shadow:
+      0 8px 34px rgba(0, 0, 0, 0.45),
+      0 0 26px rgba(145, 203, 125, 0.2),
+      inset 0 -1px 0 rgba(145, 203, 125, 0.45);
+  }
+}
+
+@keyframes promoShine {
+  0%,
+  72%,
+  100% {
+    transform: translateX(-160%) skewX(-18deg);
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.6;
+  }
+  90% {
+    transform: translateX(420%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes promoIconPulse {
+  0%,
+  76%,
+  100% {
+    transform: scale(1);
+  }
+  84% {
+    transform: scale(1.18) rotate(-6deg);
+  }
+  90% {
+    transform: scale(1);
+  }
+}
+
+.promo-attention {
+  animation: promoGlow 9s ease-in-out infinite;
+}
+
+.promo-shine {
+  animation: promoShine 9s ease-in-out infinite;
+}
+
+.promo-icon-pulse {
+  animation: promoIconPulse 9s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

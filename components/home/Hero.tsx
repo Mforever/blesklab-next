@@ -9,21 +9,9 @@ import Icon from '@/components/ui/Icon';
 const EASE_OUT = cubicBezier(0.22, 1, 0.36, 1);
 
 const trustItems = [
-  {
-    icon: 'FaMedal',
-    value: 'с 2012 года',
-    label: 'опыт в детейлинге',
-  },
-  {
-    icon: 'FaShieldAlt',
-    value: 'Гарантия качества',
-    label: 'отвечаем за результат работ',
-  },
-  {
-    icon: 'FaMagic',
-    value: 'Оценка по фото',
-    label: 'подскажем стоимость до визита',
-  },
+  { icon: 'FaMedal', label: 'с 2012 года' },
+  { icon: 'FaShieldAlt', label: 'гарантия качества' },
+  { icon: 'FaMagic', label: 'оценка по фото' },
 ];
 
 const containerVariants: Variants = {
@@ -51,48 +39,6 @@ const primaryButtonClass =
 const outlineButtonClass =
   'inline-flex items-center justify-center rounded-xl border-2 border-accent px-6 py-3 text-base font-medium text-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent hover:text-bg-primary hover:shadow-lg hover:shadow-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:translate-y-0 sm:px-8 sm:py-4 sm:text-lg';
 
-function TrustCard({ compact = false }: { compact?: boolean }) {
-  return (
-    <div
-      className={`relative overflow-hidden rounded-2xl border border-white/10 bg-bg-secondary/55 text-left shadow-2xl shadow-black/30 backdrop-blur-xl ${
-        compact ? 'p-4' : 'p-6'
-      }`}
-    >
-      <div
-        className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent/10 blur-3xl"
-        aria-hidden="true"
-      />
-      <div className="relative">
-        <div className="mb-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-accent sm:text-[11px]">
-          <span className="h-px w-6 bg-accent/50" />
-          Лаборатория блеска
-        </div>
-        {!compact && (
-          <>
-            <p className="mb-1 text-xl font-bold">Почему нам доверяют</p>
-            <p className="mb-5 text-sm text-text-secondary">
-              Спокойно доверьте автомобиль мастерам с опытом
-            </p>
-          </>
-        )}
-        <div className={compact ? 'space-y-3' : 'space-y-4'}>
-          {trustItems.map((item) => (
-            <div key={item.value} className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/15 bg-accent/10 text-accent">
-                <Icon name={item.icon} className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-text-primary">{item.value}</p>
-                <p className="text-xs leading-relaxed text-text-secondary">{item.label}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function Hero() {
   const reduceMotion = useReducedMotion();
 
@@ -114,7 +60,8 @@ export default function Hero() {
           fetchPriority="high"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-bg-primary/90 via-bg-primary/70 to-bg-primary/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-bg-primary/95 via-bg-primary/80 to-bg-primary/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-bg-primary via-transparent to-transparent lg:hidden" />
         <div
           className="absolute inset-0 bg-[radial-gradient(55%_70%_at_75%_45%,rgba(145,203,125,0.08),transparent_70%)]"
           aria-hidden="true"
@@ -126,70 +73,71 @@ export default function Hero() {
       />
 
       {/* Контент */}
-      <div className="container-custom relative z-10 py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <motion.div
-            className="text-center lg:text-left"
-            variants={containerVariants}
-            initial={reduceMotion ? false : 'hidden'}
-            animate="show"
-          >
-            {/* Бейдж */}
-            <motion.div variants={itemVariants}>
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-1.5 backdrop-blur-sm">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
-                <span className="text-balance text-xs font-medium text-accent sm:text-sm">
-                  Работаем ежедневно 10:00–20:00 · только по записи
-                </span>
-              </div>
-            </motion.div>
-
-            <motion.h1
-              variants={itemVariants}
-              className="mb-6 text-balance text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl"
-            >
-              Снова <span className="text-accent">как новый</span> — детейлинг в Омске
-            </motion.h1>
-
-            <motion.p
-              variants={itemVariants}
-              className="mx-auto mb-8 max-w-lg text-balance text-base text-text-secondary sm:text-lg lg:mx-0"
-            >
-              Вернём блеск нового авто. Полировка, керамика, бронирование в Омске
-            </motion.p>
-
-            {/* Кнопки */}
-            <motion.div
-              variants={itemVariants}
-              className="mb-8 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4 lg:justify-start"
-            >
-              <Link href="/polish" className={primaryButtonClass}>
-                Полировка
-              </Link>
-              <Link href="/ceramic" className={outlineButtonClass}>
-                Керамика
-              </Link>
-              <Link href="/ppf" className={outlineButtonClass}>
-                Бронирование
-              </Link>
-            </motion.div>
-
-            {/* Карточка доверия на мобильных */}
-            <motion.div variants={itemVariants} className="mb-2 lg:hidden">
-              <TrustCard compact />
-            </motion.div>
+      <div className="container-custom relative z-10 py-20 lg:py-24">
+        <motion.div
+          className="max-w-3xl text-center lg:text-left"
+          variants={containerVariants}
+          initial={reduceMotion ? false : 'hidden'}
+          animate="show"
+        >
+          {/* Бейдж */}
+          <motion.div variants={itemVariants} className="mb-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-bg-primary/40 px-4 py-1.5 backdrop-blur-md">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
+              <span className="text-balance text-xs font-medium text-text-primary/90 sm:text-sm">
+                Работаем ежедневно 10:00–20:00 · только по записи
+              </span>
+            </div>
           </motion.div>
 
-          {/* Карточка доверия на десктопе */}
-          <motion.div
-            className="hidden lg:block"
-            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35, ease: EASE_OUT }}
+          <motion.h1
+            variants={itemVariants}
+            className="mb-6 text-balance text-4xl font-bold leading-[1.05] tracking-tight drop-shadow-[0_2px_20px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-6xl"
           >
-            <TrustCard />
+            <span className="block">
+              Снова <span className="text-accent">как новый</span>
+            </span>
+            <span className="mt-2 block text-3xl font-semibold text-white/90 sm:text-4xl lg:text-5xl">
+              детейлинг в Омске
+            </span>
+          </motion.h1>
+
+          <motion.p
+            variants={itemVariants}
+            className="mx-auto mb-8 max-w-xl text-balance text-base leading-relaxed text-text-secondary/95 drop-shadow-[0_1px_12px_rgba(0,0,0,0.5)] sm:text-lg lg:mx-0 lg:text-xl"
+          >
+            Вернём блеск нового авто. Полировка, керамика, бронирование в Омске
+          </motion.p>
+
+          {/* Кнопки */}
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4 lg:justify-start"
+          >
+            <Link href="/polish" className={primaryButtonClass}>
+              Полировка
+            </Link>
+            <Link href="/ceramic" className={outlineButtonClass}>
+              Керамика
+            </Link>
+            <Link href="/ppf" className={outlineButtonClass}>
+              Бронирование
+            </Link>
           </motion.div>
-        </div>
+
+          {/* Короткие преимущества */}
+          <motion.div
+            variants={itemVariants}
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 border-t border-white/10 pt-6 text-xs text-text-secondary/90 sm:text-sm lg:justify-start"
+          >
+            {trustItems.map((item) => (
+              <span key={item.label} className="inline-flex items-center gap-2">
+                <Icon name={item.icon} className="h-3.5 w-3.5 text-accent" />
+                {item.label}
+              </span>
+            ))}
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* Мышь-скроллер */}

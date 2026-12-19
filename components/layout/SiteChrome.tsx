@@ -1,14 +1,14 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { AnimatePresence, cubicBezier, motion, useReducedMotion } from 'framer-motion';
 import PromoTopBar from '@/components/promo/PromoTopBar';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import type { PromotionRecord, SiteSettings } from '@/lib/content/schemas';
 
-const PROMO_APPEAR_DELAY_MS = 400;
+const PROMO_APPEAR_DELAY_MS = 3000;
 const PROMO_BAR_HEIGHT = 40;
 const EASE_OUT = cubicBezier(0.22, 1, 0.36, 1);
 
@@ -32,8 +32,6 @@ export default function SiteChrome({
     return () => window.clearTimeout(timeout);
   }, [promoId]);
 
-  const hidePromo = useCallback(() => setPromoVisible(false), []);
-
   if (pathname?.startsWith('/admin')) {
     return <>{children}</>;
   }
@@ -42,7 +40,7 @@ export default function SiteChrome({
 
   return (
     <>
-      <PromoTopBar promo={topPromo} visible={promoVisible} onHide={hidePromo} />
+      <PromoTopBar promo={topPromo} visible={promoVisible} />
       <AnimatePresence initial={false}>
         {headerHasPromo && (
           <motion.div
