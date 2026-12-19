@@ -8,7 +8,7 @@ import Icon from '@/components/ui/Icon';
 
 const EASE_OUT = cubicBezier(0.22, 1, 0.36, 1);
 
-const trustItems = ['с 2012 года', 'гарантия качества', 'оценка по фото'];
+const trustItems = ['Работаем с 2016г', 'Гарантия, качество', 'Оценка по фото'];
 
 const containerVariants: Variants = {
   hidden: {},
