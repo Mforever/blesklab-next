@@ -385,26 +385,67 @@ section[id] {
   }
 }
 
-@keyframes promoStickerSwing {
+@keyframes promoStickerElastic {
   0%,
-  66%,
+  64%,
   100% {
-    transform: translateY(4px) rotate(-2deg);
+    transform: translateY(4px) scaleY(1);
   }
-  71% {
-    transform: translateY(4px) rotate(-17deg);
+  68% {
+    transform: translateY(21px) scaleY(0.94);
   }
-  77% {
-    transform: translateY(4px) rotate(13deg);
+  72% {
+    transform: translateY(-1px) scaleY(1.04);
   }
-  83% {
-    transform: translateY(4px) rotate(-9deg);
+  76% {
+    transform: translateY(10px) scaleY(0.97);
   }
-  89% {
-    transform: translateY(4px) rotate(5deg);
+  80% {
+    transform: translateY(1px) scaleY(1.02);
   }
-  94% {
-    transform: translateY(4px) rotate(-3deg);
+  84% {
+    transform: translateY(7px) scaleY(0.99);
+  }
+  88% {
+    transform: translateY(3px) scaleY(1.01);
+  }
+  92% {
+    transform: translateY(5px) scaleY(1);
+  }
+  96% {
+    transform: translateY(4px) scaleY(1);
+  }
+}
+
+@keyframes promoStringStretch {
+  0%,
+  64%,
+  100% {
+    transform: translateX(-50%) scaleY(1);
+  }
+  68% {
+    transform: translateX(-50%) scaleY(1.94);
+  }
+  72% {
+    transform: translateX(-50%) scaleY(0.72);
+  }
+  76% {
+    transform: translateX(-50%) scaleY(1.33);
+  }
+  80% {
+    transform: translateX(-50%) scaleY(0.83);
+  }
+  84% {
+    transform: translateX(-50%) scaleY(1.17);
+  }
+  88% {
+    transform: translateX(-50%) scaleY(0.94);
+  }
+  92% {
+    transform: translateX(-50%) scaleY(1.06);
+  }
+  96% {
+    transform: translateX(-50%) scaleY(1);
   }
 }
 
@@ -420,25 +461,26 @@ section[id] {
   position: relative;
   z-index: 5;
   display: inline-flex;
-  transform-origin: 50% 0%;
-  animation: promoStickerSwing 9s ease-in-out infinite;
 }
 
-.promo-sticker::before {
-  content: '';
+.promo-sticker-string {
   position: absolute;
-  top: -10px;
+  top: -14px;
   left: 50%;
   width: 2px;
-  height: 13px;
+  height: 18px;
+  transform-origin: 50% 0%;
   transform: translateX(-50%);
   border-radius: 999px;
   background: color-mix(in srgb, var(--color-accent) 75%, transparent);
+  animation: promoStringStretch 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .promo-sticker-body {
   position: relative;
   z-index: 1;
+  transform-origin: 50% 0%;
+  animation: promoStickerElastic 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   box-shadow:
     0 3px 0 rgba(30, 55, 22, 0.6),
     0 6px 14px rgba(145, 203, 125, 0.28);

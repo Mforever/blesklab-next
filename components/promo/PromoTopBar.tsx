@@ -42,6 +42,7 @@ export default function PromoTopBar({
           className="group relative flex min-w-0 items-center gap-2.5 rounded-md px-1 text-xs font-medium text-text-primary transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-secondary sm:text-sm"
         >
           <span className="promo-sticker shrink-0">
+            <span className="promo-sticker-string" aria-hidden="true" />
             <span className="promo-sticker-body inline-flex items-center gap-1.5 rounded-md border border-white/25 bg-accent px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-bg-primary">
               <Icon name="FaGift" className="h-3 w-3" />
               Акция
