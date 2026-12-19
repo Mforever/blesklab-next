@@ -2,9 +2,10 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { motion } from 'framer-motion';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
+import Reveal from '@/components/ui/Reveal';
+import SectionHeading from '@/components/ui/SectionHeading';
 import { useModalContext } from '@/contexts/ModalContext';
 import { useSite } from '@/contexts/SiteContext';
 import { usePromotions } from '@/contexts/PromotionsContext';
@@ -98,25 +99,29 @@ export default function PolishPageClient({ beforeAfterItems }: { beforeAfterItem
   };
 
   return (
-    <div className="bg-bg-primary overflow-x-hidden pt-32">
+    <div className="page-shell">
       {/* Hero */}
-      <section className="relative py-16 overflow-hidden">
+      <section className="section-surface relative overflow-hidden py-8 sm:py-12">
         <div className="container-custom">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
             <div>
-              <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Услуга</span>
-<h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">Полировка кузова в Омске</h1>
-              <p className="text-text-secondary text-lg mb-8">
+              <span className="mb-4 inline-block text-xs font-medium uppercase tracking-[0.15em] text-accent sm:text-sm sm:tracking-[0.2em]">
+                Услуга
+              </span>
+              <h1 className="mb-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl">
+                Полировка кузова в Омске
+              </h1>
+              <p className="mb-8 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
                 Вернём блеск и глубину цвета вашему автомобилю. Удалим царапины, паутину и голограммы.
               </p>
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-3 sm:gap-4">
                 <Button size="large" onClick={handleBooking}>Записаться</Button>
                 <Button variant="outline" size="large" onClick={() => router.push('/gallery')}>Смотреть работы</Button>
               </div>
             </div>
             <VkVideoPlayer
               src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4"
-              className="rounded-2xl shadow-2xl"
+              className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40"
               loading="eager"
               title="Полировка кузова — процесс"
             />
@@ -125,255 +130,250 @@ export default function PolishPageClient({ beforeAfterItems }: { beforeAfterItem
       </section>
 
       {promos.length > 0 && (
-        <section className="py-6">
+        <section className="py-4 sm:py-6">
           <PromoBanner promotions={promos} />
         </section>
       )}
 
       {/* Преимущества */}
-      <section className="py-16 bg-bg-secondary">
+      <section className="section-surface bg-bg-secondary py-16 sm:py-20">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Преимущества</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Что вы получаете</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading eyebrow="Преимущества" title="Что вы получаете" />
+          </Reveal>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {benefits.map((benefit, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-bg-element rounded-xl p-6 text-center border border-white/5 hover:border-accent/20 transition-all hover:scale-[1.02]"
-              >
-                <div className="w-14 h-14 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Icon name={benefit.icon} className="text-accent text-xl" />
+              <Reveal key={benefit.title} delay={index * 0.07} className="h-full">
+                <div className="group card-base card-interactive h-full p-5 text-center sm:p-6">
+                  <div className="icon-tile mx-auto mb-4">
+                    <Icon name={benefit.icon} className="text-lg" />
+                  </div>
+                  <h3 className="mb-2 font-semibold transition-colors group-hover:text-accent">{benefit.title}</h3>
+                  <p className="text-sm leading-relaxed text-text-secondary">{benefit.description}</p>
                 </div>
-                <h3 className="font-semibold mb-2">{benefit.title}</h3>
-                <p className="text-text-secondary text-sm">{benefit.description}</p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* До/После */}
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-custom">
-          <div className="text-center mb-8 sm:mb-10">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Результат</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">До / После</h2>
-            <p className="text-text-secondary max-w-2xl mx-auto">Посмотрите на реальные примеры наших работ</p>
-          </div>
+          <Reveal className="mb-8 sm:mb-10">
+            <SectionHeading
+              eyebrow="Результат"
+              title="До / После"
+              description="Посмотрите на реальные примеры наших работ"
+            />
+          </Reveal>
           {beforeAfterItems.length > 0 && <BeforeAfterSlider items={beforeAfterItems} />}
         </div>
       </section>
 
       {/* Этапы */}
-      <section className="py-16 bg-bg-secondary">
+      <section className="section-surface bg-bg-secondary py-16 sm:py-20">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Процесс</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Как мы работаем</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading eyebrow="Процесс" title="Как мы работаем" />
+          </Reveal>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {steps.map((step, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-bg-element rounded-xl p-5 text-center border border-white/5"
-              >
-                <div className="text-3xl font-bold text-accent/30 mb-2">{step.number}</div>
-                <h3 className="font-semibold mb-2 text-sm">{step.title}</h3>
-                <p className="text-text-secondary text-xs">{step.description}</p>
-              </motion.div>
+              <Reveal key={step.number} delay={index * 0.06} className="h-full">
+                <div className="card-base h-full p-5 text-center">
+                  <div className="mb-2 text-3xl font-bold text-accent/30">{step.number}</div>
+                  <h3 className="mb-2 text-sm font-semibold">{step.title}</h3>
+                  <p className="text-xs leading-relaxed text-text-secondary">{step.description}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Полировка + Керамика */}
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-custom max-w-4xl">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">Полировка + Керамика — выгода очевидна</h2>
-            <p className="text-text-secondary max-w-2xl mx-auto text-sm">
-              Полировка возвращает блеск, но без защиты он уходит за 3–6 месяцев. Добавьте керамику — и результат останется на годы. Посчитали за вас:
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-4 md:gap-6 mb-8">
-            <div className="bg-bg-element rounded-2xl p-6 flex flex-col">
-              <p className="text-text-secondary text-xs uppercase tracking-wider mb-3">Вариант А</p>
-              <h3 className="text-lg font-bold mb-3">Только полировка</h3>
-              <p className="text-text-secondary text-sm mb-4 flex-grow">
-                Блеск держится 3–6 месяцев. Затем снова паутина, голограммы, потеря глубины цвета. Нужно повторять раз в полгода.
-              </p>
-              <div className="pt-3 border-t border-white/10">
-                <p className="text-text-secondary/60 text-xs mb-1">Затраты за 3 года</p>
-                <p className="text-text-secondary text-lg font-semibold">≈ 60 000 – 120 000 ₽</p>
+          <Reveal className="mb-8">
+            <SectionHeading
+              title="Полировка + Керамика — выгода очевидна"
+              description="Полировка возвращает блеск, но без защиты он уходит за 3–6 месяцев. Добавьте керамику — и результат останется на годы. Посчитали за вас:"
+            />
+          </Reveal>
+          <div className="mb-8 grid gap-4 md:grid-cols-2 md:gap-6">
+            <Reveal>
+              <div className="card-base flex h-full flex-col p-6">
+                <p className="mb-3 text-xs uppercase tracking-wider text-text-secondary">Вариант А</p>
+                <h3 className="mb-3 text-lg font-bold">Только полировка</h3>
+                <p className="mb-4 flex-grow text-sm leading-relaxed text-text-secondary">
+                  Блеск держится 3–6 месяцев. Затем снова паутина, голограммы, потеря глубины цвета. Нужно повторять раз в полгода.
+                </p>
+                <div className="border-t border-white/10 pt-3">
+                  <p className="mb-1 text-xs text-text-secondary/60">Затраты за 3 года</p>
+                  <p className="text-lg font-semibold text-text-secondary">≈ 60 000 – 120 000 ₽</p>
+                </div>
               </div>
-            </div>
-            <div className="bg-accent/10 rounded-2xl p-6 flex flex-col border border-accent/30">
-              <p className="text-accent text-xs uppercase tracking-wider mb-3">Рекомендуем</p>
-              <h3 className="text-lg font-bold mb-3">Полировка + Керамика</h3>
-              <p className="text-text-secondary text-sm mb-4 flex-grow">
-                Блеск и защита на 2–5 лет. Гидрофобный эффект, защита от УФ и реагентов. Экономия на повторных полировках.
-              </p>
-              <div className="pt-3 border-t border-accent/20">
-                <p className="text-text-secondary/60 text-xs mb-1">Затраты за 3 года</p>
-                <p className="text-accent text-lg font-bold">≈ 22 000 – 45 000 ₽</p>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <div className="flex h-full flex-col rounded-2xl border border-accent/30 bg-accent/10 p-6">
+                <p className="mb-3 text-xs uppercase tracking-wider text-accent">Рекомендуем</p>
+                <h3 className="mb-3 text-lg font-bold">Полировка + Керамика</h3>
+                <p className="mb-4 flex-grow text-sm leading-relaxed text-text-secondary">
+                  Блеск и защита на 2–5 лет. Гидрофобный эффект, защита от УФ и реагентов. Экономия на повторных полировках.
+                </p>
+                <div className="border-t border-accent/20 pt-3">
+                  <p className="mb-1 text-xs text-text-secondary/60">Затраты за 3 года</p>
+                  <p className="text-lg font-bold text-accent">≈ 22 000 – 45 000 ₽</p>
+                </div>
               </div>
-            </div>
+            </Reveal>
           </div>
-          <div className="text-center">
-            <button
-              onClick={handlePolishAndCeramic}
-              className="px-6 py-3 bg-accent hover:bg-accent-hover text-bg-primary rounded-xl transition-all font-medium"
-            >
+          <Reveal className="text-center">
+            <Button size="large" onClick={handlePolishAndCeramic}>
               Хочу полировку + керамику
-            </button>
-          </div>
+            </Button>
+          </Reveal>
         </div>
       </section>
 
       {/* Защитите уязвимые зоны */}
-      <section className="py-16 bg-bg-secondary">
+      <section className="section-surface bg-bg-secondary py-16 sm:py-20">
         <div className="container-custom max-w-4xl">
-          <div className="bg-accent/5 rounded-2xl p-6 md:p-8 text-center">
-            <Icon name="FaShieldAlt" className="text-accent text-3xl mb-4 mx-auto" />
-            <h3 className="text-xl md:text-2xl font-bold mb-3">Защитите уязвимые зоны</h3>
-            <p className="text-text-secondary mb-6 max-w-2xl mx-auto text-sm">
-              Фары, капот и зеркала страдают от камней и реагентов больше всего. Бронирование этих зон продлит жизнь вашему авто и сэкономит бюджет.
-            </p>
-            <div className="grid sm:grid-cols-3 gap-4 text-left mb-6">
-              <div className="bg-bg-element rounded-xl p-4 text-center">
-                <Icon name="FaCar" className="text-accent text-xl mb-2 mx-auto" />
-                <p className="font-semibold text-sm">Замена фары</p>
-                <p className="text-text-secondary text-xs">от 30 000 ₽</p>
+          <Reveal>
+            <div className="rounded-2xl border border-accent/15 bg-accent/5 p-6 text-center md:p-8">
+              <div className="icon-tile mx-auto mb-4 h-12 w-12">
+                <Icon name="FaShieldAlt" className="text-xl" />
               </div>
-              <div className="bg-bg-element rounded-xl p-4 text-center">
-                <Icon name="FaGem" className="text-accent text-xl mb-2 mx-auto" />
-                <p className="font-semibold text-sm">Полировка фар</p>
-                <p className="text-text-secondary text-xs">от 3 000 ₽ (6-12 мес)</p>
+              <h3 className="mb-3 text-xl font-bold md:text-2xl">Защитите уязвимые зоны</h3>
+              <p className="mx-auto mb-6 max-w-2xl text-sm leading-relaxed text-text-secondary">
+                Фары, капот и зеркала страдают от камней и реагентов больше всего. Бронирование этих зон продлит жизнь вашему авто и сэкономит бюджет.
+              </p>
+              <div className="mb-6 grid gap-4 text-left sm:grid-cols-3">
+                <div className="card-base p-4 text-center">
+                  <Icon name="FaCar" className="mx-auto mb-2 text-xl text-accent" />
+                  <p className="text-sm font-semibold">Замена фары</p>
+                  <p className="text-xs text-text-secondary">от 30 000 ₽</p>
+                </div>
+                <div className="card-base p-4 text-center">
+                  <Icon name="FaGem" className="mx-auto mb-2 text-xl text-accent" />
+                  <p className="text-sm font-semibold">Полировка фар</p>
+                  <p className="text-xs text-text-secondary">от 3 000 ₽ (6-12 мес)</p>
+                </div>
+                <div className="rounded-2xl border border-accent bg-accent/20 p-4 text-center">
+                  <Icon name="FaShieldAlt" className="mx-auto mb-2 text-xl text-accent" />
+                  <p className="text-sm font-semibold">Бронирование фар</p>
+                  <p className="text-xs text-text-secondary">от 5 000 ₽ (5-7 лет)</p>
+                </div>
               </div>
-              <div className="bg-accent/20 rounded-xl p-4 text-center border border-accent">
-                <Icon name="FaShieldAlt" className="text-accent text-xl mb-2 mx-auto" />
-                <p className="font-semibold text-sm">Бронирование фар</p>
-                <p className="text-text-secondary text-xs">от 5 000 ₽ (5-7 лет)</p>
-              </div>
+              <Button onClick={() => router.push('/ppf')} className="mx-auto">
+                <span>Рассчитать защиту зон</span>
+                <Icon name="FaArrowRight" className="text-sm" />
+              </Button>
             </div>
-            <button
-              onClick={() => router.push('/ppf')}
-              className="px-6 py-3 bg-accent hover:bg-accent-hover text-bg-primary rounded-xl font-medium transition-all inline-flex items-center gap-2 group mx-auto"
-            >
-              <span>Рассчитать защиту зон</span>
-              <Icon name="FaArrowRight" className="text-sm" />
-            </button>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Прайс-лист */}
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Цены</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Стоимость полировки</h2>
-          </div>
-          <div className="max-w-3xl mx-auto">
-            <div className="bg-bg-element rounded-xl overflow-hidden">
-              {prices.map((item, index) => (
-                <div key={index} className={`flex justify-between items-center p-4 ${index < prices.length - 1 ? 'border-b border-white/10' : ''}`}>
-                  <div>
-                    <span className="text-text-primary font-medium">{item.car}</span>
-                    {'examples' in item && item.examples && (
-                      <div className="text-text-secondary/50 text-xs mt-0.5">{item.examples}</div>
-                    )}
-                    {'description' in item && item.description && (
-                      <div className="text-text-secondary/50 text-xs mt-0.5">{item.description}</div>
-                    )}
-                  </div>
-                  <span className="text-accent font-semibold">{item.price}</span>
-                </div>
-              ))}
-            </div>
-            <div className="mt-8 bg-accent/5 rounded-xl p-5 border border-accent/10">
-              <h3 className="font-semibold mb-3 text-center">Полировка отдельных элементов</h3>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {polishPrices.elements.map((el) => (
-                  <div key={el.name} className="bg-bg-element rounded-lg p-3 text-center">
-                    <p className="font-medium text-sm">{el.name}</p>
-                    <p className="text-text-secondary text-xs">{el.description}</p>
-                    <p className="text-accent font-bold mt-2">{el.price.toLocaleString()} ₽</p>
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading eyebrow="Цены" title="Стоимость полировки" />
+          </Reveal>
+          <div className="mx-auto max-w-3xl">
+            <Reveal>
+              <div className="card-base overflow-hidden">
+                {prices.map((item, index) => (
+                  <div
+                    key={index}
+                    className={`flex items-center justify-between gap-4 p-4 ${index < prices.length - 1 ? 'border-b border-white/10' : ''}`}
+                  >
+                    <div>
+                      <span className="font-medium text-text-primary">{item.car}</span>
+                      {'examples' in item && item.examples && (
+                        <div className="mt-0.5 text-xs text-text-secondary/60">{item.examples}</div>
+                      )}
+                      {'description' in item && item.description && (
+                        <div className="mt-0.5 text-xs text-text-secondary/60">{item.description}</div>
+                      )}
+                    </div>
+                    <span className="shrink-0 font-semibold text-accent">{item.price}</span>
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <div className="mt-8 rounded-2xl border border-accent/15 bg-accent/5 p-5">
+                <h3 className="mb-4 text-center font-semibold">Полировка отдельных элементов</h3>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {polishPrices.elements.map((el) => (
+                    <div key={el.name} className="card-base p-3 text-center">
+                      <p className="text-sm font-medium">{el.name}</p>
+                      <p className="text-xs text-text-secondary">{el.description}</p>
+                      <p className="mt-2 font-bold text-accent">{el.price.toLocaleString()} ₽</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* Оценка по фото */}
-      <section id="photo-estimate" className="py-16 bg-bg-secondary scroll-mt-28">
+      <section id="photo-estimate" className="section-surface bg-bg-secondary scroll-mt-28 py-16 sm:py-20">
         <div className="container-custom max-w-2xl">
-          <div className="text-center mb-8">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Быстрая оценка</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Оценим полировку по фото</h2>
-            <p className="text-text-secondary max-w-2xl mx-auto">
-              Пришлите фото царапин и состояния ЛКП — мастер посмотрит и перезвонит с ориентировочной стоимостью.
-            </p>
-          </div>
-          <PhotoEstimateForm
-            serviceName="Полировку кузова"
-            source="polish_page"
-            title="Фото повреждений"
-            description="1–4 фото при хорошем освещении. Если сомневаетесь, подойдёт ли полировка, — приложите общий план и крупный кадр."
-          />
+          <Reveal className="mb-8">
+            <SectionHeading
+              eyebrow="Быстрая оценка"
+              title="Оценим полировку по фото"
+              description="Пришлите фото царапин и состояния ЛКП — мастер посмотрит и перезвонит с ориентировочной стоимостью."
+            />
+          </Reveal>
+          <Reveal delay={0.08}>
+            <PhotoEstimateForm
+              serviceName="Полировку кузова"
+              source="polish_page"
+              title="Фото повреждений"
+              description="1–4 фото при хорошем освещении. Если сомневаетесь, подойдёт ли полировка, — приложите общий план и крупный кадр."
+            />
+          </Reveal>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-16 bg-bg-secondary">
+      <section className="py-16 sm:py-20">
         <div className="container-custom max-w-3xl">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Вопросы и ответы</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Часто спрашивают</h2>
-          </div>
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading eyebrow="Вопросы и ответы" title="Часто спрашивают" />
+          </Reveal>
           <div className="space-y-4">
             {faqs.map((faq, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-bg-element rounded-xl p-5 border border-white/5"
-              >
-                <h3 className="font-semibold mb-2 text-accent">{faq.question}</h3>
-                <p className="text-text-secondary text-sm">{faq.answer}</p>
-              </motion.div>
+              <Reveal key={faq.question} delay={index * 0.05}>
+                <div className="card-base p-5 sm:p-6">
+                  <h3 className="mb-2 font-semibold text-accent">{faq.question}</h3>
+                  <p className="text-sm leading-relaxed text-text-secondary">{faq.answer}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-16">
+      <section className="section-surface bg-bg-secondary py-16 sm:py-20">
         <div className="container-custom text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Готовы записаться?</h2>
-          <p className="text-text-secondary text-sm mb-8 max-w-2xl mx-auto">
-            Оставьте заявку, и мы перезвоним в течение 15 минут
-          </p>
-          <button
-            onClick={handleBooking}
-            className="px-8 py-3 bg-accent hover:bg-accent-hover text-bg-primary rounded-xl transition-all font-medium hover:scale-105"
-          >
-            Записаться онлайн
-          </button>
+          <Reveal>
+            <SectionHeading
+              title="Готовы записаться?"
+              description="Оставьте заявку, и мы перезвоним в течение 15 минут"
+            />
+            <div className="mt-7 flex justify-center">
+              <Button size="large" onClick={handleBooking}>
+                Записаться онлайн
+              </Button>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

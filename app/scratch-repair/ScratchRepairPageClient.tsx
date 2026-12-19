@@ -2,9 +2,10 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { motion } from 'framer-motion';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
+import Reveal from '@/components/ui/Reveal';
+import SectionHeading from '@/components/ui/SectionHeading';
 import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider';
 import PromoBanner from '@/components/promo/PromoBanner';
 import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
@@ -103,22 +104,22 @@ export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAf
   };
 
   return (
-    <div className="bg-bg-primary overflow-x-hidden pt-32">
+    <div className="page-shell">
       {/* Hero */}
-      <section className="relative py-16 overflow-hidden">
+      <section className="section-surface relative overflow-hidden py-8 sm:py-12">
         <div className="container-custom">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
             <div>
-              <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
+              <span className="mb-4 inline-block text-xs font-medium uppercase tracking-[0.15em] text-accent sm:text-sm sm:tracking-[0.2em]">
                 Услуга
               </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+              <h1 className="mb-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl">
                 Реставрация сколов и царапин в Омске
               </h1>
-              <p className="text-text-secondary text-lg mb-8">
+              <p className="mb-8 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
                 Устраняем повреждения ЛКП без перекраски детали. Сохраняем заводской лак, возвращаем идеальный вид за 1–2 часа.
               </p>
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-3 sm:gap-4">
                 <Button size="large" onClick={handleBooking}>
                   Записаться
                 </Button>
@@ -130,7 +131,7 @@ export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAf
 
             <VkVideoPlayer
               src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4"
-              className="rounded-2xl shadow-2xl"
+              className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40"
               loading="eager"
               title="Реставрация сколов и царапин"
             />
@@ -139,132 +140,113 @@ export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAf
       </section>
 
       {promos.length > 0 && (
-        <section className="py-6">
+        <section className="py-4 sm:py-6">
           <PromoBanner promotions={promos} />
         </section>
       )}
 
       {/* Проблема */}
-      <section className="py-16 bg-bg-secondary">
+      <section className="section-surface bg-bg-secondary py-16 sm:py-20">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Что будет, если не реставрировать</h2>
-            <p className="text-text-secondary max-w-2xl mx-auto">
-              Повреждения ЛКП со временем приводят к коррозии и дорогому ремонту
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading
+              title="Что будет, если не реставрировать"
+              description="Повреждения ЛКП со временем приводят к коррозии и дорогому ремонту"
+            />
+          </Reveal>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
             {problems.map((problem, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-bg-element rounded-xl p-6 text-center border border-white/5"
-              >
-                <Icon name={problem.icon} className="text-yellow-500 text-2xl mb-3 mx-auto" />
-                <h3 className="font-semibold mb-2">{problem.title}</h3>
-                <p className="text-text-secondary text-sm">{problem.description}</p>
-              </motion.div>
+              <Reveal key={problem.title} delay={index * 0.07} className="h-full">
+                <div className="card-base h-full p-5 text-center sm:p-6">
+                  <Icon name={problem.icon} className="mx-auto mb-3 text-2xl text-yellow-500" />
+                  <h3 className="mb-2 font-semibold">{problem.title}</h3>
+                  <p className="text-sm leading-relaxed text-text-secondary">{problem.description}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Что мы делаем */}
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Возможности</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Что мы реставрируем</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading eyebrow="Возможности" title="Что мы реставрируем" />
+          </Reveal>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
             {repairTypes.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-bg-element rounded-xl p-6 border border-white/5 hover:border-accent/20 transition-all"
-              >
-                <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mb-4">
-                  <Icon name={item.icon} className="text-accent text-xl" />
+              <Reveal key={item.title} delay={index * 0.07} className="h-full">
+                <div className="group card-base card-interactive h-full p-5 sm:p-6">
+                  <div className="icon-tile mb-4">
+                    <Icon name={item.icon} className="text-lg" />
+                  </div>
+                  <h3 className="mb-2 font-semibold transition-colors group-hover:text-accent">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-text-secondary">{item.description}</p>
                 </div>
-                <h3 className="font-semibold mb-2">{item.title}</h3>
-                <p className="text-text-secondary text-sm">{item.description}</p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* До/После */}
-      <section className="py-16 bg-bg-secondary">
-        <div className="container-custom">
-          <div className="text-center mb-8 sm:mb-10">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Результат</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">До / После</h2>
-            <p className="text-text-secondary text-sm">Передвигайте ползунок, чтобы увидеть разницу</p>
+      {beforeAfterItems.length > 0 && (
+        <section className="section-surface bg-bg-secondary py-16 sm:py-20">
+          <div className="container-custom">
+            <Reveal className="mb-8 sm:mb-10">
+              <SectionHeading
+                eyebrow="Результат"
+                title="До / После"
+                description="Передвигайте ползунок, чтобы увидеть разницу"
+              />
+            </Reveal>
+            <BeforeAfterSlider items={beforeAfterItems} />
           </div>
-          {beforeAfterItems.length > 0 && <BeforeAfterSlider items={beforeAfterItems} />}
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Процесс */}
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Процесс</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Как мы работаем</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading eyebrow="Процесс" title="Как мы работаем" />
+          </Reveal>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {steps.map((step, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-bg-element rounded-xl p-5 text-center border border-white/5"
-              >
-                <div className="text-3xl font-bold text-accent/30 mb-2">{step.number}</div>
-                <h3 className="font-semibold mb-2 text-sm">{step.title}</h3>
-                <p className="text-text-secondary text-xs">{step.description}</p>
-              </motion.div>
+              <Reveal key={step.number} delay={index * 0.06} className="h-full">
+                <div className="card-base h-full p-5 text-center">
+                  <div className="mb-2 text-3xl font-bold text-accent/30">{step.number}</div>
+                  <h3 className="mb-2 text-sm font-semibold">{step.title}</h3>
+                  <p className="text-xs leading-relaxed text-text-secondary">{step.description}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Цены */}
-      <section className="py-16 bg-bg-secondary">
+      <section className="section-surface bg-bg-secondary py-16 sm:py-20">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Цены</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">{scratchPrices.title}</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading eyebrow="Цены" title={scratchPrices.title} />
+          </Reveal>
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {scratchPrices.items.map((item, index) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                className="bg-bg-element rounded-xl p-5 text-center border border-white/5"
-              >
-                <h3 className="text-sm font-semibold mb-1">{item.name}</h3>
-                <p className="text-text-secondary/50 text-[10px] mb-3 min-h-[28px]">{item.description}</p>
-                <p className="text-accent font-bold text-xl">
-                  от {item.priceFrom.toLocaleString('ru-RU')} ₽
-                </p>
-              </motion.div>
+              <Reveal key={item.id} delay={index * 0.05} className="h-full">
+                <div className="card-base card-interactive h-full p-5 text-center">
+                  <h3 className="mb-1 text-sm font-semibold">{item.name}</h3>
+                  <p className="mb-3 min-h-[2rem] text-xs text-text-secondary/60">{item.description}</p>
+                  <p className="text-xl font-bold text-accent">
+                    от {item.priceFrom.toLocaleString('ru-RU')} ₽
+                  </p>
+                </div>
+              </Reveal>
             ))}
           </div>
           {scratchPrices.note && (
-            <div className="text-center mt-6 text-text-secondary/60 text-xs">
+            <div className="mx-auto mt-6 max-w-2xl text-center text-xs text-text-secondary/60">
               {scratchPrices.note}
             </div>
           )}
@@ -272,62 +254,59 @@ export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAf
       </section>
 
       {/* Оценка по фото */}
-      <section id="photo-estimate" className="py-16 scroll-mt-28">
+      <section id="photo-estimate" className="scroll-mt-28 py-16 sm:py-20">
         <div className="container-custom max-w-2xl">
-          <div className="text-center mb-8">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Быстрая оценка</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Оценим ремонт по фото</h2>
-            <p className="text-text-secondary max-w-2xl mx-auto">
-              Пришлите фото скола или царапины — мастер посмотрит и перезвонит с ориентировочной стоимостью.
-            </p>
-          </div>
-          <PhotoEstimateForm
-            serviceName="Реставрацию сколов и царапин"
-            source="scratch_repair_page"
-            title="Фото повреждения"
-            description="1–4 фото при хорошем освещении. Сделайте общий кадр детали и крупный план повреждения."
-          />
+          <Reveal className="mb-8">
+            <SectionHeading
+              eyebrow="Быстрая оценка"
+              title="Оценим ремонт по фото"
+              description="Пришлите фото скола или царапины — мастер посмотрит и перезвонит с ориентировочной стоимостью."
+            />
+          </Reveal>
+          <Reveal delay={0.08}>
+            <PhotoEstimateForm
+              serviceName="Реставрацию сколов и царапин"
+              source="scratch_repair_page"
+              title="Фото повреждения"
+              description="1–4 фото при хорошем освещении. Сделайте общий кадр детали и крупный план повреждения."
+            />
+          </Reveal>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-16">
+      <section className="section-surface bg-bg-secondary py-16 sm:py-20">
         <div className="container-custom max-w-3xl">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">Вопросы и ответы</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Часто спрашивают</h2>
-          </div>
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading eyebrow="Вопросы и ответы" title="Часто спрашивают" />
+          </Reveal>
           <div className="space-y-4">
             {faqs.map((faq, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                className="bg-bg-element rounded-xl p-5 border border-white/5"
-              >
-                <h3 className="font-semibold mb-2 text-accent">{faq.question}</h3>
-                <p className="text-text-secondary text-sm">{faq.answer}</p>
-              </motion.div>
+              <Reveal key={faq.question} delay={index * 0.05}>
+                <div className="card-base p-5 sm:p-6">
+                  <h3 className="mb-2 font-semibold text-accent">{faq.question}</h3>
+                  <p className="text-sm leading-relaxed text-text-secondary">{faq.answer}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-bg-secondary">
+      <section className="py-16 sm:py-20">
         <div className="container-custom text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Готовы вернуть авто идеальный вид?</h2>
-          <p className="text-text-secondary text-sm mb-8">
-            Оставьте заявку — перезвоним, проконсультируем и запишем на удобное время
-          </p>
-          <button
-            onClick={handleBooking}
-            className="px-8 py-3 bg-accent hover:bg-accent-hover text-bg-primary rounded-xl transition-all font-medium hover:scale-105"
-          >
-            Записаться на реставрацию
-          </button>
+          <Reveal>
+            <SectionHeading
+              title="Готовы вернуть авто идеальный вид?"
+              description="Оставьте заявку — перезвоним, проконсультируем и запишем на удобное время"
+            />
+            <div className="mt-7 flex justify-center">
+              <Button size="large" onClick={handleBooking}>
+                Записаться на реставрацию
+              </Button>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

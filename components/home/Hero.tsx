@@ -8,11 +8,7 @@ import Icon from '@/components/ui/Icon';
 
 const EASE_OUT = cubicBezier(0.22, 1, 0.36, 1);
 
-const trustItems = [
-  { icon: 'FaMedal', label: 'с 2012 года' },
-  { icon: 'FaShieldAlt', label: 'гарантия качества' },
-  { icon: 'FaMagic', label: 'оценка по фото' },
-];
+const trustItems = ['с 2012 года', 'гарантия качества', 'оценка по фото'];
 
 const containerVariants: Variants = {
   hidden: {},
@@ -130,11 +126,8 @@ export default function Hero() {
             variants={itemVariants}
             className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 border-t border-white/10 pt-6 text-xs text-text-secondary/90 sm:text-sm lg:justify-start"
           >
-            {trustItems.map((item) => (
-              <span key={item.label} className="inline-flex items-center gap-2">
-                <Icon name={item.icon} className="h-3.5 w-3.5 text-accent" />
-                {item.label}
-              </span>
+            {trustItems.map((label) => (
+              <span key={label}>{label}</span>
             ))}
           </motion.div>
         </motion.div>

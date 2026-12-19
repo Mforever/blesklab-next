@@ -1,6 +1,8 @@
 ﻿// app/contacts/page.tsx
-import Icon from '@/components/ui/Icon';
 import type { Metadata } from 'next';
+import Icon from '@/components/ui/Icon';
+import Reveal from '@/components/ui/Reveal';
+import SectionHeading from '@/components/ui/SectionHeading';
 import PromoBanner from '@/components/promo/PromoBanner';
 import { getActivePromotions, getSiteSettings } from '@/lib/content/repository';
 
@@ -52,62 +54,58 @@ export default function ContactsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-bg-primary pt-32 pb-20">
+    <div className="page-shell">
       <div className="container-custom">
-        <div className="text-center mb-12">
-          <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
-            Свяжитесь с нами
-          </span>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Контакты — детейлинг-студия в Омске</h1>
-          <div className="w-20 h-1 bg-accent mx-auto mb-6 rounded-full" />
-        </div>
+        <Reveal className="mb-10 sm:mb-12">
+          <SectionHeading
+            as="h1"
+            size="page"
+            eyebrow="Свяжитесь с нами"
+            title="Контакты — детейлинг-студия в Омске"
+          />
+        </Reveal>
 
         {promos.length > 0 && (
-          <div className="mb-12">
+          <div className="mb-10 sm:mb-12">
             <PromoBanner promotions={promos} />
           </div>
         )}
 
         {/* Карточки */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {contactCards.map((card) => (
-            <div
-              key={card.id}
-              className="group bg-bg-element rounded-xl p-6 text-center border border-white/5 hover:border-accent/20 transition-all duration-300 hover:scale-[1.02]"
-            >
-              <div className="w-14 h-14 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/20 group-hover:scale-110 transition-all duration-300">
-                <Icon name={card.icon} className="text-accent text-xl" />
+        <div className="mb-12 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          {contactCards.map((card, index) => (
+            <Reveal key={card.id} delay={index * 0.06} className="h-full">
+              <div className="group card-base card-interactive h-full p-5 text-center sm:p-6">
+                <div className="icon-tile mx-auto mb-4">
+                  <Icon name={card.icon} className="text-lg" />
+                </div>
+                <h3 className="mb-3 text-lg font-bold">{card.title}</h3>
+                {card.lines.map((line, i) => (
+                  <p key={i} className="text-sm text-text-secondary">
+                    {line}
+                  </p>
+                ))}
+                {card.note && <p className="mt-2 text-xs text-text-secondary/70">{card.note}</p>}
+                {card.noteSmall && <p className="mt-1 text-xs text-accent">{card.noteSmall}</p>}
+                {card.link && (
+                  <a
+                    href={card.link}
+                    target={card.link.startsWith('http') ? '_blank' : undefined}
+                    rel={card.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="mt-4 inline-flex items-center gap-2 rounded text-sm font-medium text-accent transition-all hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+                  >
+                    {card.linkText}
+                    <Icon name="FaArrowRight" className="h-3 w-3" />
+                  </a>
+                )}
               </div>
-              <h3 className="font-bold text-lg mb-3">{card.title}</h3>
-              {card.lines.map((line, i) => (
-                <p key={i} className="text-text-secondary text-sm">
-                  {line}
-                </p>
-              ))}
-              {card.note && <p className="text-text-secondary/70 text-xs mt-2">{card.note}</p>}
-              {card.noteSmall && (
-                <p className="text-accent text-xs mt-1">{card.noteSmall}</p>
-              )}
-              {card.link && (
-                <a
-                  href={card.link}
-                  target={card.link.startsWith('http') ? '_blank' : undefined}
-                  rel={card.link.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="inline-flex items-center gap-2 mt-4 text-accent hover:gap-3 transition-all text-sm font-medium"
-                >
-                  {card.linkText}
-                  <Icon name="FaArrowRight" className="w-3 h-3" />
-                </a>
-              )}
-            </div>
+            </Reveal>
           ))}
         </div>
 
         {/* Соцсети */}
-        <div className="text-center mb-12">
-          <h3 className="text-sm font-semibold uppercase tracking-wider mb-4">
-            Мы в соцсетях
-          </h3>
+        <Reveal className="mb-12 text-center">
+          <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider">Мы в соцсетях</h3>
           <div className="flex justify-center gap-4">
             {site.socials.map((social) => (
               <a
@@ -116,31 +114,32 @@ export default function ContactsPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.name}
-                className="w-12 h-12 rounded-xl bg-bg-element hover:bg-accent text-accent hover:text-bg-primary flex items-center justify-center transition-all duration-300 hover:scale-110"
+                className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/5 bg-bg-element text-accent transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:bg-accent hover:text-bg-primary hover:shadow-[0_12px_30px_rgba(0,0,0,0.3),0_0_20px_rgba(145,203,125,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
               >
                 <Icon name={social.icon} className="text-xl" />
               </a>
             ))}
           </div>
-        </div>
+        </Reveal>
 
         {/* Карта */}
-        <div className="bg-bg-element rounded-xl p-2 shadow-lg">
-          <div className="aspect-[16/9] w-full rounded-lg overflow-hidden">
-            <iframe
-              src={`https://yandex.ru/map-widget/v1/?z=17&ol=biz&oid=${encodeURIComponent(site.yandexMapOrgId)}`}
-              width="100%"
-              height="100%"
-              frameBorder="0"
-              allowFullScreen
-              title={`${site.name} на карте ${site.addressCity}`}
-              loading="lazy"
-              className="w-full h-full"
-            />
+        <Reveal>
+          <div className="card-base overflow-hidden p-2 shadow-lg">
+            <div className="aspect-[16/9] w-full overflow-hidden rounded-xl">
+              <iframe
+                src={`https://yandex.ru/map-widget/v1/?z=17&ol=biz&oid=${encodeURIComponent(site.yandexMapOrgId)}`}
+                width="100%"
+                height="100%"
+                frameBorder="0"
+                allowFullScreen
+                title={`${site.name} на карте ${site.addressCity}`}
+                loading="lazy"
+                className="h-full w-full"
+              />
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </div>
   );
 }
-

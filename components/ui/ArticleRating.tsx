@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Button from '@/components/ui/Button';
 import { useSite } from '@/contexts/SiteContext';
 
 interface ArticleRatingProps {
@@ -44,18 +45,19 @@ export default function ArticleRating({ slug }: ArticleRatingProps) {
   };
 
   return (
-    <div className="mt-12 pt-8 border-t border-white/10">
+    <div className="mt-12 border-t border-white/10 pt-8">
       <div className="text-center">
-        <p className="text-text-secondary text-sm mb-3">Была ли статья полезна?</p>
+        <p className="mb-3 text-sm text-text-secondary">Была ли статья полезна?</p>
         <div className="flex items-center justify-center gap-3">
           <button
             type="button"
             onClick={() => handleVote('up')}
             aria-pressed={rating === 'up'}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl transition-all text-sm border ${rating === 'up'
-                ? 'bg-accent/20 border-accent text-accent'
-                : 'bg-bg-element border-white/5 text-text-secondary hover:bg-accent/10 hover:text-accent'
-              }`}
+            className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${
+              rating === 'up'
+                ? 'border-accent bg-accent/20 text-accent'
+                : 'border-white/5 bg-bg-element text-text-secondary hover:border-accent/30 hover:bg-accent/10 hover:text-accent'
+            }`}
           >
             <span className="text-base">👍</span>
             <span>Да</span>
@@ -64,10 +66,11 @@ export default function ArticleRating({ slug }: ArticleRatingProps) {
             type="button"
             onClick={() => handleVote('down')}
             aria-pressed={rating === 'down'}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl transition-all text-sm border ${rating === 'down'
-                ? 'bg-red-500/20 border-red-500 text-red-400'
-                : 'bg-bg-element border-white/5 text-text-secondary hover:bg-red-500/10 hover:text-red-400'
-              }`}
+            className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/70 ${
+              rating === 'down'
+                ? 'border-red-500 bg-red-500/20 text-red-400'
+                : 'border-white/5 bg-bg-element text-text-secondary hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-400'
+            }`}
           >
             <span className="text-base">👎</span>
             <span>Нет</span>
@@ -80,24 +83,16 @@ export default function ArticleRating({ slug }: ArticleRatingProps) {
 
       {/* CTA */}
       <div className="mt-8 text-center">
-        <p className="text-text-secondary text-sm mb-4">
+        <p className="mb-4 text-sm text-text-secondary">
           Остались вопросы? Напишите нам — ответим в течение 15 минут
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href={site.telegram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-2 bg-accent hover:bg-accent-hover text-bg-primary rounded-xl transition-all font-medium"
-          >
+        <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+          <Button href={site.telegram} target="_blank" rel="noopener noreferrer">
             Написать в Telegram
-          </a>
-          <a
-            href="/contacts"
-            className="px-6 py-2 border-2 border-accent text-accent hover:bg-accent hover:text-bg-primary rounded-xl transition-all font-medium"
-          >
+          </Button>
+          <Button href="/contacts" variant="outline">
             Контакты
-          </a>
+          </Button>
         </div>
       </div>
     </div>

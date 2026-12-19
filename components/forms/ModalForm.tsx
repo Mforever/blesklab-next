@@ -5,6 +5,7 @@ import { useState, useEffect, useRef, type FormEvent, type ChangeEvent } from 'r
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import Icon from '@/components/ui/Icon';
+import Button from '@/components/ui/Button';
 import PhotoField from '@/components/forms/PhotoField';
 import { useMax } from '@/hooks/useMax';
 import { useYandexGoal } from '@/hooks/useYandexGoal';
@@ -236,7 +237,7 @@ export default function ModalForm({
                 <h2 id="order-modal-title" className="text-lg font-semibold">{getTitle()}</h2>
                 <button
                   onClick={onClose}
-                  className="w-8 h-8 rounded-lg hover:bg-white/5 text-text-secondary hover:text-accent transition-colors flex items-center justify-center"
+                  className="w-8 h-8 rounded-lg hover:bg-white/5 text-text-secondary hover:text-accent transition-colors flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
                   aria-label="Закрыть"
                   type="button"
                 >
@@ -289,7 +290,7 @@ export default function ModalForm({
                   role="status"
                   className="p-6 text-center space-y-5"
                 >
-                  <div className="w-16 h-16 rounded-full bg-green-400/10 text-green-400 flex items-center justify-center mx-auto">
+                  <div className="w-16 h-16 rounded-full bg-success/10 text-success flex items-center justify-center mx-auto">
                     <Icon name="FaCheckCircle" className="w-8 h-8" />
                   </div>
                   <div className="space-y-2">
@@ -299,22 +300,18 @@ export default function ModalForm({
                     </p>
                   </div>
                   <div className="space-y-2.5">
-                    <a
+                    <Button
                       href={site.telegram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full py-3 px-4 bg-accent hover:bg-accent-hover text-bg-primary font-medium rounded-xl transition-all text-sm inline-flex items-center justify-center gap-2"
+                      fullWidth
                     >
                       <Icon name="FaTelegram" className="w-4 h-4" />
                       Продолжить в Telegram
-                    </a>
-                    <button
-                      type="button"
-                      onClick={onClose}
-                      className="w-full py-3 px-4 border border-white/15 hover:border-accent hover:text-accent text-text-secondary font-medium rounded-xl transition-all text-sm"
-                    >
+                    </Button>
+                    <Button type="button" variant="outline" fullWidth onClick={onClose}>
                       Закрыть
-                    </button>
+                    </Button>
                   </div>
                   <p className="text-xs text-text-secondary/50">
                     Или просто дождитесь звонка — мастер свяжется с вами.
@@ -439,8 +436,9 @@ export default function ModalForm({
                   </div>
 
                   {/* Кнопка */}
-                  <button
+                  <Button
                     type="submit"
+                    fullWidth
                     disabled={
                       isSubmitting ||
                       photosProcessing ||
@@ -448,10 +446,9 @@ export default function ModalForm({
                       !isPhoneValid ||
                       !formData.consent
                     }
-                    className="w-full py-3 bg-accent hover:bg-accent-hover text-bg-primary font-medium rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed text-sm"
                   >
                     {isSubmitting ? 'Отправка...' : 'Отправить'}
-                  </button>
+                  </Button>
 
                   {submitStatus === 'error' && (
                     <motion.div

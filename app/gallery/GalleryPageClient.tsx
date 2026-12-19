@@ -1,9 +1,10 @@
 // app/gallery/GalleryPageClient.tsx
 'use client';
 
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
+import Reveal from '@/components/ui/Reveal';
+import SectionHeading from '@/components/ui/SectionHeading';
 import PromoBanner from '@/components/promo/PromoBanner';
 import type { ProjectRecord, PromotionRecord } from '@/lib/content/schemas';
 
@@ -13,50 +14,48 @@ export default function GalleryPageClient({ projects, promos }: { projects: Proj
   );
 
   return (
-    <div className="min-h-screen bg-bg-primary pt-20 sm:pt-24 pb-20">
+    <div className="page-shell">
       <div className="container-custom">
-        <div className="text-center mb-10 sm:mb-12">
-          <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-3 sm:mb-4">Наши работы</span>
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4">Портфолио работ — детейлинг в Омске</h1>
-          <p className="text-text-secondary max-w-2xl mx-auto text-sm sm:text-base">Реальные примеры полировки, керамики и бронирования автомобилей</p>
-          <div className="w-16 sm:w-20 h-1 bg-accent mx-auto mt-4 sm:mt-6 rounded-full" />
-        </div>
+        <Reveal className="mb-10 sm:mb-12">
+          <SectionHeading
+            as="h1"
+            size="page"
+            eyebrow="Наши работы"
+            title="Портфолио работ — детейлинг в Омске"
+            description="Реальные примеры полировки, керамики и бронирования автомобилей"
+          />
+        </Reveal>
         {sortedProjects.length === 0 ? (
-          <p className="text-center text-text-secondary text-sm">Работы скоро появятся.</p>
+          <p className="text-center text-sm text-text-secondary">Работы скоро появятся.</p>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {sortedProjects.map((project, index) => (
-              <motion.div
-                key={project.slug}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.04 }}
-              >
+              <Reveal key={project.slug} delay={index * 0.05}>
                 <Link
                   href={`/gallery/${project.slug}`}
-                  className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-2xl"
+                  className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
                 >
-                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/5 bg-bg-element transition-all duration-300 group-hover:-translate-y-1 group-hover:border-accent/30 group-hover:shadow-[0_16px_40px_rgba(0,0,0,0.3),0_0_24px_rgba(145,203,125,0.08)]">
                     <Image
                       src={project.cover.src}
                       alt={project.cover.alt || project.title}
                       fill
-                      className="object-cover brightness-[0.4] group-hover:brightness-[0.65] group-hover:scale-105 transition-all duration-700"
+                      className="object-cover brightness-[0.45] transition-all duration-700 group-hover:scale-105 group-hover:brightness-[0.68]"
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
-                    <div className="absolute inset-0 ring-1 ring-inset ring-white/0 group-hover:ring-accent/30 rounded-2xl transition-all duration-500 pointer-events-none" />
-                    <div className="absolute bottom-0 left-0 right-0 p-4 flex justify-between items-end">
-                      <span className="text-white/60 text-xs group-hover:text-white/80 transition-colors">
+                    <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/0 transition-all duration-500 group-hover:ring-accent/30" />
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 sm:p-5">
+                      <span className="text-xs text-white/70 transition-colors group-hover:text-white/90 sm:text-sm">
                         {project.title}
                       </span>
-                      <span className="text-accent/60 text-xs font-medium inline-flex items-center gap-1 group-hover:text-accent group-hover:gap-1.5 transition-all">
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-accent/70 transition-all group-hover:gap-1.5 group-hover:text-accent sm:text-sm">
                         Подробнее
                         <span className="text-[10px]">→</span>
                       </span>
                     </div>
                   </div>
                 </Link>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         )}

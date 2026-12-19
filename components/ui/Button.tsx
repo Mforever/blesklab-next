@@ -16,6 +16,9 @@ interface ButtonProps {
   type?: 'button' | 'submit';
   disabled?: boolean;
   fullWidth?: boolean;
+  target?: React.HTMLAttributeAnchorTarget;
+  rel?: string;
+  ariaLabel?: string;
 }
 
 export default function Button({
@@ -28,6 +31,9 @@ export default function Button({
   type = 'button',
   disabled = false,
   fullWidth = false,
+  target,
+  rel,
+  ariaLabel,
 }: ButtonProps) {
   const baseClasses =
     'font-medium rounded-xl transition-all duration-300 inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:translate-y-0';
@@ -53,7 +59,7 @@ export default function Button({
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} target={target} rel={rel} aria-label={ariaLabel}>
         {children}
       </Link>
     );
@@ -65,6 +71,7 @@ export default function Button({
       onClick={onClick}
       disabled={disabled}
       className={classes}
+      aria-label={ariaLabel}
     >
       {children}
     </button>

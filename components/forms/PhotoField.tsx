@@ -72,7 +72,7 @@ export default function PhotoField({
               <button
                 type="button"
                 onClick={() => onRemove(photo.id)}
-                className="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-black/70 text-white hover:bg-red-500 flex items-center justify-center transition-colors"
+                className="absolute right-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 aria-label="Удалить фото"
               >
                 <Icon name="FaTimes" className="w-2.5 h-2.5" />
@@ -87,7 +87,7 @@ export default function PhotoField({
           type="button"
           disabled={processing || photos.length >= maxPhotos}
           onClick={() => inputRef.current?.click()}
-          className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-white/20 hover:border-accent hover:text-accent text-xs text-text-secondary transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-white/20 px-3 py-2 text-xs text-text-secondary transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <span className="text-base leading-none">+</span>
           {processing ? 'Обработка...' : 'Добавить фото'}
@@ -96,7 +96,7 @@ export default function PhotoField({
       </div>
 
       {error && (
-        <p className="text-red-400/80 text-xs" role="alert">
+        <p className="text-error/80 text-xs" role="alert">
           {error}
         </p>
       )}

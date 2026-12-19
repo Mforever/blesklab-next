@@ -42,13 +42,15 @@ export default function PromoTopBar({
           href={`/promo/${promo.slug}`}
           className="group relative flex min-w-0 items-center gap-2.5 rounded-md px-1 text-xs font-medium text-text-primary transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-secondary sm:text-sm"
         >
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-bg-primary shadow-lg shadow-accent/20">
-            <Icon name="FaGift" className="promo-icon-pulse h-3 w-3" />
-            Акция
+          <span className="promo-sticker shrink-0">
+            <span className="promo-sticker-body inline-flex items-center gap-1.5 rounded-md border border-white/25 bg-accent px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-bg-primary">
+              <Icon name="FaGift" className="h-3 w-3" />
+              Акция
+            </span>
           </span>
           <span className="truncate">
             {promo.title}
-            {discount && <span className="font-semibold text-accent"> — {discount}</span>}
+            {discount && <span className="ml-1.5 font-semibold text-accent">{discount}</span>}
             <span className="text-text-secondary/80">{ends}</span>
           </span>
           <span className="hidden shrink-0 items-center gap-1 text-accent transition-all group-hover:gap-1.5 sm:inline-flex">

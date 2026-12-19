@@ -1,7 +1,9 @@
 // app/promo/page.tsx
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Icon from '@/components/ui/Icon';
+import Button from '@/components/ui/Button';
+import Reveal from '@/components/ui/Reveal';
+import SectionHeading from '@/components/ui/SectionHeading';
 import PromoCard from '@/components/promo/PromoCard';
 import { getActivePromotions, getSiteSettings } from '@/lib/content/repository';
 
@@ -19,38 +21,34 @@ export default function PromoListPage() {
   const site = getSiteSettings();
 
   return (
-    <div className="min-h-screen bg-bg-primary pt-24 sm:pt-32 pb-20">
+    <div className="page-shell">
       <div className="container-custom">
-        <div className="text-center mb-10 sm:mb-12">
-          <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
-            Акции
-          </span>
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">
-            Акции и специальные предложения
-          </h1>
-          <div className="w-20 h-1 bg-accent mx-auto mb-6 rounded-full" />
-          <p className="text-text-secondary max-w-2xl mx-auto text-sm sm:text-base">
-            Выгодные предложения на детейлинг в {site.addressCity}. Следите за обновлениями — мы регулярно запускаем новые акции.
-          </p>
-        </div>
+        <Reveal className="mb-10 sm:mb-12">
+          <SectionHeading
+            as="h1"
+            size="page"
+            eyebrow="Акции"
+            title="Акции и специальные предложения"
+            description={`Выгодные предложения на детейлинг в ${site.addressCity}. Следите за обновлениями — мы регулярно запускаем новые акции.`}
+          />
+        </Reveal>
 
         {promos.length === 0 ? (
-          <div className="text-center bg-bg-element rounded-2xl p-8 sm:p-12 max-w-2xl mx-auto border border-white/5">
-            <Icon name="FaGift" className="text-4xl text-accent/60 mx-auto mb-4" />
-            <h2 className="text-xl font-bold mb-2">Сейчас активных акций нет</h2>
-            <p className="text-text-secondary text-sm mb-6">
-              Но у нас всегда есть выгодные пакеты и скидки на комплексы. Запишитесь на консультацию — подберём лучший вариант.
-            </p>
-            <Link
-              href="/contacts"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-hover text-bg-primary rounded-xl font-medium transition-all"
-            >
-              Связаться с нами
-              <Icon name="FaArrowRight" className="w-3 h-3" />
-            </Link>
-          </div>
+          <Reveal>
+            <div className="card-base mx-auto max-w-2xl p-8 text-center sm:p-12">
+              <Icon name="FaGift" className="mx-auto mb-4 text-4xl text-accent/60" />
+              <h2 className="mb-2 text-xl font-bold">Сейчас активных акций нет</h2>
+              <p className="mb-6 text-sm leading-relaxed text-text-secondary">
+                Но у нас всегда есть выгодные пакеты и скидки на комплексы. Запишитесь на консультацию — подберём лучший вариант.
+              </p>
+              <Button href="/contacts">
+                Связаться с нами
+                <Icon name="FaArrowRight" className="h-3 w-3" />
+              </Button>
+            </div>
+          </Reveal>
         ) : promos.length === 1 ? (
-          <div className="max-w-4xl mx-auto">
+          <div className="mx-auto max-w-4xl">
             <PromoCard promo={promos[0]} />
           </div>
         ) : (

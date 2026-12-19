@@ -1,28 +1,18 @@
 // app/not-found.tsx
-import Link from 'next/link';
+import Button from '@/components/ui/Button';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-bg-primary flex items-center justify-center">
-      <div className="text-center px-4">
-        <div className="text-8xl font-bold text-accent/20 mb-4">404</div>
-        <h1 className="text-2xl md:text-3xl font-bold mb-4">Страница не найдена</h1>
-        <p className="text-text-secondary mb-8 max-w-md mx-auto">
+    <div className="section-surface flex min-h-[70vh] items-center justify-center px-4 pb-24 pt-32">
+      <div className="text-center">
+        <div className="mb-4 text-7xl font-bold text-accent/20 sm:text-8xl">404</div>
+        <h1 className="mb-4 text-2xl font-bold sm:text-3xl">Страница не найдена</h1>
+        <p className="mx-auto mb-8 max-w-md text-sm text-text-secondary sm:text-base">
           Возможно, вы перешли по старой ссылке или страница была перемещена.
         </p>
-        <div className="flex flex-wrap gap-4 justify-center">
-          <Link
-            href="/"
-            className="px-6 py-3 bg-accent hover:bg-accent-hover text-bg-primary rounded-xl transition-all font-medium"
-          >
-            На главную
-          </Link>
-          <Link
-            href="/contacts"
-            className="px-6 py-3 border-2 border-accent text-accent hover:bg-accent hover:text-bg-primary rounded-xl transition-all font-medium"
-          >
-            Контакты
-          </Link>
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+          <Button href="/">На главную</Button>
+          <Button href="/contacts" variant="outline">Контакты</Button>
         </div>
       </div>
     </div>

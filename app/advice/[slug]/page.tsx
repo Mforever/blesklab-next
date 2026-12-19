@@ -1,7 +1,8 @@
 // app/advice/[slug]/page.tsx
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Image from 'next/image';
+import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
 import ArticleRating from '@/components/ui/ArticleRating';
 import PromoBanner from '@/components/promo/PromoBanner';
@@ -95,52 +96,49 @@ export default async function ArticlePage({
   ];
 
   return (
-    <div className="min-h-screen bg-bg-primary pt-24 sm:pt-32 pb-20">
+    <div className="page-shell">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="container-custom max-w-4xl">
-        <nav className="text-sm text-text-secondary/60 mb-6" aria-label="Хлебные крошки">
-          <Link href="/advice" className="hover:text-accent transition-colors">
-            Советы экспертов
-          </Link>
-          <span className="mx-2">/</span>
-          <span className="text-text-secondary">{article.title}</span>
-        </nav>
+      <div className="container-custom mx-auto max-w-4xl">
+        <Breadcrumbs items={[{ label: 'Советы экспертов', href: '/advice' }, { label: article.title }]} />
 
         <div className="mb-8">
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="bg-accent/20 text-accent text-xs px-3 py-1 rounded-full">
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <span className="rounded-full bg-accent/20 px-3 py-1 text-xs text-accent">
               {CATEGORY_LABELS[article.category] || article.category}
             </span>
-            <span className="text-text-secondary/40 text-xs">{article.date}</span>
-            <span className="text-text-secondary/40 text-xs flex items-center gap-1">
+            <span className="text-xs text-text-secondary/50">{article.date}</span>
+            <span className="flex items-center gap-1 text-xs text-text-secondary/50">
               ⏱ {article.readTime} мин чтения
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-balance">
+          <h1 className="mb-4 text-balance text-2xl font-bold leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
             {article.title}
           </h1>
-          <p className="text-text-secondary text-base sm:text-lg">{article.description}</p>
+          <p className="text-base leading-relaxed text-text-secondary sm:text-lg">{article.description}</p>
         </div>
 
         {article.cover.src && (
-          <div className="mb-8 rounded-xl overflow-hidden shadow-lg">
-            <img
+          <div className="card-base mb-8 overflow-hidden">
+            <Image
               src={article.cover.src}
               alt={article.cover.alt || article.title}
-              className="w-full h-auto"
-              loading="lazy"
+              width={1200}
+              height={675}
+              className="h-auto w-full"
+              sizes="(max-width: 1024px) 100vw, 896px"
+              priority
             />
           </div>
         )}
 
         {articleVideo && (
-          <div className="mb-8">
+          <div className="card-base mb-8 overflow-hidden">
             <VkVideoPlayer
               src={articleVideo}
-              className="rounded-xl shadow-lg"
+              className="rounded-2xl"
               title={article.title}
             />
           </div>

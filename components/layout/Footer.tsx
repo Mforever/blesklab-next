@@ -28,7 +28,7 @@ export default function Footer({ site }: { site: SiteSettings }) {
 
           {/* Logo + About */}
           <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-2 group">
+            <Link href="/" className="group flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-secondary">
               <img
                 src="/images/logo/logo.svg"
                 alt={site.name}
@@ -49,7 +49,7 @@ export default function Footer({ site }: { site: SiteSettings }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.name}
-                  className="w-9 h-9 rounded-lg bg-white/5 hover:bg-accent text-accent hover:text-bg-primary flex items-center justify-center transition-all duration-300"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent hover:text-bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-secondary"
                 >
                   <Icon name={social.icon} className="w-4 h-4" />
                 </a>
@@ -67,7 +67,7 @@ export default function Footer({ site }: { site: SiteSettings }) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-text-secondary hover:text-accent text-sm transition-colors"
+                    className="rounded text-text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
                   >
                     {link.label}
                   </Link>
@@ -86,7 +86,7 @@ export default function Footer({ site }: { site: SiteSettings }) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-text-secondary hover:text-accent text-sm transition-colors"
+                    className="rounded text-text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
                   >
                     {link.label}
                   </Link>
@@ -105,7 +105,7 @@ export default function Footer({ site }: { site: SiteSettings }) {
                 <Icon name="FaPhoneAlt" className="w-4 h-4 text-accent mt-0.5 shrink-0" />
                 <a
                   href={`tel:${site.phoneRaw}`}
-                  className="text-text-secondary hover:text-accent text-sm transition-colors"
+                  className="rounded text-text-secondary text-sm transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
                 >
                   {site.phoneDisplay}
                 </a>
@@ -116,7 +116,7 @@ export default function Footer({ site }: { site: SiteSettings }) {
                   href={site.telegram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-text-secondary hover:text-accent text-sm transition-colors"
+                  className="rounded text-text-secondary text-sm transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
                 >
                   {site.telegramHandle}
                 </a>
@@ -127,7 +127,7 @@ export default function Footer({ site }: { site: SiteSettings }) {
                   href={site.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-text-secondary hover:text-accent text-sm transition-colors"
+                  className="rounded text-text-secondary text-sm transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
                 >
                   {site.instagramHandle}
                 </a>
@@ -152,7 +152,7 @@ export default function Footer({ site }: { site: SiteSettings }) {
         <div className="flex flex-col items-center gap-2 pt-6 text-text-secondary/50 text-xs">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
             <p>© {currentYear} {site.name}. Все права защищены.</p>
-            <Link href="/privacy" className="hover:text-accent transition-colors">
+            <Link href="/privacy" className="rounded transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70">
               Политика конфиденциальности
             </Link>
           </div>

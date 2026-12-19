@@ -96,6 +96,61 @@ section[id] {
     position: relative;
     z-index: 1;
   }
+
+  /* Единая обёртка внутренних страниц (отступ под фиксированную шапку) */
+  .page-shell {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--color-bg-primary);
+    padding-top: 7rem;
+    padding-bottom: 5rem;
+  }
+
+  @media (min-width: 640px) {
+    .page-shell {
+      padding-top: 8rem;
+    }
+  }
+
+  /* Единые карточки и иконки */
+  .card-base {
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: var(--color-bg-element);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  .card-interactive:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.3),
+      0 0 24px color-mix(in srgb, var(--color-accent) 8%, transparent);
+  }
+
+  .icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 10%, transparent);
+    background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    color: var(--color-accent);
+    transition:
+      background-color 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .group:hover .icon-tile {
+    background-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  }
 }
 
 /* Содержимое статей */
@@ -330,17 +385,26 @@ section[id] {
   }
 }
 
-@keyframes promoIconPulse {
+@keyframes promoStickerShake {
   0%,
-  76%,
+  72%,
   100% {
-    transform: scale(1);
+    transform: rotate(-2deg);
+  }
+  76% {
+    transform: rotate(-7deg) scale(1.06);
+  }
+  80% {
+    transform: rotate(3deg) scale(1.03);
   }
   84% {
-    transform: scale(1.18) rotate(-6deg);
+    transform: rotate(-5deg);
   }
-  90% {
-    transform: scale(1);
+  88% {
+    transform: rotate(1deg);
+  }
+  92% {
+    transform: rotate(-2deg);
   }
 }
 
@@ -352,8 +416,34 @@ section[id] {
   animation: promoShine 9s ease-in-out infinite;
 }
 
-.promo-icon-pulse {
-  animation: promoIconPulse 9s ease-in-out infinite;
+.promo-sticker {
+  position: relative;
+  display: inline-flex;
+  transform: rotate(-2deg);
+  animation: promoStickerShake 9s ease-in-out infinite;
+}
+
+.promo-sticker::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  z-index: 2;
+  width: 20px;
+  height: 8px;
+  transform: translateX(-50%) rotate(-3deg);
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  opacity: 0.85;
+}
+
+.promo-sticker-body {
+  position: relative;
+  z-index: 1;
+  box-shadow:
+    0 3px 0 rgba(30, 55, 22, 0.6),
+    0 6px 14px rgba(145, 203, 125, 0.28);
 }
 
 @media (prefers-reduced-motion: reduce) {

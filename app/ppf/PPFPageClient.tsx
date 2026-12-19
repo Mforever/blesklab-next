@@ -2,10 +2,12 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { useState, useCallback } from 'react';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
+import Reveal from '@/components/ui/Reveal';
+import SectionHeading from '@/components/ui/SectionHeading';
 import CarProtectionCalculator from '@/components/ppf/CarProtectionCalculator';
 import PromoBanner from '@/components/promo/PromoBanner';
 import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
@@ -81,6 +83,29 @@ const faqs = [
   },
 ];
 
+const films = [
+  {
+    brand: 'DELTASKIN',
+    type: 'Премиум полиуретан',
+    features: ['Топ-сегмент', 'Лаковый и керамический слой', 'Матовые версии', 'Срок службы 7+ лет'],
+  },
+  {
+    brand: 'VHQ',
+    type: 'Премиум полиуретан',
+    features: ['Высокая прозрачность', 'Самовосстановление', 'Гидрофобный слой', 'Срок службы 5+ лет'],
+  },
+  {
+    brand: 'Quantum',
+    type: 'Премиум полиуретан',
+    features: ['Усиленная защита от сколов', 'Стойкость к пескострую', 'Эластичность', 'Срок службы 7+ лет'],
+  },
+  {
+    brand: 'Spectroll',
+    type: 'Премиум полиуретан',
+    features: ['Керамическое покрытие на плёнке', 'Глубокий блеск', 'Гидрофобность', 'Срок службы 5+ лет'],
+  },
+];
+
 export default function PPFPageClient() {
   const router = useRouter();
   const { openModal } = useModalContext();
@@ -111,22 +136,22 @@ export default function PPFPageClient() {
   };
 
   return (
-    <div className="bg-bg-primary overflow-x-hidden pt-32">
+    <div className="page-shell">
       {/* Hero */}
-      <section className="relative py-16 overflow-hidden">
+      <section className="section-surface relative overflow-hidden py-8 sm:py-12">
         <div className="container-custom">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
             <div>
-              <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
+              <span className="mb-4 inline-block text-xs font-medium uppercase tracking-[0.15em] text-accent sm:text-sm sm:tracking-[0.2em]">
                 Услуга
               </span>
-<h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+              <h1 className="mb-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl">
                 Бронирование плёнкой в Омске
               </h1>
-              <p className="text-text-secondary text-lg mb-8">
+              <p className="mb-8 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
                 Надёжная защита кузова от сколов, царапин и реагентов. Сохраним ваш автомобиль в идеальном состоянии.
               </p>
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-3 sm:gap-4">
                 <Button
                   size="large"
                   onClick={() =>
@@ -143,7 +168,7 @@ export default function PPFPageClient() {
 
             <VkVideoPlayer
               src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4"
-              className="rounded-2xl shadow-2xl"
+              className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40"
               loading="eager"
               title="Бронирование плёнкой"
             />
@@ -152,233 +177,182 @@ export default function PPFPageClient() {
       </section>
 
       {promos.length > 0 && (
-        <section className="py-6">
+        <section className="py-4 sm:py-6">
           <PromoBanner promotions={promos} />
         </section>
       )}
 
       {/* Преимущества */}
-      <section className="py-16 bg-bg-secondary">
+      <section className="section-surface bg-bg-secondary py-16 sm:py-20">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
-              Преимущества
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Почему стоит бронировать</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading eyebrow="Преимущества" title="Почему стоит бронировать" />
+          </Reveal>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {benefits.map((benefit, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-bg-element rounded-xl p-6 text-center border border-white/5 hover:border-accent/20 transition-all hover:scale-[1.02]"
-              >
-                <div className="w-14 h-14 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Icon name={benefit.icon} className="text-accent text-xl" />
+              <Reveal key={benefit.title} delay={index * 0.07} className="h-full">
+                <div className="group card-base card-interactive h-full p-5 text-center sm:p-6">
+                  <div className="icon-tile mx-auto mb-4">
+                    <Icon name={benefit.icon} className="text-lg" />
+                  </div>
+                  <h3 className="mb-2 font-semibold transition-colors group-hover:text-accent">{benefit.title}</h3>
+                  <p className="text-sm leading-relaxed text-text-secondary">{benefit.description}</p>
                 </div>
-                <h3 className="font-semibold mb-2">{benefit.title}</h3>
-                <p className="text-text-secondary text-sm">{benefit.description}</p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Видео */}
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
-              Видео
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Бронирование в действии</h2>
-            <p className="text-text-secondary max-w-2xl mx-auto">
-              Посмотрите, как работает самовосстановление плёнки
-            </p>
-          </div>
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading
+              eyebrow="Видео"
+              title="Бронирование в действии"
+              description="Посмотрите, как работает самовосстановление плёнки"
+            />
+          </Reveal>
 
-          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {/* Видео */}
-            <div className="relative">
-              <VkVideoPlayer
-                src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4"
-                className="rounded-2xl shadow-2xl"
-                title="Самовосстановление царапин"
-              />
-              <div className="absolute bottom-4 left-4 z-20 bg-black/50 backdrop-blur-sm rounded-lg px-3 py-1.5 pointer-events-none">
-                <span className="text-white text-xs">Самовосстановление царапин</span>
+          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+            <Reveal>
+              <div className="relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40">
+                <VkVideoPlayer
+                  src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4"
+                  className="rounded-2xl"
+                  title="Самовосстановление царапин"
+                />
+                <div className="pointer-events-none absolute bottom-4 left-4 z-20 rounded-lg bg-black/50 px-3 py-1.5 backdrop-blur-sm">
+                  <span className="text-xs text-white">Самовосстановление царапин</span>
+                </div>
               </div>
-            </div>
+            </Reveal>
 
-            {/* Изображение */}
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-black">
-              <img
-                src="/images/ppf/hydrophobic-effect.jpg"
-                alt="Гидрофобный эффект"
-                className="absolute top-0 left-0 w-full h-full object-cover"
-                loading="lazy"
-              />
-              <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm rounded-lg px-3 py-1.5">
-                <span className="text-white text-xs">Гидрофобный эффект</span>
+            <Reveal delay={0.08}>
+              <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl shadow-black/40">
+                <Image
+                  src="/images/ppf/hydrophobic-effect.jpg"
+                  alt="Гидрофобный эффект"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 448px"
+                />
+                <div className="absolute bottom-4 left-4 z-20 rounded-lg bg-black/50 px-3 py-1.5 backdrop-blur-sm">
+                  <span className="text-xs text-white">Гидрофобный эффект</span>
+                </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* Материалы */}
-      <section className="py-16 bg-bg-secondary">
+      <section className="section-surface bg-bg-secondary py-16 sm:py-20">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
-              Материалы
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Виды защитных плёнок</h2>
-            <p className="text-text-secondary max-w-2xl mx-auto">
-              Используем только полиуретановые плёнки премиум-сегмента. Гибридные и бюджетные аналоги не применяем — у них короткий срок службы и слабая защита.
-            </p>
-          </div>
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading
+              eyebrow="Материалы"
+              title="Виды защитных плёнок"
+              description="Используем только полиуретановые плёнки премиум-сегмента. Гибридные и бюджетные аналоги не применяем — у них короткий срок службы и слабая защита."
+            />
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              {
-                brand: 'DELTASKIN',
-                type: 'Премиум полиуретан',
-                features: ['Топ-сегмент', 'Лаковый и керамический слой', 'Матовые версии', 'Срок службы 7+ лет'],
-              },
-              {
-                brand: 'VHQ',
-                type: 'Премиум полиуретан',
-                features: ['Высокая прозрачность', 'Самовосстановление', 'Гидрофобный слой', 'Срок службы 5+ лет'],
-              },
-              {
-                brand: 'Quantum',
-                type: 'Премиум полиуретан',
-                features: ['Усиленная защита от сколов', 'Стойкость к пескострую', 'Эластичность', 'Срок службы 7+ лет'],
-              },
-              {
-                brand: 'Spectroll',
-                type: 'Премиум полиуретан',
-                features: ['Керамическое покрытие на плёнке', 'Глубокий блеск', 'Гидрофобность', 'Срок службы 5+ лет'],
-              },
-            ].map((film) => (
-              <motion.div
-                key={film.brand}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="bg-bg-element rounded-xl p-5 border border-white/5 hover:border-accent/20 transition-all"
-              >
-                <h3 className="text-lg font-bold text-accent mb-1">{film.brand}</h3>
-                <p className="text-text-secondary/60 text-xs mb-3">{film.type}</p>
-                <ul className="space-y-1.5">
-                  {film.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2 text-text-secondary text-xs">
-                      <Icon name="FaCheckCircle" className="text-accent text-[10px] mt-0.5 shrink-0" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {films.map((film, index) => (
+              <Reveal key={film.brand} delay={index * 0.06} className="h-full">
+                <div className="card-base card-interactive h-full p-5">
+                  <h3 className="mb-1 text-lg font-bold text-accent">{film.brand}</h3>
+                  <p className="mb-3 text-xs text-text-secondary/60">{film.type}</p>
+                  <ul className="space-y-1.5">
+                    {film.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2 text-xs text-text-secondary">
+                        <Icon name="FaCheckCircle" className="mt-0.5 shrink-0 text-[10px] text-accent" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Калькулятор */}
-      <section id="calculator" className="py-16">
+      <section id="calculator" className="scroll-mt-28 py-16 sm:py-20">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
-              Калькулятор
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Рассчитайте стоимость бронирования
-            </h2>
-            <p className="text-text-secondary max-w-2xl mx-auto">
-              Выберите зоны на схеме автомобиля, и мы мгновенно рассчитаем цену
-            </p>
-          </div>
-          <CarProtectionCalculator onSelectionChange={handleSelectionChange} />
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading
+              eyebrow="Калькулятор"
+              title="Рассчитайте стоимость бронирования"
+              description="Выберите зоны на схеме автомобиля, и мы мгновенно рассчитаем цену"
+            />
+          </Reveal>
+          <Reveal delay={0.08}>
+            <CarProtectionCalculator onSelectionChange={handleSelectionChange} />
+          </Reveal>
         </div>
       </section>
 
       {/* Этапы */}
-      <section className="py-16 bg-bg-secondary">
+      <section className="section-surface bg-bg-secondary py-16 sm:py-20">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
-              Процесс
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Как мы работаем</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading eyebrow="Процесс" title="Как мы работаем" />
+          </Reveal>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {steps.map((step, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-bg-element rounded-xl p-5 text-center border border-white/5"
-              >
-                <div className="text-3xl font-bold text-accent/30 mb-2">{step.number}</div>
-                <h3 className="font-semibold mb-2 text-sm">{step.title}</h3>
-                <p className="text-text-secondary text-xs">{step.description}</p>
-              </motion.div>
+              <Reveal key={step.number} delay={index * 0.06} className="h-full">
+                <div className="card-base h-full p-5 text-center">
+                  <div className="mb-2 text-3xl font-bold text-accent/30">{step.number}</div>
+                  <h3 className="mb-2 text-sm font-semibold">{step.title}</h3>
+                  <p className="text-xs leading-relaxed text-text-secondary">{step.description}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-16">
+      <section className="py-16 sm:py-20">
         <div className="container-custom max-w-3xl">
-          <div className="text-center mb-12">
-            <span className="inline-block text-accent font-medium text-sm uppercase tracking-[0.2em] mb-4">
-              Вопросы и ответы
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Часто спрашивают</h2>
-          </div>
+          <Reveal className="mb-10 sm:mb-12">
+            <SectionHeading eyebrow="Вопросы и ответы" title="Часто спрашивают" />
+          </Reveal>
           <div className="space-y-4">
             {faqs.map((faq, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-bg-element rounded-xl p-5 border border-white/5"
-              >
-                <h3 className="font-semibold mb-2 text-accent">{faq.question}</h3>
-                <p className="text-text-secondary text-sm">{faq.answer}</p>
-              </motion.div>
+              <Reveal key={faq.question} delay={index * 0.04}>
+                <div className="card-base p-5 sm:p-6">
+                  <h3 className="mb-2 font-semibold text-accent">{faq.question}</h3>
+                  <p className="text-sm leading-relaxed text-text-secondary">{faq.answer}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-bg-secondary">
+      <section className="section-surface bg-bg-secondary py-16 sm:py-20">
         <div className="container-custom text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Готовы защитить авто?</h2>
-          <p className="text-text-secondary text-sm mb-8">
-            {selectedZones.length > 0
-              ? `Вы выбрали ${selectedZones.length} зон на сумму ${totalPrice.toLocaleString()} ₽`
-              : 'Оставьте заявку, и мы поможем подобрать оптимальную защиту'}
-            {bonus && (
-              <span className="block text-accent mt-1">🎁 {bonus}</span>
-            )}
-          </p>
-          <button
-            onClick={handleBooking}
-            className="px-8 py-3 bg-accent hover:bg-accent-hover text-bg-primary rounded-xl transition-all font-medium hover:scale-105"
-          >
-            {selectedZones.length > 0 ? 'Оформить заказ' : 'Записаться онлайн'}
-          </button>
+          <Reveal>
+            <SectionHeading
+              title="Готовы защитить авто?"
+              description={
+                selectedZones.length > 0
+                  ? `Вы выбрали ${selectedZones.length} зон на сумму ${totalPrice.toLocaleString()} ₽`
+                  : 'Оставьте заявку, и мы поможем подобрать оптимальную защиту'
+              }
+            />
+            {bonus && <p className="mt-2 text-sm text-accent">🎁 {bonus}</p>}
+            <div className="mt-7 flex justify-center">
+              <Button size="large" onClick={handleBooking}>
+                {selectedZones.length > 0 ? 'Оформить заказ' : 'Записаться онлайн'}
+              </Button>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

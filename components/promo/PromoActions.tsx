@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import Icon from '@/components/ui/Icon';
+import Button from '@/components/ui/Button';
 import { useModalContext } from '@/contexts/ModalContext';
 import type { PromotionRecord } from '@/lib/content/schemas';
 
@@ -19,9 +19,8 @@ export default function PromoActions({ promo }: { promo: PromotionRecord }) {
   const primaryService = service && service !== 'scratch_repair' && service !== 'pdr' ? service : 'general';
 
   return (
-    <div className="flex flex-col sm:flex-row gap-3">
-      <button
-        type="button"
+    <div className="flex flex-col gap-3 sm:flex-row">
+      <Button
         onClick={() =>
           openModal({
             serviceType: primaryService as 'polish' | 'ceramic' | 'ppf' | 'general',
@@ -29,24 +28,19 @@ export default function PromoActions({ promo }: { promo: PromotionRecord }) {
             source: `promo_${promo.slug}`,
           })
         }
-        className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent hover:bg-accent-hover text-bg-primary rounded-xl font-medium transition-all"
       >
         {promo.ctaLabel || 'Записаться по акции'}
-        <Icon name="FaArrowRight" className="w-3.5 h-3.5" />
-      </button>
+        <Icon name="FaArrowRight" className="h-3.5 w-3.5" />
+      </Button>
       {promo.services
         .filter((s) => s !== 'all')
         .map((s) => {
           const route = SERVICE_ROUTES[s];
           if (!route) return null;
           return (
-            <Link
-              key={s}
-              href={route.href}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-accent text-accent hover:bg-accent hover:text-bg-primary rounded-xl font-medium transition-all"
-            >
+            <Button key={s} href={route.href} variant="outline">
               {route.label}
-            </Link>
+            </Button>
           );
         })}
     </div>

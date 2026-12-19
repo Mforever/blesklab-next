@@ -3,6 +3,7 @@
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import Icon from '@/components/ui/Icon';
+import Button from '@/components/ui/Button';
 import { useModalContext } from '@/contexts/ModalContext';
 import { useSite } from '@/contexts/SiteContext';
 import { usePromotions } from '@/contexts/PromotionsContext';
@@ -221,7 +222,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
         <button
           type="button"
           onClick={() => setActiveTab('packages')}
-          className={`px-6 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'packages' ? 'bg-accent text-bg-primary' : 'text-text-secondary hover:text-accent'}`}
+          className={`rounded-lg px-6 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-element ${activeTab === 'packages' ? 'bg-accent text-bg-primary' : 'text-text-secondary hover:text-accent'}`}
         >
           <Icon name="FaBox" className="w-3.5 h-3.5 inline mr-2" />
           Готовые пакеты
@@ -229,7 +230,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
         <button
           type="button"
           onClick={() => setActiveTab('zones')}
-          className={`px-6 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'zones' ? 'bg-accent text-bg-primary' : 'text-text-secondary hover:text-accent'}`}
+          className={`rounded-lg px-6 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-element ${activeTab === 'zones' ? 'bg-accent text-bg-primary' : 'text-text-secondary hover:text-accent'}`}
         >
           <Icon name="FaList" className="w-3.5 h-3.5 inline mr-2" />
           Собрать самому
@@ -250,9 +251,9 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                     type="button"
                     key={pkg.id}
                     onClick={() => selectPackage(pkg.id)}
-                    className={`w-full text-left p-4 rounded-xl transition-all ${isSelected
-                      ? 'bg-accent/20 border-2 border-accent'
-                      : 'bg-bg-element border border-white/10 hover:bg-accent/10'
+                    className={`w-full rounded-xl p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${isSelected
+                      ? 'border-2 border-accent bg-accent/20'
+                      : 'border border-white/10 bg-bg-element hover:border-accent/30 hover:bg-accent/10'
                       }`}
                   >
                     <div className="flex items-center justify-between flex-wrap gap-2">
@@ -284,7 +285,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                           {discounted.toLocaleString('ru-RU')} ₽
                         </div>
                         {pkg.discount > 0 && (
-                          <div className="text-green-400 text-[10px]">–{pkg.discount}%</div>
+                          <div className="text-success text-[10px]">–{pkg.discount}%</div>
                         )}
                       </div>
                     </div>
@@ -309,9 +310,9 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                           type="button"
                           key={zone.id}
                           onClick={() => toggleZone(zone.id)}
-                          className={`flex justify-between items-center p-3 rounded-xl transition-all text-left ${selectedZones.has(zone.id)
-                            ? 'bg-accent/20 border border-accent'
-                            : 'bg-bg-element border border-white/10 hover:bg-accent/10'
+                          className={`flex items-center justify-between rounded-xl p-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${selectedZones.has(zone.id)
+                            ? 'border border-accent bg-accent/20'
+                            : 'border border-white/10 bg-bg-element hover:border-accent/30 hover:bg-accent/10'
                             }`}
                         >
                           <span className="text-sm pr-2">{zone.name}</span>
@@ -329,7 +330,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
         </div>
 
         {/* ========== ПРАВАЯ КОЛОНКА ========== */}
-        <div className="bg-bg-element rounded-xl p-6 sticky top-24 h-fit">
+        <div className="card-base sticky top-24 h-fit p-6">
           <h4 className="font-semibold text-lg mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
             <Icon name="FaShoppingCart" className="text-accent w-4 h-4" />
             Ваш выбор
@@ -359,7 +360,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                     <button
                       type="button"
                       onClick={() => setSelectedPackage(null)}
-                      className="text-text-secondary/50 hover:text-accent shrink-0 ml-2"
+                      className="ml-2 shrink-0 rounded text-text-secondary/50 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
                       aria-label="Сбросить пакет"
                     >
                       <Icon name="FaTimes" className="w-3.5 h-3.5" />
@@ -403,10 +404,10 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                       </span>
                     </div>
                     <div className="flex justify-between text-xs">
-                      <span className="text-green-400">
+                      <span className="text-success">
                         Скидка {packageSavings ? packageSavings.percent : manualDiscount!.percent}%
                       </span>
-                      <span className="text-green-400 font-medium">
+                      <span className="text-success font-medium">
                         Экономия {(packageSavings ? packageSavings.savings : manualDiscount!.savings).toLocaleString('ru-RU')} ₽
                       </span>
                     </div>
@@ -448,7 +449,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                               type="button"
                               key={cls.id}
                               onClick={() => setCeramicClassId(cls.id)}
-                              className={`w-full text-left text-xs px-3 py-2 rounded-lg transition-all ${ceramicClassId === cls.id
+                              className={`w-full rounded-lg px-3 py-2 text-left text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${ceramicClassId === cls.id
                                 ? 'bg-accent/20 text-accent'
                                 : 'bg-bg-element text-text-secondary hover:text-accent'
                                 }`}
@@ -470,7 +471,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                               type="button"
                               key={type.id}
                               onClick={() => setCeramicType(type.id as 'base' | 'premium')}
-                              className={`text-center text-xs px-3 py-2 rounded-lg transition-all ${ceramicType === type.id
+                              className={`rounded-lg px-3 py-2 text-center text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${ceramicType === type.id
                                 ? 'bg-accent/20 text-accent'
                                 : 'bg-bg-element text-text-secondary hover:text-accent'
                                 }`}
@@ -489,7 +490,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                           <p className="text-text-secondary text-[10px]">
                             {ceramicPrices.discountNote}
                           </p>
-                          <p className="text-green-400 text-xs font-medium mt-0.5">
+                          <p className="text-success text-xs font-medium mt-0.5">
                             Ваша скидка: –{ceramicDiscount}%
                           </p>
                         </div>
@@ -521,7 +522,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                 <div className="p-3 rounded-lg bg-accent/10 border border-accent/20 text-xs">
                   <p className="text-accent font-medium">{activePromo.title}</p>
                   {promoDiscount > 0 ? (
-                    <p className="text-green-400 mt-0.5">
+                    <p className="text-success mt-0.5">
                       Скидка по акции: –{promoDiscount.toLocaleString('ru-RU')} ₽
                       {formatPromoDiscount(activePromo) ? ` (${formatPromoDiscount(activePromo)})` : ''}
                     </p>
@@ -548,7 +549,7 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                 {promoDiscount > 0 && (
                   <div className="flex justify-between text-xs">
                     <span className="text-text-secondary">Акция:</span>
-                    <span className="text-green-400">–{promoDiscount.toLocaleString('ru-RU')} ₽</span>
+                    <span className="text-success">–{promoDiscount.toLocaleString('ru-RU')} ₽</span>
                   </div>
                 )}
                 <div className="flex justify-between items-center">
@@ -563,13 +564,9 @@ export default function CarProtectionCalculator({ onSelectionChange }: CarProtec
                   </p>
                 )}
 
-                <button
-                  type="button"
-                  onClick={handleOrderClick}
-                  className="w-full py-3 bg-accent hover:bg-accent-hover text-bg-primary rounded-xl transition-all font-medium mt-2"
-                >
+                <Button fullWidth onClick={handleOrderClick} className="mt-2">
                   Оставить заявку
-                </button>
+                </Button>
               </div>
             </div>
           )}

@@ -4,6 +4,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Icon from '@/components/ui/Icon';
+import Button from '@/components/ui/Button';
 import Reveal from '@/components/ui/Reveal';
 import { useMax } from '@/hooks/useMax';
 import { useSite } from '@/contexts/SiteContext';
@@ -305,28 +306,24 @@ export default function Reviews({ reviews }: { reviews: ReviewRecord[] }) {
                     required
                   />
                   <div className="flex gap-3 pt-2">
-                    <button
+                    <Button
                       type="submit"
                       disabled={formStatus === 'submitting'}
-                      className="flex-1 py-2.5 bg-accent hover:bg-accent-hover text-bg-primary rounded-lg transition-all text-sm font-medium disabled:opacity-50 active:scale-95"
+                      className="flex-1"
                     >
                       {formStatus === 'submitting' ? 'Отправка...' : 'Отправить на модерацию'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={closeForm}
-                      className="px-4 py-2.5 border border-white/10 rounded-lg hover:border-accent transition-all text-sm text-text-secondary active:scale-95"
-                    >
+                    </Button>
+                    <Button type="button" variant="outline" onClick={closeForm} className="px-4">
                       Отмена
-                    </button>
+                    </Button>
                   </div>
                   {formStatus === 'success' && (
-                    <p role="status" className="text-green-400 text-xs text-center">
+                    <p role="status" className="text-success text-xs text-center">
                       Спасибо! Отзыв отправлен на модерацию.
                     </p>
                   )}
                   {formStatus === 'error' && (
-                    <p role="alert" className="text-red-400 text-xs text-center">
+                    <p role="alert" className="text-error text-xs text-center">
                       Не удалось отправить отзыв. Проверьте поля (имя и текст от 10 символов) и попробуйте ещё раз или позвоните нам: {site.phoneDisplay}
                     </p>
                   )}

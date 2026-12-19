@@ -5,6 +5,7 @@ import { useId, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Icon from '@/components/ui/Icon';
+import Button from '@/components/ui/Button';
 import PhotoField from '@/components/forms/PhotoField';
 import { useMax } from '@/hooks/useMax';
 import { usePhotoAttachments } from '@/hooks/usePhotoAttachments';
@@ -114,7 +115,7 @@ export default function PhotoEstimateForm({
         animate={{ opacity: 1, y: 0 }}
         className={`bg-bg-element rounded-2xl border border-white/10 p-6 sm:p-8 text-center space-y-5 ${className}`}
       >
-        <div className="w-16 h-16 rounded-full bg-green-400/10 text-green-400 flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-full bg-success/10 text-success flex items-center justify-center mx-auto">
           <Icon name="FaCheckCircle" className="w-8 h-8" />
         </div>
         <div className="space-y-2">
@@ -124,22 +125,23 @@ export default function PhotoEstimateForm({
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
-          <a
+          <Button
             href={site.telegram}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 py-3 px-5 bg-accent hover:bg-accent-hover text-bg-primary font-medium rounded-xl transition-all text-sm inline-flex items-center justify-center gap-2"
+            className="flex-1"
           >
             <Icon name="FaTelegram" className="w-4 h-4" />
             Продолжить в Telegram
-          </a>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="outline"
             onClick={resetForm}
-            className="flex-1 py-3 px-5 border border-white/15 hover:border-accent hover:text-accent text-text-secondary font-medium rounded-xl transition-all text-sm"
+            className="flex-1"
           >
             Отправить ещё заявку
-          </button>
+          </Button>
         </div>
         <p className="text-xs text-text-secondary/50">
           Или просто дождитесь звонка — мастер свяжется с вами.
@@ -289,8 +291,9 @@ export default function PhotoEstimateForm({
           </div>
         )}
 
-        <button
+        <Button
           type="submit"
+          fullWidth
           disabled={
             isSubmitting ||
             processing ||
@@ -298,10 +301,9 @@ export default function PhotoEstimateForm({
             !phoneValid ||
             !formData.consent
           }
-          className="w-full py-3 bg-accent hover:bg-accent-hover text-bg-primary font-medium rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed text-sm"
         >
           {isSubmitting ? 'Отправка...' : 'Отправить заявку'}
-        </button>
+        </Button>
       </form>
     </div>
   );
