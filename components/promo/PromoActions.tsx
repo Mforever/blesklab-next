@@ -19,7 +19,7 @@ export default function PromoActions({ promo }: { promo: PromotionRecord }) {
   const primaryService = service && service !== 'scratch_repair' && service !== 'pdr' ? service : 'general';
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row">
+    <div className="flex flex-col flex-wrap gap-3 sm:flex-row">
       <Button
         onClick={() =>
           openModal({

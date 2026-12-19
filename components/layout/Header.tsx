@@ -98,7 +98,7 @@ export default function Header({ hasPromoBar = false }: { hasPromoBar?: boolean 
               alt={site.name}
               className="h-8 w-8 transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="whitespace-nowrap text-base font-bold sm:text-lg">
+            <span className="whitespace-nowrap text-sm font-bold sm:text-lg">
               Лаборатория <span className="text-accent">блеска</span>
             </span>
           </Link>
@@ -209,7 +209,7 @@ export default function Header({ hasPromoBar = false }: { hasPromoBar?: boolean 
           </div>
 
           {/* Mobile CTA + Burger */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
             <a
               href={`tel:${site.phoneRaw}`}
               className="flex h-9 w-9 items-center justify-center rounded-lg bg-bg-element/50 transition-colors hover:bg-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
@@ -221,7 +221,7 @@ export default function Header({ hasPromoBar = false }: { hasPromoBar?: boolean 
               href={site.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-lg bg-bg-element/50 transition-colors hover:bg-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+              className="hidden h-9 w-9 items-center justify-center rounded-lg bg-bg-element/50 transition-colors hover:bg-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 sm:flex"
               aria-label="Instagram"
             >
               <Icon name="FaInstagram" className="h-4 w-4 text-accent" />

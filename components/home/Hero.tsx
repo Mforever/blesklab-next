@@ -30,10 +30,10 @@ const itemVariants: Variants = {
 };
 
 const primaryButtonClass =
-  'inline-flex items-center justify-center rounded-xl bg-accent px-6 py-3 text-base font-medium text-bg-primary shadow-lg shadow-accent/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-xl hover:shadow-accent/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:translate-y-0 sm:px-8 sm:py-4 sm:text-lg';
+  'inline-flex items-center justify-center whitespace-nowrap rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-bg-primary shadow-lg shadow-accent/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-xl hover:shadow-accent/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:translate-y-0 sm:px-5 sm:py-3 sm:text-base';
 
 const outlineButtonClass =
-  'inline-flex items-center justify-center rounded-xl border-2 border-accent px-6 py-3 text-base font-medium text-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent hover:text-bg-primary hover:shadow-lg hover:shadow-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:translate-y-0 sm:px-8 sm:py-4 sm:text-lg';
+  'inline-flex items-center justify-center whitespace-nowrap rounded-xl border-2 border-accent/80 bg-bg-primary/25 px-5 py-2.5 text-sm font-semibold text-accent backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-bg-primary hover:shadow-lg hover:shadow-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:translate-y-0 sm:px-5 sm:py-3 sm:text-base';
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
@@ -56,7 +56,7 @@ export default function Hero() {
           fetchPriority="high"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-bg-primary/95 via-bg-primary/85 to-bg-primary/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-bg-primary/90 via-bg-primary/70 to-bg-primary/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-primary via-transparent to-transparent lg:hidden" />
         <div
           className="absolute inset-0 bg-[radial-gradient(55%_70%_at_75%_45%,rgba(145,203,125,0.08),transparent_70%)]"
@@ -78,33 +78,37 @@ export default function Hero() {
           animate="show"
         >
           {/* Матовое стекло в духе доски объявлений */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-bg-secondary/55 p-6 text-center shadow-2xl shadow-black/45 backdrop-blur-xl sm:p-8 lg:p-9 lg:text-left">
+          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-bg-secondary/30 p-6 text-center shadow-[0_24px_80px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl backdrop-saturate-150 sm:p-8 lg:p-8 xl:p-9 lg:text-left">
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.10] via-white/[0.02] to-transparent"
+              aria-hidden="true"
+            />
             <div
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_15%_0%,rgba(145,203,125,0.12),transparent_65%)]"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(rgba(255,255,255,0.9)_1px,transparent_1px)] [background-size:18px_18px]"
+              className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:radial-gradient(rgba(255,255,255,0.9)_1px,transparent_1px)] [background-size:18px_18px]"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
               aria-hidden="true"
             />
             <span
-              className="pointer-events-none absolute left-5 top-5 h-3 w-3 rounded-full border border-white/30 bg-accent shadow-[0_2px_6px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(255,255,255,0.45)]"
+              className="pointer-events-none absolute left-5 top-5 hidden h-3 w-3 rounded-full border border-white/30 bg-accent shadow-[0_2px_6px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(255,255,255,0.45)] sm:block"
               aria-hidden="true"
             />
             <span
-              className="pointer-events-none absolute right-5 top-5 h-3 w-3 rounded-full border border-white/30 bg-accent shadow-[0_2px_6px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(255,255,255,0.45)]"
+              className="pointer-events-none absolute right-5 top-5 hidden h-3 w-3 rounded-full border border-white/30 bg-accent shadow-[0_2px_6px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(255,255,255,0.45)] sm:block"
               aria-hidden="true"
             />
             <div className="relative">
           {/* Бейдж */}
           <motion.div variants={itemVariants} className="mb-6">
-            <div className="inline-flex -rotate-1 items-center gap-2 rounded-lg border border-accent/25 bg-bg-primary/55 px-4 py-1.5 shadow-lg shadow-black/25 backdrop-blur-md">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
-              <span className="text-balance text-xs font-medium text-text-primary/90 sm:text-sm">
+            <div className="inline-flex max-w-full -rotate-1 items-center gap-2 rounded-lg border border-accent/25 bg-bg-primary/50 px-4 py-1.5 shadow-lg shadow-black/25 backdrop-blur-md">
+              <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-accent" />
+              <span className="text-balance text-xs font-medium leading-snug text-text-primary/90 sm:text-sm">
                 Работаем ежедневно 10:00–20:00 ·{' '}
                 <span className="font-semibold text-accent">только по записи</span>
               </span>
@@ -113,12 +117,12 @@ export default function Hero() {
 
           <motion.h1
             variants={itemVariants}
-            className="mb-6 text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
+            className="mb-6 text-balance text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl"
           >
             <span className="block">
               Снова <span className="text-accent">как новый</span>
             </span>
-            <span className="mt-2 block text-3xl font-semibold text-white/90 sm:text-4xl lg:text-5xl">
+            <span className="mt-2 block text-2xl font-semibold text-white/90 sm:text-3xl lg:text-4xl xl:text-5xl">
               детейлинг в Омске
             </span>
           </motion.h1>
@@ -133,7 +137,7 @@ export default function Hero() {
           {/* Кнопки */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4 lg:justify-start"
+            className="flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-nowrap sm:gap-2.5 lg:justify-start"
           >
             <Link href="/polish" className={primaryButtonClass}>
               Полировка
