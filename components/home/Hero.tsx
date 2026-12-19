@@ -70,8 +70,9 @@ export default function Hero() {
 
       {/* Контент */}
       <div className="container-custom relative z-10 py-20 lg:py-24">
+        <div className="grid items-center lg:grid-cols-2">
         <motion.div
-          className="max-w-3xl text-center lg:text-left"
+          className="max-w-2xl text-center lg:text-left"
           variants={containerVariants}
           initial={reduceMotion ? false : 'hidden'}
           animate="show"
@@ -132,6 +133,7 @@ export default function Hero() {
             ))}
           </motion.div>
         </motion.div>
+        </div>
       </div>
 
       {/* Мышь-скроллер */}
