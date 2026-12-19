@@ -5,7 +5,7 @@ import Reveal from '@/components/ui/Reveal';
 const advantages = [
   {
     icon: 'FaMedal',
-    title: 'Опыт с 2012 года',
+    title: 'Работаем с 2016 года',
     description:
       'Начинали с обучения у лучших мастеров России. Постоянно повышаем квалификацию, тестируем новые технологии.',
   },
@@ -22,7 +22,7 @@ const advantages = [
   },
   {
     icon: 'FaShieldAlt',
-    title: 'Гарантия качества',
+    title: 'Гарантия, качество',
     description: 'Отвечаем за результат. Если что-то не устроит — исправим за свой счёт.',
   },
 ];

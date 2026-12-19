@@ -39,7 +39,7 @@ export default function Footer({ site }: { site: SiteSettings }) {
               </span>
             </Link>
             <p className="text-text-secondary text-sm leading-relaxed">
-              Детейлинг студия в Омске. Возвращаем автомобилям идеальный блеск и надёжную защиту. Опыт с 2012 года.
+              Детейлинг студия в Омске. Возвращаем автомобилям идеальный блеск и надёжную защиту. Работаем с 2016 года.
             </p>
             <div className="flex items-center gap-3">
               {site.socials.map((social) => (
