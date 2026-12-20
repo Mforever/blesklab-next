@@ -111,7 +111,7 @@ export default function Services() {
                 </div>
 
                 {/* Контент */}
-                <div className="flex flex-grow flex-col p-4">
+                <div className="relative z-10 -mt-px flex flex-grow flex-col bg-bg-element p-4">
                   <h3 className="mb-1.5 text-base font-bold leading-snug transition-colors group-hover:text-accent sm:text-lg">
                     {service.title}
                   </h3>

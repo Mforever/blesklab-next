@@ -48,10 +48,10 @@ export function ProjectPageClient({
   return (
     <div className="page-shell !pb-12">
       <div className="container-custom">
-        <div className="mb-4 flex items-center justify-between gap-4">
+        <div className="mb-6 flex items-center justify-between gap-4">
           <Breadcrumbs items={[{ label: 'Галерея', href: '/gallery' }, { label: project.title }]} />
 
-          <div className="mb-6 flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             {prevSlug && (
               <Link
                 href={`/gallery/${prevSlug}`}
@@ -196,7 +196,7 @@ export function ProjectPageClient({
 
         {/* До / После */}
         {project.beforeAfter && project.beforeAfter.length > 0 && (
-          <section className="section-surface mt-12 rounded-2xl py-8 sm:py-10">
+          <section className="card-base mt-12 p-6 sm:p-8">
             <div className="mb-6">
               <SectionHeading
                 eyebrow="Результат"

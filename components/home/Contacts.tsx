@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import Icon from '@/components/ui/Icon';
 import Reveal from '@/components/ui/Reveal';
+import SectionHeading from '@/components/ui/SectionHeading';
 import { getSiteSettings } from '@/lib/content/repository';
 
 export default function Contacts() {
@@ -44,25 +45,21 @@ export default function Contacts() {
   return (
     <section className="section-surface section-surface-reverse bg-bg-secondary py-16 sm:py-20" id="contacts">
       <div className="container-custom">
-        <Reveal className="mb-12">
-          <div className="text-center">
-            <span className="mb-4 inline-block text-sm font-medium uppercase tracking-[0.2em] text-accent">
-              Свяжитесь с нами
-            </span>
-            <h2 className="mb-4 text-3xl font-bold md:text-4xl">Контакты</h2>
-            <p className="mx-auto max-w-2xl text-text-secondary">
-              Ответим на все вопросы и поможем подобрать оптимальную услугу
-            </p>
-          </div>
+        <Reveal className="mb-10 sm:mb-12">
+          <SectionHeading
+            eyebrow="Свяжитесь с нами"
+            title="Контакты"
+            description="Ответим на все вопросы и поможем подобрать оптимальную услугу"
+          />
         </Reveal>
 
         {/* Карточки контактов */}
-        <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {contactCards.map((card, index) => (
             <Reveal key={card.id} delay={index * 0.07} className="h-full">
-              <div className="group h-full rounded-xl border border-white/5 bg-bg-element p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-[0_16px_40px_rgba(0,0,0,0.3),0_0_24px_rgba(145,203,125,0.08)]">
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-accent/10 transition-all duration-300 group-hover:scale-110 group-hover:bg-accent/20">
-                  <Icon name={card.icon} className="text-xl text-accent" />
+              <div className="group card-base card-interactive h-full p-5 text-center sm:p-6">
+                <div className="icon-tile mx-auto mb-4">
+                  <Icon name={card.icon} className="text-lg" />
                 </div>
                 <h3 className="mb-3 text-lg font-bold">{card.title}</h3>
                 {card.lines.map((line, i) => (
@@ -77,7 +74,7 @@ export default function Contacts() {
                     href={card.link}
                     target={card.link.startsWith('http') ? '_blank' : undefined}
                     rel={card.link.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="mt-4 inline-flex items-center gap-2 rounded-md text-sm font-medium text-accent transition-all hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-element"
+                    className="mt-4 inline-flex items-center gap-2 rounded text-sm font-medium text-accent transition-all hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-element"
                   >
                     {card.linkText}
                     <Icon name="FaArrowRight" className="h-3 w-3" />

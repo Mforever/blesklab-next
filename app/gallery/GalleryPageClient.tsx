@@ -33,17 +33,17 @@ export default function GalleryPageClient({ projects, promos }: { projects: Proj
               <Reveal key={project.slug} delay={index * 0.05}>
                 <Link
                   href={`/gallery/${project.slug}`}
-                  className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+                  className="group card-base card-interactive block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/5 bg-bg-element transition-all duration-300 group-hover:-translate-y-1 group-hover:border-accent/30 group-hover:shadow-[0_16px_40px_rgba(0,0,0,0.3),0_0_24px_rgba(145,203,125,0.08)]">
+                  <div className="relative aspect-[16/10] overflow-hidden">
                     <Image
                       src={project.cover.src}
                       alt={project.cover.alt || project.title}
                       fill
-                      className="object-cover brightness-[0.45] transition-all duration-700 group-hover:scale-105 group-hover:brightness-[0.68]"
+                      className="object-cover brightness-[0.62] transition-all duration-700 group-hover:scale-105 group-hover:brightness-[0.8]"
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
-                    <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/0 transition-all duration-500 group-hover:ring-accent/30" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 sm:p-5">
                       <span className="text-xs text-white/70 transition-colors group-hover:text-white/90 sm:text-sm">
                         {project.title}

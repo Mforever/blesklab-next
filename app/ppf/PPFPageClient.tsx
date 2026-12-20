@@ -168,7 +168,7 @@ export default function PPFPageClient() {
 
             <VkVideoPlayer
               src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4"
-              className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40"
+              className="card-base overflow-hidden"
               loading="eager"
               title="Бронирование плёнкой"
             />
@@ -217,10 +217,9 @@ export default function PPFPageClient() {
 
           <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
             <Reveal>
-              <div className="relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40">
+              <div className="card-base relative overflow-hidden">
                 <VkVideoPlayer
                   src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4"
-                  className="rounded-2xl"
                   title="Самовосстановление царапин"
                 />
                 <div className="pointer-events-none absolute bottom-4 left-4 z-20 rounded-lg bg-black/50 px-3 py-1.5 backdrop-blur-sm">
@@ -230,7 +229,7 @@ export default function PPFPageClient() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl shadow-black/40">
+              <div className="card-base relative aspect-video overflow-hidden bg-black">
                 <Image
                   src="/images/ppf/hydrophobic-effect.jpg"
                   alt="Гидрофобный эффект"

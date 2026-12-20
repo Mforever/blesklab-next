@@ -61,7 +61,7 @@ export default function AdvicePageClient({ articles, promos }: AdvicePageClientP
                       </span>
                     </div>
                   </div>
-                  <div className="p-5 sm:p-6">
+                  <div className="relative z-10 -mt-px bg-bg-element p-5 sm:p-6">
                     <div className="mb-3 flex items-center gap-3">
                       <span className="text-xs text-text-secondary/50">{article.date}</span>
                       <div className="flex items-center gap-1 text-xs text-text-secondary/50">

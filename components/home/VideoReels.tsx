@@ -4,6 +4,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Icon from '@/components/ui/Icon';
 import Reveal from '@/components/ui/Reveal';
+import SectionHeading from '@/components/ui/SectionHeading';
 import type { ReelRecord } from '@/lib/content/schemas';
 
 interface Reel {
@@ -128,15 +129,11 @@ export default function VideoReels({ items }: { items: ReelRecord[] }) {
     <section className="section-surface section-surface-reverse overflow-hidden bg-bg-secondary py-16 sm:py-20">
       <div className="container-custom">
         <Reveal className="mb-8 sm:mb-10">
-          <div className="text-center">
-            <span className="mb-3 inline-block text-xs font-medium uppercase tracking-[0.15em] text-accent sm:mb-4 sm:text-sm sm:tracking-[0.2em]">
-              Короткие видео
-            </span>
-            <h2 className="mb-3 text-2xl font-bold sm:mb-4 sm:text-3xl md:text-4xl">Это интересно</h2>
-            <p className="mx-auto max-w-2xl text-sm text-text-secondary sm:text-base">
-              Быстрые ответы на частые вопросы и демонстрация наших работ
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow="Короткие видео"
+            title="Это интересно"
+            description="Быстрые ответы на частые вопросы и демонстрация наших работ"
+          />
         </Reveal>
 
         {/* Лента + стрелки */}
@@ -221,7 +218,7 @@ export default function VideoReels({ items }: { items: ReelRecord[] }) {
 
                         {/* Бейдж услуги */}
                         {reel.service && (
-                          <div className="absolute top-2 left-2 z-20">
+                          <div className="absolute top-9 left-2 z-20">
                             <span className="bg-accent/90 text-bg-primary text-[9px] font-semibold px-1.5 py-0.5 rounded-full">{reel.service}</span>
                           </div>
                         )}
@@ -259,7 +256,7 @@ export default function VideoReels({ items }: { items: ReelRecord[] }) {
                     )}
 
                     {/* Длительность */}
-                    <div className="absolute top-1.5 right-1.5 bg-black/60 backdrop-blur-sm rounded-md px-1.5 py-0.5 text-white text-[9px] z-10">
+                    <div className="absolute top-1.5 left-1.5 bg-black/60 backdrop-blur-sm rounded-md px-1.5 py-0.5 text-white text-[9px] z-10">
                       {reel.duration}с
                     </div>
                   </div>

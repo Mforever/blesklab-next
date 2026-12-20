@@ -121,7 +121,7 @@ export default function PolishPageClient({ beforeAfterItems }: { beforeAfterItem
             </div>
             <VkVideoPlayer
               src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4"
-              className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40"
+              className="card-base overflow-hidden"
               loading="eager"
               title="Полировка кузова — процесс"
             />

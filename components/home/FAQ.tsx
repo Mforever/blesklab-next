@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Icon from '@/components/ui/Icon';
 import Reveal from '@/components/ui/Reveal';
+import SectionHeading from '@/components/ui/SectionHeading';
 import { useModalContext } from '@/contexts/ModalContext';
 
 const faqs = [
@@ -63,16 +64,12 @@ export default function FAQ() {
   return (
     <section className="section-surface bg-bg-primary py-16 sm:py-20">
       <div className="container-custom max-w-3xl">
-        <Reveal className="mb-12">
-          <div className="text-center">
-            <span className="mb-4 inline-block text-sm font-medium uppercase tracking-[0.2em] text-accent">
-              Вопросы и ответы
-            </span>
-            <h2 className="mb-4 text-3xl font-bold md:text-4xl">Часто спрашивают</h2>
-            <p className="text-text-secondary">
-              Собрали ответы на самые популярные вопросы клиентов
-            </p>
-          </div>
+        <Reveal className="mb-10 sm:mb-12">
+          <SectionHeading
+            eyebrow="Вопросы и ответы"
+            title="Часто спрашивают"
+            description="Собрали ответы на самые популярные вопросы клиентов"
+          />
         </Reveal>
 
         <div className="space-y-3">
@@ -82,8 +79,8 @@ export default function FAQ() {
             return (
               <Reveal key={faq.id} delay={index * 0.035} y={12}>
                 <div
-                  className={`overflow-hidden rounded-xl border bg-bg-element transition-all duration-300 ${
-                    isOpen ? 'border-accent/30 shadow-[0_12px_35px_rgba(0,0,0,0.25)]' : 'border-white/5 hover:border-accent/20'
+                  className={`card-base overflow-hidden ${
+                    isOpen ? 'border-accent/30 shadow-[0_12px_35px_rgba(0,0,0,0.25)]' : 'hover:border-accent/20'
                   }`}
                 >
                   <button

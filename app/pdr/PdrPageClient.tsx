@@ -120,7 +120,7 @@ export default function PdrPageClient({ beforeAfterItems }: { beforeAfterItems: 
               </div>
             </div>
 
-            <div className="card-base flex aspect-video items-center justify-center overflow-hidden border-white/10 bg-gradient-to-br from-bg-element via-bg-secondary to-black shadow-2xl shadow-black/40">
+            <div className="card-base flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-bg-element via-bg-secondary to-bg-primary">
               <div className="px-6 text-center">
                 <div className="icon-tile mx-auto mb-4 h-16 w-16 rounded-2xl">
                   <Icon name="FaMagic" className="text-2xl" />
@@ -183,15 +183,15 @@ export default function PdrPageClient({ beforeAfterItems }: { beforeAfterItems: 
             ))}
           </div>
           <Reveal className="mx-auto max-w-3xl">
-            <div className="card-base border-yellow-500/20 p-5 sm:p-6">
+            <div className="card-base border-accent/20 p-5 sm:p-6">
               <div className="flex items-start gap-3">
-                <Icon name="FaExclamationTriangle" className="mt-0.5 shrink-0 text-xl text-yellow-500" />
+                <Icon name="FaExclamationTriangle" className="mt-0.5 shrink-0 text-xl text-accent" />
                 <div>
                   <h3 className="mb-3 font-semibold">Когда без покраски не обойтись</h3>
                   <ul className="grid gap-2 sm:grid-cols-2">
                     {notSuitable.map((item) => (
                       <li key={item} className="flex items-start gap-2 text-sm text-text-secondary">
-                        <span className="mt-0.5 text-yellow-500/80">•</span>
+                        <span className="mt-0.5 text-accent/70">•</span>
                         <span>{item}</span>
                       </li>
                     ))}

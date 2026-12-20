@@ -8,7 +8,7 @@ export default function PromoCard({ promo }: { promo: PromotionRecord }) {
   return (
     <Link
       href={`/promo/${promo.slug}`}
-      className="group block overflow-hidden rounded-2xl border border-white/10 bg-bg-element transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35),0_0_28px_rgba(145,203,125,0.1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+      className="group card-base card-interactive block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
     >
       {promo.image?.src && (
         <div className="relative aspect-[16/7] overflow-hidden">
@@ -22,7 +22,7 @@ export default function PromoCard({ promo }: { promo: PromotionRecord }) {
           <div className="absolute inset-0 bg-gradient-to-t from-bg-element via-bg-element/30 to-transparent" />
         </div>
       )}
-      <div className="p-5 sm:p-6">
+      <div className="relative z-10 -mt-px bg-bg-element p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2 mb-2">
           {promo.badge && (
             <span className="bg-accent/20 text-accent text-[10px] font-semibold uppercase tracking-wider px-2 py-1 rounded-full">

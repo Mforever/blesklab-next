@@ -87,7 +87,7 @@ export default async function PromoPage({
           )}
         </div>
 
-        <h1 className="mb-4 text-balance text-2xl font-bold leading-tight tracking-tight sm:text-3xl md:text-5xl">
+        <h1 className="mb-4 text-balance text-2xl font-bold leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
           {promo.title}
         </h1>
         <p className="mb-6 text-base leading-relaxed text-text-secondary sm:text-lg">{promo.shortText}</p>

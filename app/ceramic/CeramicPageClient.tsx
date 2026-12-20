@@ -127,7 +127,7 @@ export default function CeramicPageClient() {
             </div>
             <VkVideoPlayer
               src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239037&hash=fcdd6247d4c3aa76&hd=4"
-              className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40"
+              className="card-base overflow-hidden"
               loading="eager"
               title="Керамическое покрытие"
             />
@@ -176,11 +176,10 @@ export default function CeramicPageClient() {
           <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
             {videoItems.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.08}>
-                <div className="relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40">
+                <div className="card-base relative overflow-hidden">
                   {item.type === 'video' ? (
                     <VkVideoPlayer
                       src={item.url}
-                      className="rounded-2xl"
                       title={item.title}
                     />
                   ) : (

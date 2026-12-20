@@ -138,7 +138,6 @@ export default async function ArticlePage({
           <div className="card-base mb-8 overflow-hidden">
             <VkVideoPlayer
               src={articleVideo}
-              className="rounded-2xl"
               title={article.title}
             />
           </div>

@@ -131,7 +131,7 @@ export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAf
 
             <VkVideoPlayer
               src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4"
-              className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40"
+              className="card-base overflow-hidden"
               loading="eager"
               title="Реставрация сколов и царапин"
             />
@@ -158,7 +158,7 @@ export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAf
             {problems.map((problem, index) => (
               <Reveal key={problem.title} delay={index * 0.07} className="h-full">
                 <div className="card-base h-full p-5 text-center sm:p-6">
-                  <Icon name={problem.icon} className="mx-auto mb-3 text-2xl text-yellow-500" />
+                  <Icon name={problem.icon} className="mx-auto mb-3 text-2xl text-accent" />
                   <h3 className="mb-2 font-semibold">{problem.title}</h3>
                   <p className="text-sm leading-relaxed text-text-secondary">{problem.description}</p>
                 </div>

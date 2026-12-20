@@ -72,13 +72,13 @@ export default function Hero() {
       <div className="container-custom relative z-10 py-20 lg:py-24">
         <div className="grid items-center lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <motion.div
-          className="max-w-2xl"
+          className="mx-auto w-full max-w-2xl"
           variants={containerVariants}
           initial={reduceMotion ? false : 'hidden'}
           animate="show"
         >
           {/* Матовое стекло в духе доски объявлений */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-white/[0.06] p-6 text-center shadow-[0_24px_80px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-2xl backdrop-saturate-150 sm:p-8 lg:p-8 xl:p-9 lg:text-left">
+          <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-white/[0.06] p-6 text-center shadow-[0_24px_80px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-2xl backdrop-saturate-150 sm:p-8 lg:p-8 xl:p-9">
             <div
               className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.14] via-white/[0.04] to-transparent"
               aria-hidden="true"
@@ -129,7 +129,7 @@ export default function Hero() {
 
           <motion.p
             variants={itemVariants}
-            className="mx-auto mb-8 max-w-xl text-balance text-base leading-relaxed text-text-secondary sm:text-lg lg:mx-0 lg:text-xl"
+            className="mx-auto mb-8 max-w-xl text-balance text-base leading-relaxed text-text-secondary sm:text-lg lg:text-xl"
           >
             Вернём блеск нового авто. Полировка, керамика, бронирование в Омске
           </motion.p>
@@ -137,7 +137,7 @@ export default function Hero() {
           {/* Кнопки */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-nowrap sm:gap-2.5 lg:justify-start"
+            className="flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-nowrap sm:gap-2.5"
           >
             <Link href="/polish" className={primaryButtonClass}>
               Полировка
@@ -153,7 +153,7 @@ export default function Hero() {
           {/* Короткие преимущества */}
           <motion.div
             variants={itemVariants}
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-white/15 pt-6 text-xs text-text-secondary/90 sm:gap-x-4 sm:text-sm lg:justify-start"
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-white/15 pt-6 text-xs text-text-secondary/90 sm:gap-x-4 sm:text-sm"
           >
             {trustItems.map((label, index) => (
               <span key={label} className="inline-flex items-center gap-3 sm:gap-4">
