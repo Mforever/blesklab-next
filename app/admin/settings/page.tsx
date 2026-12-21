@@ -145,7 +145,7 @@ export default function AdminSettingsPage() {
           <div className="space-y-4">
             <Panel className="space-y-4">
               <h2 className="font-semibold">Основное</h2>
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Название студии">
                   <input className={inputClass} value={site.name} onChange={(e) => patch({ name: e.target.value })} />
                 </Field>
@@ -166,7 +166,7 @@ export default function AdminSettingsPage() {
 
             <Panel className="space-y-4">
               <h2 className="font-semibold">Телефон, адрес и часы работы</h2>
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Телефон для отображения">
                   <input className={inputClass} value={site.phoneDisplay} onChange={(e) => patch({ phoneDisplay: e.target.value })} />
                 </Field>
@@ -193,7 +193,7 @@ export default function AdminSettingsPage() {
 
             <Panel className="space-y-4">
               <h2 className="font-semibold">Карта и внешние площадки</h2>
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Широта (lat)">
                   <input
                     type="number"
@@ -242,7 +242,7 @@ export default function AdminSettingsPage() {
           <div className="space-y-4">
             <Panel className="space-y-4">
               <h2 className="font-semibold">Основные ссылки</h2>
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Telegram (ссылка)">
                   <input className={inputClass} value={site.telegram} onChange={(e) => patch({ telegram: e.target.value })} />
                 </Field>
@@ -280,7 +280,7 @@ export default function AdminSettingsPage() {
                 Иконка — имя из react-icons (например FaTelegram, FaInstagram, FaVk, FaWhatsapp, FaLink).
               </p>
               {site.socials.map((social, index) => (
-                <div key={index} className="grid sm:grid-cols-[1fr_1fr_2fr_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
+                <div key={index} className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_2fr_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
                   <div>
                     <label className={labelClass}>Название</label>
                     <input
@@ -350,7 +350,7 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
               {site.prices.polish.classes.map((cls, index) => (
-                <div key={index} className="grid sm:grid-cols-[1fr_1.5fr_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
+                <div key={index} className="grid grid-cols-1 sm:grid-cols-[1fr_1.5fr_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
                   <div>
                     <label className={labelClass}>ID</label>
                     <input
@@ -433,7 +433,7 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
               {site.prices.polish.additional.map((item, index) => (
-                <div key={index} className="grid sm:grid-cols-[1.2fr_1.5fr_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
+                <div key={index} className="grid grid-cols-1 sm:grid-cols-[1.2fr_1.5fr_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
                   <div>
                     <label className={labelClass}>Название</label>
                     <input
@@ -503,7 +503,7 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
               {site.prices.polish.elements.map((item, index) => (
-                <div key={index} className="grid sm:grid-cols-[1fr_1.5fr_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
+                <div key={index} className="grid grid-cols-1 sm:grid-cols-[1fr_1.5fr_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
                   <div>
                     <label className={labelClass}>Название</label>
                     <input
@@ -591,7 +591,7 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
               {site.prices.ceramic.classes.map((cls, index) => (
-                <div key={index} className="grid sm:grid-cols-[1fr_1.4fr_110px_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
+                <div key={index} className="grid grid-cols-1 sm:grid-cols-[1fr_1.4fr_110px_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
                   <div>
                     <label className={labelClass}>ID</label>
                     <input
@@ -692,7 +692,7 @@ export default function AdminSettingsPage() {
                 Для калькулятора используются id <span className="text-accent">base</span> и <span className="text-accent">premium</span>.
               </p>
               {site.prices.ceramic.types.map((type, index) => (
-                <div key={index} className="grid sm:grid-cols-[100px_1fr_1.5fr_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
+                <div key={index} className="grid grid-cols-1 sm:grid-cols-[100px_1fr_1.5fr_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
                   <div>
                     <label className={labelClass}>ID</label>
                     <input
@@ -748,7 +748,7 @@ export default function AdminSettingsPage() {
         {tab === 'ppf' && (
           <div className="space-y-4">
             <Panel className="space-y-4">
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Заголовок раздела цен">
                   <input
                     className={inputClass}
@@ -781,7 +781,7 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
               {ppfCategories.map(([key, label]) => (
-                <div key={key} className="grid sm:grid-cols-[140px_1fr_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
+                <div key={key} className="grid grid-cols-1 sm:grid-cols-[140px_1fr_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
                   <div>
                     <label className={labelClass}>Ключ</label>
                     <input className={inputClass} value={key} disabled />
@@ -842,7 +842,7 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
               {site.prices.ppf.zones.map((zone, index) => (
-                <div key={index} className="grid sm:grid-cols-[100px_1.4fr_110px_1fr_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
+                <div key={index} className="grid grid-cols-1 sm:grid-cols-[100px_1.4fr_110px_1fr_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
                   <div>
                     <label className={labelClass}>ID</label>
                     <input
@@ -931,7 +931,7 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
               {site.prices.ppf.discounts.map((discount, index) => (
-                <div key={index} className="grid sm:grid-cols-[110px_110px_1fr_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
+                <div key={index} className="grid grid-cols-1 sm:grid-cols-[110px_110px_1fr_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10">
                   <div>
                     <label className={labelClass}>Зон от</label>
                     <input
@@ -1023,7 +1023,7 @@ export default function AdminSettingsPage() {
               </div>
               {site.prices.ppf.packages.map((pkg, index) => (
                 <div key={index} className="space-y-3 bg-bg-secondary p-3 sm:p-4 rounded-xl border border-white/10">
-                  <div className="grid sm:grid-cols-[110px_1fr_110px_100px_auto] gap-2 items-end">
+                  <div className="grid grid-cols-1 sm:grid-cols-[110px_1fr_110px_100px_auto] gap-2 items-end">
                     <div>
                       <label className={labelClass}>ID</label>
                       <input
@@ -1093,7 +1093,7 @@ export default function AdminSettingsPage() {
                       Убрать
                     </button>
                   </div>
-                  <div className="grid sm:grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
                       <label className={labelClass}>Описание</label>
                       <input
@@ -1225,7 +1225,7 @@ export default function AdminSettingsPage() {
               {site.prices.pdr.items.map((item, index) => (
                 <div
                   key={index}
-                  className="grid sm:grid-cols-[100px_1.2fr_1.5fr_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10"
+                  className="grid grid-cols-1 sm:grid-cols-[100px_1.2fr_1.5fr_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10"
                 >
                   <div>
                     <label className={labelClass}>ID</label>
@@ -1340,7 +1340,7 @@ export default function AdminSettingsPage() {
               {site.prices.scratch_repair.items.map((item, index) => (
                 <div
                   key={index}
-                  className="grid sm:grid-cols-[100px_1.2fr_1.5fr_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10"
+                  className="grid grid-cols-1 sm:grid-cols-[100px_1.2fr_1.5fr_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10"
                 >
                   <div>
                     <label className={labelClass}>ID</label>

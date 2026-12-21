@@ -4,14 +4,17 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { slugify } from '@/lib/content/schemas';
 import { uploadImageFile } from '@/lib/admin/client';
 
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary';
+
 export const inputClass =
-  'w-full px-3 py-2 bg-bg-secondary rounded-lg border border-white/10 focus:outline-none focus:ring-2 focus:ring-accent/50 text-sm text-text-primary placeholder-text-secondary/40';
+  'w-full min-w-0 px-3 py-2 bg-bg-secondary rounded-lg border border-white/10 focus:outline-none focus:ring-2 focus:ring-accent/50 text-sm text-text-primary placeholder-text-secondary/40 disabled:opacity-60';
 export const btnPrimary =
-  'inline-flex items-center justify-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover text-bg-primary rounded-lg text-sm font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed';
+  `inline-flex items-center justify-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover text-bg-primary rounded-lg text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap ${focusRing}`;
 export const btnSecondary =
-  'inline-flex items-center justify-center gap-2 px-4 py-2 border border-white/15 hover:border-accent hover:text-accent text-text-secondary rounded-lg text-sm font-medium transition-all disabled:opacity-50';
+  `inline-flex items-center justify-center gap-2 px-4 py-2 border border-white/15 hover:border-accent hover:text-accent text-text-secondary rounded-lg text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap ${focusRing}`;
 export const btnDanger =
-  'inline-flex items-center justify-center gap-2 px-4 py-2 border border-red-500/40 text-red-400 hover:bg-red-500/10 rounded-lg text-sm font-medium transition-all disabled:opacity-50';
+  `inline-flex items-center justify-center gap-2 px-4 py-2 border border-red-500/40 text-red-400 hover:bg-red-500/10 rounded-lg text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap ${focusRing}`;
 export const labelClass = 'block text-xs font-medium text-text-secondary mb-1.5';
 
 export function PageHeader({
@@ -25,18 +28,18 @@ export function PageHeader({
 }) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-      <div>
-        <h1 className="text-xl sm:text-2xl font-bold">{title}</h1>
-        {subtitle && <p className="text-text-secondary text-sm mt-1">{subtitle}</p>}
+      <div className="min-w-0">
+        <h1 className="text-xl sm:text-2xl font-bold text-balance">{title}</h1>
+        {subtitle && <p className="text-text-secondary text-sm mt-1 break-words">{subtitle}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2 min-w-0">{actions}</div>}
     </div>
   );
 }
 
 export function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`bg-bg-element rounded-xl border border-white/10 p-4 sm:p-5 ${className}`}>
+    <div className={`min-w-0 bg-bg-element rounded-xl border border-white/10 p-4 sm:p-5 ${className}`}>
       {children}
     </div>
   );
@@ -94,14 +97,14 @@ export function SlugInput({
       <label className={labelClass}>Slug (URL)</label>
       <div className="flex gap-2">
         <input
-          className={inputClass}
+          className={`${inputClass} flex-1`}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="nazvanie-stati"
         />
         <button
           type="button"
-          className={btnSecondary}
+          className={`${btnSecondary} shrink-0`}
           onClick={() => onChange(slugify(source))}
           title="Сгенерировать из названия"
         >
@@ -228,7 +231,7 @@ export function ImageRefField({
       )}
       <div className="flex flex-col sm:flex-row gap-2">
         <input
-          className={inputClass}
+          className={`${inputClass} flex-1`}
           value={value.src}
           onChange={(e) => {
             clearPreview();
@@ -292,7 +295,7 @@ export function ImageUrlField({
       )}
       <div className="flex flex-col sm:flex-row gap-2">
         <input
-          className={inputClass}
+          className={`${inputClass} flex-1`}
           value={value}
           onChange={(e) => {
             clearPreview();
@@ -381,15 +384,16 @@ export function PhotoCardField({
             <span className="text-[10px] text-text-secondary/40">{value.caption.length}/500</span>
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <input
-            className={`${inputClass} min-w-0 flex-1`}
+            className={`${inputClass} flex-1`}
             value={value.src}
             onChange={(e) => {
               clearPreview();
               onChange({ ...value, src: e.target.value });
             }}
             placeholder="/images/gallery/... или https://..."
+            title={value.src || undefined}
           />
           {uploadButton((src) => onChange({ ...value, src }), value.src ? 'Заменить' : 'Загрузить')}
         </div>

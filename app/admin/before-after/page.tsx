@@ -168,13 +168,23 @@ export default function AdminBeforeAfterPage() {
 
         {editing && (
           <Panel className="space-y-4 border-accent/30">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-semibold">{editing.id ? 'Редактирование блока' : 'Новый блок'}</h2>
-              <button type="button" className={btnSecondary} onClick={() => setEditing(null)}>
-                Закрыть
-              </button>
+              <div className="flex items-center gap-2">
+                <span
+                  className={`text-[11px] px-2 py-0.5 rounded-full ${editing.status === 'published'
+                    ? 'bg-green-500/15 text-green-400'
+                    : 'bg-white/10 text-text-secondary'
+                    }`}
+                >
+                  {editing.status === 'published' ? 'опубликован' : 'черновик'}
+                </span>
+                <button type="button" className={btnSecondary} onClick={() => setEditing(null)}>
+                  Закрыть
+                </button>
+              </div>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <Field label="Название работы *">
                 <input
                   className={inputClass}
@@ -219,7 +229,7 @@ export default function AdminBeforeAfterPage() {
                 />
               </Field>
             </div>
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <ImageUrlField
                 label="Фото «До» *"
                 value={editing.before}
@@ -257,17 +267,17 @@ export default function AdminBeforeAfterPage() {
             return (
               <Panel key={service.id} className="space-y-3">
                 <h2 className="font-semibold">{serviceLabel(service.id)}</h2>
-                <div className="grid lg:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                   {list.map((item) => (
-                    <div key={item.id} className="bg-bg-secondary rounded-lg p-3 space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <div>
-                          <div className="font-medium text-sm">{item.title}</div>
+                    <div key={item.id} className="bg-bg-secondary rounded-lg p-3 space-y-3 min-w-0">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="font-medium text-sm break-words">{item.title}</div>
                           <div className="text-[11px] text-text-secondary/60">
                             порядок: {item.order} · {item.status === 'published' ? 'опубликован' : 'черновик'}
                           </div>
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-2 shrink-0">
                           <button
                             type="button"
                             className={btnSecondary}
@@ -290,11 +300,11 @@ export default function AdminBeforeAfterPage() {
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-2">
-                        <div className="rounded-lg overflow-hidden bg-black/40 aspect-video border border-white/10">
+                        <div className="rounded-lg overflow-hidden bg-bg-primary aspect-video border border-white/10">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={item.before} alt={`${item.title} — до`} className="w-full h-full object-cover" />
                         </div>
-                        <div className="rounded-lg overflow-hidden bg-black/40 aspect-video border border-white/10">
+                        <div className="rounded-lg overflow-hidden bg-bg-primary aspect-video border border-white/10">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={item.after} alt={`${item.title} — после`} className="w-full h-full object-cover" />
                         </div>

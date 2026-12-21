@@ -1,13 +1,19 @@
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { getAdminSession } from '@/lib/admin/auth';
 import { getSiteSettings, saveSiteSettings } from '@/lib/content/repository';
 import { triggerDeploy } from '@/lib/content/storage';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
+function unauthorized() {
+  return NextResponse.json({ success: false, error: 'Требуется авторизация' }, { status: 401 });
+}
+
 export async function GET() {
+  if (!(await getAdminSession())) return unauthorized();
   try {
     return NextResponse.json({ success: true, settings: getSiteSettings() });
   } catch (error) {
@@ -19,6 +25,7 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
+  if (!(await getAdminSession())) return unauthorized();
   let body: unknown;
   try {
     body = await request.json();

@@ -207,8 +207,8 @@ export default function AdminArticleEditorPage() {
         {error && <Notice type="error">{error}</Notice>}
         {notice && <Notice type="success">{notice}</Notice>}
 
-        <div className="grid lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="lg:col-span-2 space-y-4 min-w-0">
             <Panel className="space-y-4">
               <Field label="Название статьи *">
                 <input

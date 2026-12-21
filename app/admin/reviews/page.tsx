@@ -205,13 +205,13 @@ export default function AdminReviewsPage() {
 
         {editing && (
           <Panel className="space-y-4 border-accent/30">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-semibold">{editing.id ? 'Редактирование отзыва' : 'Новый отзыв'}</h2>
               <button type="button" className={btnSecondary} onClick={() => setEditing(null)}>
                 Закрыть
               </button>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               <Field label="Имя автора *">
                 <input
                   className={inputClass}
@@ -323,11 +323,11 @@ export default function AdminReviewsPage() {
             </p>
           </Panel>
         ) : (
-          <div className="grid lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {filtered.map((review) => (
               <Panel key={review.id} className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
+                <div className="flex min-w-0 items-start justify-between gap-3">
+                  <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold">{review.name}</span>
                       <span className="text-accent text-sm">{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span>
@@ -356,7 +356,7 @@ export default function AdminReviewsPage() {
                   </span>
                 </div>
 
-                <p className="text-text-secondary text-sm whitespace-pre-line">{review.text}</p>
+                <p className="text-text-secondary text-sm whitespace-pre-line break-words">{review.text}</p>
 
                 <div className="flex flex-wrap gap-2 pt-1">
                   {review.status !== 'approved' && (

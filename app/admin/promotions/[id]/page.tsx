@@ -303,8 +303,8 @@ export default function AdminPromotionEditorPage() {
         {error && <Notice type="error">{error}</Notice>}
         {notice && <Notice type="success">{notice}</Notice>}
 
-        <div className="grid lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="lg:col-span-2 space-y-4 min-w-0">
             <Panel className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-semibold">Основное</h2>
@@ -343,7 +343,7 @@ export default function AdminPromotionEditorPage() {
                   onChange={(e) => update('description', e.target.value)}
                 />
               </Field>
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Бейдж (короткая метка)">
                   <input
                     className={inputClass}
@@ -364,7 +364,7 @@ export default function AdminPromotionEditorPage() {
 
             <Panel className="space-y-4">
               <h2 className="font-semibold">Скидка, промокод и условия</h2>
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Тип выгоды">
                   <select
                     className={inputClass}
@@ -397,7 +397,7 @@ export default function AdminPromotionEditorPage() {
                   />
                 </Field>
               </div>
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Промокод (необязательно)" hint="Передаётся в заявке и UTM (utm_content)">
                   <input
                     className={inputClass}
@@ -415,7 +415,7 @@ export default function AdminPromotionEditorPage() {
                   />
                 </Field>
               </div>
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Дата начала (необязательно)">
                   <input
                     type="date"
@@ -440,7 +440,7 @@ export default function AdminPromotionEditorPage() {
 
             <Panel className="space-y-3">
               <h2 className="font-semibold">Услуги, к которым применяется акция *</h2>
-              <div className="grid sm:grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {SERVICE_OPTIONS.map((service) => (
                   <label
                     key={service.id}
@@ -476,7 +476,7 @@ export default function AdminPromotionEditorPage() {
                   <CopyBox label="Готовый пост для Instagram / VK" value={adMaterials.socialPost} />
                   <div className="pt-3 border-t border-white/10">
                     <p className="text-xs font-medium mb-2">Генератор UTM-ссылок</p>
-                    <div className="grid sm:grid-cols-3 gap-2 mb-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-2">
                       <div>
                         <label className={labelClass}>utm_source</label>
                         <input
@@ -517,7 +517,7 @@ export default function AdminPromotionEditorPage() {
             </Panel>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-4 min-w-0">
             <Panel className="space-y-4">
               <Field label="Статус публикации">
                 <select

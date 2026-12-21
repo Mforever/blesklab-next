@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { getAdminSession } from '@/lib/admin/auth';
 import {
   COLLECTION_FILE,
   makeId,
@@ -27,10 +28,15 @@ function parseCollection(value: string): CollectionName | null {
   return isCollection(value) ? value : null;
 }
 
+function unauthorized() {
+  return NextResponse.json({ success: false, error: 'Требуется авторизация' }, { status: 401 });
+}
+
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ collection: string }> }
 ) {
+  if (!(await getAdminSession())) return unauthorized();
   const { collection } = await params;
   const name = parseCollection(collection);
   if (!name) {
@@ -43,6 +49,7 @@ export async function POST(
   request: Request,
   { params }: { params: Promise<{ collection: string }> }
 ) {
+  if (!(await getAdminSession())) return unauthorized();
   const { collection } = await params;
   const name = parseCollection(collection);
   if (!name) {
@@ -125,6 +132,7 @@ export async function DELETE(
   request: Request,
   { params }: { params: Promise<{ collection: string }> }
 ) {
+  if (!(await getAdminSession())) return unauthorized();
   const { collection } = await params;
   const name = parseCollection(collection);
   if (!name) {

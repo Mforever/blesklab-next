@@ -6,7 +6,7 @@ import {
   isAdminConfigured,
   verifyAdminCredentials,
 } from '@/lib/admin/auth';
-import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rate-limit';
+import { checkRateLimit, getClientIp, isRateLimited, rateLimitResponse } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -17,8 +17,9 @@ export async function POST(request: Request) {
   if (!limit.allowed) return rateLimitResponse(limit.retryAfterSec);
 
   if (!isAdminConfigured()) {
+    console.error('[admin] Вход невозможен: не заданы ADMIN_USER и ADMIN_PASSWORD_HASH');
     return NextResponse.json(
-      { success: false, error: 'Админка не настроена: задайте ADMIN_USER и ADMIN_PASSWORD_HASH в переменных окружения' },
+      { success: false, error: 'Вход временно недоступен' },
       { status: 503 }
     );
   }
@@ -35,22 +36,36 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: false, error: 'Введите логин и пароль' }, { status: 400 });
   }
 
-  const ok = await verifyAdminCredentials(user.trim(), password);
+  const cleanUser = user.trim();
+  if (cleanUser.length > 100 || password.length > 200) {
+    return NextResponse.json({ success: false, error: 'Неверный логин или пароль' }, { status: 401 });
+  }
+
+  // Дополнительный лимит неудачных попыток на логин: защищает от распределённого
+  // перебора с разных IP, но успешные входы его не расходуют.
+  const userKey = `admin-login-user:${cleanUser.toLowerCase()}`;
+  const userWindowMs = 10 * 60 * 1000;
+  const userBlocked = isRateLimited(userKey, 10);
+  if (userBlocked.limited) return rateLimitResponse(userBlocked.retryAfterSec);
+
+  const ok = await verifyAdminCredentials(cleanUser, password);
   if (!ok) {
+    checkRateLimit(userKey, 10, userWindowMs);
     return NextResponse.json({ success: false, error: 'Неверный логин или пароль' }, { status: 401 });
   }
 
   let token: string;
   try {
-    token = await createSessionToken(user.trim());
+    token = await createSessionToken(cleanUser);
   } catch (error) {
+    console.error('[admin] Ошибка создания сессии:', error);
     return NextResponse.json(
-      { success: false, error: (error as Error).message },
+      { success: false, error: 'Не удалось выполнить вход. Попробуйте позже.' },
       { status: 500 }
     );
   }
 
-  const response = NextResponse.json({ success: true, user: user.trim() });
+  const response = NextResponse.json({ success: true, user: cleanUser });
   response.cookies.set(ADMIN_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',

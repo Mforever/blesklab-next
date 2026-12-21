@@ -29,7 +29,9 @@ function LoginForm() {
         return;
       }
       const next = searchParams.get('next');
-      const target = next && next.startsWith('/admin') ? next : '/admin';
+      const target = next && (next === '/admin' || next.startsWith('/admin/') || next.startsWith('/admin?'))
+        ? next
+        : '/admin';
       router.replace(target);
       router.refresh();
     } catch {
@@ -59,6 +61,8 @@ function LoginForm() {
             value={user}
             onChange={(e) => setUser(e.target.value)}
             autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
             required
             className="w-full px-4 py-2.5 bg-bg-secondary rounded-lg border border-white/10 focus:outline-none focus:ring-2 focus:ring-accent/50 text-sm"
           />
@@ -88,7 +92,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full py-2.5 bg-accent hover:bg-accent-hover text-bg-primary font-medium rounded-lg transition-all disabled:opacity-50 text-sm"
+          className="w-full py-2.5 bg-accent hover:bg-accent-hover text-bg-primary font-medium rounded-lg transition-colors disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-element"
         >
           {submitting ? 'Вход...' : 'Войти'}
         </button>

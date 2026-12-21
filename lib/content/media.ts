@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
 const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif']);
 const ALLOWED_FOLDERS = new Set(['articles', 'gallery', 'reels', 'promotions', 'banners', 'uploads', 'before-after']);
 

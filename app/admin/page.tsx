@@ -26,6 +26,12 @@ interface Stats {
   promotionsTotal: number;
 }
 
+const PROMO_STATUS_LABELS: Record<string, string> = {
+  draft: 'черновик',
+  published: 'опубликована',
+  archived: 'в архиве',
+};
+
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [pending, setPending] = useState<ReviewRecord[]>([]);
@@ -133,7 +139,7 @@ export default function AdminDashboardPage() {
               <Link
                 key={card.label}
                 href={card.href}
-                className={`block rounded-xl border p-5 transition-all hover:border-accent/50 ${card.highlight
+                className={`block rounded-xl border p-5 transition-colors hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary ${card.highlight
                   ? 'bg-accent/10 border-accent/40'
                   : 'bg-bg-element border-white/10'
                   }`}
@@ -145,7 +151,7 @@ export default function AdminDashboardPage() {
             ))}
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <Panel>
               <div className="flex items-center justify-between mb-3">
                 <h2 className="font-semibold">Отзывы на модерации</h2>
@@ -202,7 +208,7 @@ export default function AdminDashboardPage() {
                             : 'bg-white/10 text-text-secondary'
                             }`}
                         >
-                          {isPromotionActive(promo) ? 'активна' : promo.status}
+                          {isPromotionActive(promo) ? 'активна' : PROMO_STATUS_LABELS[promo.status] || promo.status}
                         </span>
                       </Link>
                     </li>

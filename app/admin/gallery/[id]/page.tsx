@@ -279,8 +279,8 @@ export default function AdminProjectEditorPage() {
         {error && <Notice type="error">{error}</Notice>}
         {notice && <Notice type="success">{notice}</Notice>}
 
-        <div className="grid lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="lg:col-span-2 space-y-4 min-w-0">
             <Panel className="space-y-4">
               <Field label="Название кейса *">
                 <input
@@ -309,31 +309,33 @@ export default function AdminProjectEditorPage() {
                 </button>
               </div>
               {project.photos.map((photo, index) => (
-                <div key={index} className="bg-bg-secondary rounded-xl p-3 sm:p-4 border border-white/10 space-y-3">
-                  <div className="flex items-center justify-between gap-2">
+                <div key={index} className="bg-bg-secondary rounded-xl p-3 sm:p-4 border border-white/10 space-y-3 min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-medium text-text-secondary">Фото {index + 1}</span>
                     <div className="flex gap-1.5">
                       <button
                         type="button"
-                        className="px-2 py-1 text-xs rounded bg-bg-element border border-white/10 disabled:opacity-30"
+                        className="px-2 py-1 text-xs rounded bg-bg-element border border-white/10 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                         disabled={index === 0}
                         onClick={() => movePhoto(index, -1)}
                         title="Выше"
+                        aria-label="Переместить фото выше"
                       >
                         ↑
                       </button>
                       <button
                         type="button"
-                        className="px-2 py-1 text-xs rounded bg-bg-element border border-white/10 disabled:opacity-30"
+                        className="px-2 py-1 text-xs rounded bg-bg-element border border-white/10 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                         disabled={index === project.photos.length - 1}
                         onClick={() => movePhoto(index, 1)}
                         title="Ниже"
+                        aria-label="Переместить фото ниже"
                       >
                         ↓
                       </button>
                       <button
                         type="button"
-                        className="px-2 py-1 text-xs rounded border border-red-500/30 text-red-400 hover:bg-red-500/10 disabled:opacity-30"
+                        className="px-2 py-1 text-xs rounded border border-red-500/30 text-red-400 hover:bg-red-500/10 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                         disabled={project.photos.length <= 1}
                         onClick={() => removePhoto(index)}
                       >
@@ -363,12 +365,12 @@ export default function AdminProjectEditorPage() {
                 </p>
               )}
               {(project.beforeAfter || []).map((item, index) => (
-                <div key={index} className="bg-bg-secondary rounded-xl p-3 sm:p-4 border border-white/10 space-y-3">
-                  <div className="flex items-center justify-between">
+                <div key={index} className="bg-bg-secondary rounded-xl p-3 sm:p-4 border border-white/10 space-y-3 min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs text-text-secondary">Пара {index + 1}</span>
                     <button
                       type="button"
-                      className="px-2 py-1 text-xs rounded border border-red-500/30 text-red-400 hover:bg-red-500/10"
+                      className="px-2 py-1 text-xs rounded border border-red-500/30 text-red-400 hover:bg-red-500/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                       onClick={() => removeBeforeAfter(index)}
                     >
                       Убрать
@@ -382,7 +384,7 @@ export default function AdminProjectEditorPage() {
                       placeholder="До и после полировки"
                     />
                   </Field>
-                  <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <ImageUrlField
                       label="До"
                       value={item.before}
@@ -401,7 +403,7 @@ export default function AdminProjectEditorPage() {
             </Panel>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-4 min-w-0">
             <Panel className="space-y-4">
               <Field label="Статус">
                 <select

@@ -96,12 +96,12 @@ export default function AdminGalleryPage() {
       <Panel>
         <div className="mb-4 flex flex-col sm:flex-row gap-2">
           <input
-            className={inputClass}
+            className={`${inputClass} flex-1`}
             placeholder="Поиск по названию или slug..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <button type="button" className={btnSecondary} onClick={() => void load()} disabled={loading}>
+          <button type="button" className={`${btnSecondary} shrink-0`} onClick={() => void load()} disabled={loading}>
             Обновить
           </button>
         </div>
@@ -111,51 +111,59 @@ export default function AdminGalleryPage() {
         ) : filtered.length === 0 ? (
           <p className="text-text-secondary text-sm">Кейсов не найдено.</p>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
             {filtered.map((project) => (
-              <div key={project.id} className="bg-bg-secondary rounded-xl border border-white/10 overflow-hidden flex flex-col">
-                <div className="relative aspect-video bg-bg-primary">
-                  {project.cover?.src && (
+              <div
+                key={project.id}
+                className="bg-bg-secondary rounded-xl border border-white/10 overflow-hidden flex flex-col min-w-0"
+              >
+                <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-bg-primary">
+                  {project.cover?.src ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={project.cover.src}
                       alt={project.cover.alt || project.title}
-                      className="w-full h-full object-cover"
+                      className="absolute inset-0 w-full h-full object-cover"
                     />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-[11px] text-text-secondary/50">
+                      Нет обложки
+                    </div>
                   )}
                   <span
                     className={`absolute top-2 left-2 text-[10px] px-2 py-0.5 rounded-full ${project.status === 'published'
-                      ? 'bg-green-500/80 text-black'
-                      : 'bg-black/70 text-white'
+                      ? 'bg-accent text-bg-primary font-medium'
+                      : 'bg-bg-primary/80 text-text-secondary border border-white/10 backdrop-blur-sm'
                       }`}
                   >
                     {project.status === 'published' ? 'опубликован' : 'черновик'}
                   </span>
                 </div>
-                <div className="p-3 flex-1 flex flex-col">
+                <div className="p-4 flex-1 flex flex-col min-w-0">
                   <Link
                     href={`/admin/gallery/${project.id}`}
-                    className="font-medium text-sm hover:text-accent transition-colors line-clamp-2"
+                    title={project.title}
+                    className="font-medium text-sm leading-5 hover:text-accent transition-colors line-clamp-2 min-h-10"
                   >
                     {project.title}
                   </Link>
-                  <div className="text-[11px] text-text-secondary/50 mt-1">
+                  <div className="text-[11px] text-text-secondary/50 mt-1.5">
                     {project.date} · фото: {project.photos?.length || 0}
                   </div>
-                  <div className="flex flex-wrap gap-1 mt-2">
+                  <div className="flex flex-wrap content-start gap-1 mt-2 mb-3 min-h-11">
                     {project.services?.map((s) => (
-                      <span key={s} className="text-[10px] bg-accent/10 text-accent px-1.5 py-0.5 rounded">
+                      <span key={s} className="h-fit text-[10px] leading-4 bg-accent/10 text-accent px-1.5 py-0.5 rounded">
                         {SERVICE_LABELS[s] || s}
                       </span>
                     ))}
                   </div>
-                  <div className="flex gap-2 mt-3 pt-3 border-t border-white/5">
+                  <div className="mt-auto flex gap-2 pt-3 border-t border-white/5">
                     <Link href={`/admin/gallery/${project.id}`} className={`${btnSecondary} flex-1`}>
                       Изменить
                     </Link>
                     <button
                       type="button"
-                      className={btnDanger}
+                      className={`${btnDanger} shrink-0`}
                       disabled={deletingId === project.id}
                       onClick={() => void handleDelete(project)}
                     >

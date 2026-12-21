@@ -102,12 +102,12 @@ export default function AdminArticlesPage() {
       <Panel>
         <div className="mb-4 flex flex-col sm:flex-row gap-2">
           <input
-            className={inputClass}
+            className={`${inputClass} flex-1`}
             placeholder="Поиск по названию или slug..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <button type="button" className={btnSecondary} onClick={() => void load()} disabled={loading}>
+          <button type="button" className={`${btnSecondary} shrink-0`} onClick={() => void load()} disabled={loading}>
             Обновить
           </button>
         </div>

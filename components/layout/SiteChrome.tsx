@@ -6,6 +6,8 @@ import { AnimatePresence, cubicBezier, motion, useReducedMotion } from 'framer-m
 import PromoTopBar from '@/components/promo/PromoTopBar';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import YandexMetrika from '@/components/layout/YandexMetrika';
+import ScrollToTop from '@/components/ui/ScrollToTop';
 import type { PromotionRecord, SiteSettings } from '@/lib/content/schemas';
 
 const PROMO_APPEAR_DELAY_MS = 3000;
@@ -57,6 +59,8 @@ export default function SiteChrome({
       <Header hasPromoBar={headerHasPromo} />
       <main className="flex-grow">{children}</main>
       <Footer site={site} />
+      <YandexMetrika />
+      <ScrollToTop />
     </>
   );
 }

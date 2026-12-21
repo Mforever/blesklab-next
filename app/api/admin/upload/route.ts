@@ -1,11 +1,15 @@
 import { NextResponse } from 'next/server';
-import { buildUploadPath, processImageUpload } from '@/lib/content/media';
+import { getAdminSession } from '@/lib/admin/auth';
+import { MAX_UPLOAD_BYTES, buildUploadPath, processImageUpload } from '@/lib/content/media';
 import { saveMediaFile } from '@/lib/content/storage';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
+  if (!(await getAdminSession())) {
+    return NextResponse.json({ success: false, error: 'Требуется авторизация' }, { status: 401 });
+  }
   try {
     const formData = await request.formData();
     const file = formData.get('file');
@@ -14,6 +18,12 @@ export async function POST(request: Request) {
 
     if (!(file instanceof File)) {
       return NextResponse.json({ success: false, error: 'Файл не передан' }, { status: 400 });
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      return NextResponse.json({ success: false, error: 'Файл больше 15 МБ' }, { status: 413 });
+    }
+    if (file.size === 0) {
+      return NextResponse.json({ success: false, error: 'Пустой файл' }, { status: 400 });
     }
 
     const inputBuffer = Buffer.from(await file.arrayBuffer());

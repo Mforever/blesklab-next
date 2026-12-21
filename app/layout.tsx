@@ -6,8 +6,6 @@ import SiteChrome from '@/components/layout/SiteChrome';
 import { ModalProvider } from '@/contexts/ModalContext';
 import { SiteProvider } from '@/contexts/SiteContext';
 import { PromotionsProvider } from '@/contexts/PromotionsContext';
-import YandexMetrika from '@/components/layout/YandexMetrika';
-import ScrollToTop from '@/components/ui/ScrollToTop';
 import { getActivePromotions, getSiteSettings } from '@/lib/content/repository';
 
 const montserrat = Montserrat({
@@ -136,8 +134,6 @@ export default function RootLayout({
             </ModalProvider>
           </PromotionsProvider>
         </SiteProvider>
-        <YandexMetrika />
-        <ScrollToTop />
       </body>
     </html>
   );

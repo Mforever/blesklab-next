@@ -41,13 +41,33 @@ export function checkRateLimit(
   return { allowed: true, retryAfterSec: 0 };
 }
 
+export function isRateLimited(
+  key: string,
+  limit: number
+): { limited: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const current = buckets.get(key);
+  if (!current || current.resetAt <= now || current.count < limit) {
+    return { limited: false, retryAfterSec: 0 };
+  }
+  return {
+    limited: true,
+    retryAfterSec: Math.max(1, Math.ceil((current.resetAt - now) / 1000)),
+  };
+}
+
 export function getClientIp(request: Request): string {
+  // В production за nginx доверяем заголовку X-Real-IP, который выставляет сам прокси.
+  const real = request.headers.get('x-real-ip')?.trim();
+  if (real) return real;
   const forwarded = request.headers.get('x-forwarded-for');
   if (forwarded) {
-    const first = forwarded.split(',')[0]?.trim();
-    if (first) return first;
+    // Берём последний адрес (его добавляет ближайший прокси), а не подделываемый клиентом первый.
+    const parts = forwarded.split(',').map((part) => part.trim()).filter(Boolean);
+    const last = parts[parts.length - 1];
+    if (last) return last;
   }
-  return request.headers.get('x-real-ip') || 'unknown';
+  return 'unknown';
 }
 
 export function rateLimitResponse(retryAfterSec: number): Response {
