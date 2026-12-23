@@ -1,4 +1,29 @@
 import type { CollectionName, SiteSettings } from '@/lib/content/schemas';
+import type { ArticleStatsMeta, ArticleStatsSummary } from '@/lib/content/article-stats';
+
+export interface AdminArticleStatsTotals {
+  views30: number;
+  viewsTotal: number;
+  finishedTotal: number;
+  finishRatePercent: number | null;
+  votes: number;
+  up: number;
+  down: number;
+  helpfulPercent: number | null;
+}
+
+export interface AdminArticleStatsResponse {
+  success: boolean;
+  items: Record<string, ArticleStatsSummary>;
+  totals: AdminArticleStatsTotals;
+  meta: ArticleStatsMeta;
+}
+
+export interface ArticleReportResponse {
+  success: boolean;
+  sent: boolean;
+  message: string;
+}
 
 export interface ApiErrorDetail {
   path: string;
@@ -96,4 +121,19 @@ export async function uploadImageFile(
 
 export async function triggerDeployRequest(): Promise<DeployResult> {
   return apiRequest<DeployResult>('/api/admin/deploy', { method: 'POST' });
+}
+
+export async function getAdminArticleStats(): Promise<AdminArticleStatsResponse> {
+  return apiRequest<AdminArticleStatsResponse>('/api/admin/articles/stats', { cache: 'no-store' });
+}
+
+export async function sendArticleAnalyticsReportRequest(
+  kind: 'last30' | 'month',
+  force = false
+): Promise<ArticleReportResponse> {
+  return apiRequest<ArticleReportResponse>('/api/admin/articles/report', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ kind, force }),
+  });
 }

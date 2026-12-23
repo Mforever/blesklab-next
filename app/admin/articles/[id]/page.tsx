@@ -16,9 +16,18 @@ import {
   btnSecondary,
   inputClass,
 } from '@/components/admin/ui';
-import { deleteCollectionItem, listCollection, saveCollectionItem } from '@/lib/admin/client';
+import Icon from '@/components/ui/Icon';
+import {
+  deleteCollectionItem,
+  getAdminArticleStats,
+  listCollection,
+  saveCollectionItem,
+} from '@/lib/admin/client';
 import { parseVkVideoUrl } from '@/lib/content/vk';
 import type { ArticleRecord } from '@/lib/content/schemas';
+import type { ArticleStatsSummary } from '@/lib/content/article-stats';
+
+const numberFormat = new Intl.NumberFormat('ru-RU');
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
@@ -39,6 +48,8 @@ function emptyArticle(): ArticleRecord {
     cover: { src: '', alt: '' },
     video: '',
     body: '<p></p>',
+    summary: [],
+    faq: [],
     tags: [],
     readTime: 5,
     status: 'draft',
@@ -50,6 +61,16 @@ function emptyArticle(): ArticleRecord {
 
 function countWords(html: string): number {
   return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).length;
+}
+
+function StatBox({ label, value, sub }: { label: string; value: string; sub?: string }) {
+  return (
+    <div className="rounded-lg border border-white/5 bg-bg-secondary p-2.5">
+      <div className="text-[10px] uppercase tracking-wider text-text-secondary/50">{label}</div>
+      <div className="mt-0.5 text-lg font-semibold text-text-primary">{value}</div>
+      {sub && <div className="text-[10px] text-text-secondary/50">{sub}</div>}
+    </div>
+  );
 }
 
 export default function AdminArticleEditorPage() {
@@ -64,6 +85,7 @@ export default function AdminArticleEditorPage() {
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [articleStats, setArticleStats] = useState<ArticleStatsSummary | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -73,7 +95,10 @@ export default function AdminArticleEditorPage() {
           if (active) setArticle(emptyArticle());
           return;
         }
-        const items = await listCollection<ArticleRecord>('articles');
+        const [items, statsResponse] = await Promise.all([
+          listCollection<ArticleRecord>('articles'),
+          getAdminArticleStats().catch(() => null),
+        ]);
         const found = items.find((item) => item.id === id);
         if (!active) return;
         if (!found) {
@@ -83,7 +108,11 @@ export default function AdminArticleEditorPage() {
             ...emptyArticle(),
             ...found,
             cover: found.cover && found.cover.src ? found.cover : { src: '', alt: '' },
+            summary: found.summary ?? [],
+            faq: found.faq ?? [],
+            tags: found.tags ?? [],
           });
+          setArticleStats(statsResponse?.items?.[found.slug] ?? null);
         }
       } catch (e) {
         if (active) setError((e as Error).message);
@@ -100,6 +129,27 @@ export default function AdminArticleEditorPage() {
 
   const update = <K extends keyof ArticleRecord>(key: K, value: ArticleRecord[K]) => {
     setArticle((prev) => (prev ? { ...prev, [key]: value } : prev));
+  };
+
+  const updateFaq = (index: number, key: 'question' | 'answer', value: string) => {
+    setArticle((prev) => {
+      if (!prev) return prev;
+      const faq = [...(prev.faq ?? [])];
+      const current = faq[index] ?? { question: '', answer: '' };
+      faq[index] = { ...current, [key]: value };
+      return { ...prev, faq };
+    });
+  };
+
+  const addFaqItem = () => {
+    setArticle((prev) => (prev ? { ...prev, faq: [...(prev.faq ?? []), { question: '', answer: '' }] } : prev));
+  };
+
+  const removeFaqItem = (index: number) => {
+    setArticle((prev) => {
+      if (!prev) return prev;
+      return { ...prev, faq: (prev.faq ?? []).filter((_, i) => i !== index) };
+    });
   };
 
   const handleSave = async () => {
@@ -119,11 +169,20 @@ export default function AdminArticleEditorPage() {
       video = parsed.embedUrl;
     }
 
+    const faq = (article.faq ?? [])
+      .map((item) => ({ question: item.question.trim(), answer: item.answer.trim() }))
+      .filter((item) => item.question || item.answer);
+    if (faq.some((item) => !item.question || !item.answer)) {
+      return setError('В блоке FAQ заполните и вопрос, и ответ — или удалите пустой пункт');
+    }
+
     setSaving(true);
     try {
       const payload: ArticleRecord = {
         ...article,
         video,
+        summary: (article.summary ?? []).map((item) => item.trim()).filter(Boolean).slice(0, 8),
+        faq,
         readTime: Math.max(1, Math.min(180, article.readTime || Math.ceil(words / 180) || 1)),
         tags: article.tags.map((t) => t.trim()).filter(Boolean),
         body: article.body && article.body.trim() ? article.body : '<p></p>',
@@ -170,6 +229,28 @@ export default function AdminArticleEditorPage() {
       </div>
     );
   }
+
+  const summaryItems = article.summary ?? [];
+  const faqItems = article.faq ?? [];
+  const effectiveSeoTitle = (article.seoTitle || article.title).trim();
+  const effectiveSeoDescription = (article.seoDescription || article.description).trim();
+  const seoChecks = [
+    {
+      ok: effectiveSeoTitle.length >= 30 && effectiveSeoTitle.length <= 70,
+      text: `SEO Title: ${effectiveSeoTitle.length} зн. (рекомендуется 30–70)`,
+    },
+    {
+      ok: effectiveSeoDescription.length >= 70 && effectiveSeoDescription.length <= 180,
+      text: `SEO Description: ${effectiveSeoDescription.length} зн. (рекомендуется 70–180)`,
+    },
+    { ok: Boolean(article.cover.alt.trim()), text: 'Заполнен alt-текст обложки' },
+    { ok: article.tags.filter((t) => t.trim()).length >= 2, text: 'Добавлено минимум 2 тега' },
+    { ok: summaryItems.filter((s) => s.trim()).length >= 3, text: '«Коротко о главном»: 3–5 тезисов' },
+    {
+      ok: faqItems.filter((i) => i.question.trim() && i.answer.trim()).length >= 2,
+      text: 'FAQ: минимум 2 вопроса с ответами',
+    },
+  ];
 
   return (
     <div>
@@ -227,6 +308,18 @@ export default function AdminArticleEditorPage() {
                   onChange={(e) => update('description', e.target.value)}
                 />
               </Field>
+              <Field
+                label="Коротко о главном (по одному тезису в строке)"
+                hint="Показывается в начале статьи. Оптимально 3–5 коротких тезисов."
+              >
+                <textarea
+                  className={inputClass}
+                  rows={4}
+                  value={summaryItems.join('\n')}
+                  onChange={(e) => update('summary', e.target.value.split('\n'))}
+                  placeholder={'Когда можно мыть авто после керамики\nЧем опасны щётки на автомойке\nКак продлить срок службы покрытия'}
+                />
+              </Field>
             </Panel>
 
             <Panel>
@@ -241,9 +334,82 @@ export default function AdminArticleEditorPage() {
                 folder="articles"
               />
             </Panel>
+
+            <Panel className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-sm font-medium">Частые вопросы (FAQ)</span>
+                <button type="button" className={btnSecondary} onClick={addFaqItem}>
+                  + Добавить вопрос
+                </button>
+              </div>
+              <p className="text-[11px] text-text-secondary/50">
+                Блок выводится в конце статьи и добавляется в разметку FAQPage для поисковиков.
+              </p>
+              {faqItems.length === 0 ? (
+                <p className="text-xs text-text-secondary/60">Вопросов пока нет.</p>
+              ) : (
+                <div className="space-y-3">
+                  {faqItems.map((item, index) => (
+                    <div key={index} className="space-y-2 rounded-lg border border-white/10 bg-bg-secondary p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] text-text-secondary/60">Вопрос {index + 1}</span>
+                        <button
+                          type="button"
+                          className="text-[11px] text-red-400 hover:text-red-300 transition-colors"
+                          onClick={() => removeFaqItem(index)}
+                        >
+                          Удалить
+                        </button>
+                      </div>
+                      <input
+                        className={inputClass}
+                        value={item.question}
+                        onChange={(e) => updateFaq(index, 'question', e.target.value)}
+                        placeholder="Вопрос"
+                      />
+                      <textarea
+                        className={inputClass}
+                        rows={3}
+                        value={item.answer}
+                        onChange={(e) => updateFaq(index, 'answer', e.target.value)}
+                        placeholder="Короткий понятный ответ"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Panel>
           </div>
 
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
+            {!isNew && (
+              <Panel className="space-y-3">
+                <div className="text-sm font-medium">Статистика статьи</div>
+                {articleStats && (articleStats.viewsTotal > 0 || articleStats.votes > 0) ? (
+                  <div className="grid grid-cols-2 gap-2">
+                    <StatBox label="Просмотры 30 дн" value={numberFormat.format(articleStats.views30)} />
+                    <StatBox label="Всего" value={numberFormat.format(articleStats.viewsTotal)} />
+                    <StatBox
+                      label="Дочитываемость"
+                      value={articleStats.finishRatePercent !== null ? `${articleStats.finishRatePercent}%` : '—'}
+                    />
+                    <StatBox
+                      label="Полезность"
+                      value={articleStats.helpfulPercent !== null ? `${articleStats.helpfulPercent}%` : '—'}
+                      sub={articleStats.votes > 0 ? `${articleStats.up} да · ${articleStats.down} нет` : undefined}
+                    />
+                  </div>
+                ) : (
+                  <p className="text-xs text-text-secondary/60">
+                    Просмотров пока нет. Статистика появится после публикации и первых просмотров.
+                  </p>
+                )}
+                <p className="text-[11px] text-text-secondary/50">
+                  Просмотр засчитывается после 10 секунд на странице или 40% прокрутки.
+                </p>
+              </Panel>
+            )}
+
             <Panel className="space-y-4">
               <Field label="Статус">
                 <select
@@ -270,6 +436,10 @@ export default function AdminArticleEditorPage() {
                 </select>
               </Field>
 
+              <p className="text-[11px] text-text-secondary/50 -mt-2">
+                0 — сортировка по популярности на сайте; 1, 2… — закрепить выше остальных.
+              </p>
+
               <div className="grid grid-cols-2 gap-3">
                 <Field label="Дата публикации">
                   <input
@@ -279,12 +449,13 @@ export default function AdminArticleEditorPage() {
                     onChange={(e) => update('date', e.target.value)}
                   />
                 </Field>
-                <Field label="Порядок">
+                <Field label="Закрепление">
                   <input
                     type="number"
+                    min={0}
                     className={inputClass}
                     value={article.order}
-                    onChange={(e) => update('order', Number(e.target.value) || 0)}
+                    onChange={(e) => update('order', Math.max(0, Number(e.target.value) || 0))}
                   />
                 </Field>
               </div>
@@ -298,7 +469,7 @@ export default function AdminArticleEditorPage() {
               </Field>
 
               <div className="grid grid-cols-2 gap-3">
-                <Field label="Время чтения, мин">
+                <Field label="Время чтения, мин" hint={`≈ ${Math.max(1, Math.ceil(words / 180))} мин по тексту`}>
                   <input
                     type="number"
                     min={1}
@@ -357,6 +528,21 @@ export default function AdminArticleEditorPage() {
                   onChange={(e) => update('seoDescription', e.target.value)}
                 />
               </Field>
+            </Panel>
+
+            <Panel>
+              <div className="mb-3 text-sm font-medium">Проверка для SEO</div>
+              <ul className="space-y-2">
+                {seoChecks.map((check) => (
+                  <li key={check.text} className="flex items-start gap-2 text-xs leading-snug">
+                    <Icon
+                      name={check.ok ? 'FaCheckCircle' : 'FaExclamationCircle'}
+                      className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${check.ok ? 'text-accent' : 'text-text-secondary/50'}`}
+                    />
+                    <span className={check.ok ? 'text-text-secondary' : 'text-text-secondary/70'}>{check.text}</span>
+                  </li>
+                ))}
+              </ul>
             </Panel>
           </div>
         </div>

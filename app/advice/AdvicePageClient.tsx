@@ -20,9 +20,12 @@ const CATEGORY_LABELS: Record<string, string> = {
 interface AdvicePageClientProps {
   articles: ArticleRecord[];
   promos: PromotionRecord[];
+  viewCounts?: Record<string, number>;
 }
 
-export default function AdvicePageClient({ articles, promos }: AdvicePageClientProps) {
+const viewNumberFormat = new Intl.NumberFormat('ru-RU');
+
+export default function AdvicePageClient({ articles, promos, viewCounts = {} }: AdvicePageClientProps) {
   return (
     <div className="page-shell">
       <div className="container-custom">
@@ -62,12 +65,18 @@ export default function AdvicePageClient({ articles, promos }: AdvicePageClientP
                     </div>
                   </div>
                   <div className="relative z-10 -mt-px bg-bg-element p-5 sm:p-6">
-                    <div className="mb-3 flex items-center gap-3">
+                    <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
                       <span className="text-xs text-text-secondary/50">{article.date}</span>
                       <div className="flex items-center gap-1 text-xs text-text-secondary/50">
                         <Icon name="FaClockIcon" className="h-3 w-3" />
                         <span>{article.readTime} мин чтения</span>
                       </div>
+                      {(viewCounts[article.slug] ?? 0) > 0 && (
+                        <span className="ml-auto flex items-center gap-1 text-xs text-text-secondary/50">
+                          <Icon name="FaEye" className="h-3 w-3" />
+                          {viewNumberFormat.format(viewCounts[article.slug])}
+                        </span>
+                      )}
                     </div>
                     <h3 className="mb-2 line-clamp-2 text-base font-bold transition-colors group-hover:text-accent sm:text-lg">
                       {article.title}

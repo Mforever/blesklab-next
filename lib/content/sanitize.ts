@@ -9,11 +9,16 @@ export function sanitizeArticleHtml(html: string): string {
       'p', 'br', 'hr', 'div', 'span', 'strong', 'b', 'em', 'i', 'u', 's', 'mark', 'code', 'pre', 'blockquote',
       'ul', 'ol', 'li', 'a', 'img', 'figure', 'figcaption', 'iframe',
       'table', 'thead', 'tbody', 'tr', 'th', 'td',
+      'colgroup', 'col', 'caption',
     ],
     allowedAttributes: {
       a: ['href', 'title', 'target', 'rel', 'class'],
       img: ['src', 'alt', 'title', 'width', 'height', 'loading', 'class'],
       iframe: ['src', 'title', 'allow', 'allowfullscreen', 'frameborder', 'loading', 'class'],
+      th: ['colspan', 'rowspan', 'scope'],
+      td: ['colspan', 'rowspan'],
+      col: ['span', 'width'],
+      colgroup: ['span'],
       '*': ['class'],
     },
     allowedClasses: {

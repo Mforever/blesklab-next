@@ -1,23 +1,56 @@
 // app/advice/page.tsx
-import { getActivePromotions, getAllArticles } from '@/lib/content/repository';
+import { getArticleStatsForSlugs } from '@/lib/content/article-stats';
+import { getActivePromotions, getAllArticles, getSiteSettings } from '@/lib/content/repository';
 import AdvicePageClient from './AdvicePageClient';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'Советы по детейлингу в Омске',
-  description:
-    'Полезные статьи от детейлинг-студии Лаборатория блеска в Омске. Узнайте, как сохранить автомобиль в идеальном состоянии.',
-  openGraph: {
-    title: 'Советы по детейлингу в Омске | Лаборатория блеска',
-    description: 'Статьи о полировке, керамике и бронировании автомобиля.',
-  },
-  alternates: {
-    canonical: 'https://blesklab.ru/advice',
-  },
-};
+export const revalidate = 1800;
+
+export function generateMetadata(): Metadata {
+  const site = getSiteSettings();
+  const base = site.url.replace(/\/$/, '');
+  const url = `${base}/advice`;
+  const title = 'Советы по детейлингу в Омске';
+  const description = `Полезные статьи от детейлинг-студии «${site.name}» в ${site.addressCity}: уход за кузовом, полировка, керамика, бронирование и реставрация.`;
+  const image = {
+    url: `${base}/images/og-image.jpg`,
+    width: 1200,
+    height: 630,
+    alt: site.name,
+  };
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title: `${title} | ${site.name}`,
+      description,
+      url,
+      siteName: site.name,
+      locale: 'ru_RU',
+      type: 'website',
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} | ${site.name}`,
+      description,
+      images: [image.url],
+    },
+  };
+}
 
 export default function AdvicePage() {
   const articles = getAllArticles();
   const promos = getActivePromotions();
-  return <AdvicePageClient articles={articles} promos={promos} />;
+  const stats = getArticleStatsForSlugs(articles.map((article) => article.slug));
+  const viewCounts: Record<string, number> = {};
+  for (const article of articles) {
+    const views = stats[article.slug]?.viewsTotal ?? 0;
+    if (views > 0) viewCounts[article.slug] = views;
+  }
+  return <AdvicePageClient articles={articles} promos={promos} viewCounts={viewCounts} />;
 }

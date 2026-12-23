@@ -21,6 +21,7 @@ import {
   type SiteSettings,
 } from './schemas';
 import { readJsonFileSync, saveContentFile } from './storage';
+import { getArticleStatsForSlugs } from './article-stats';
 
 function readCollection<T>(name: CollectionName): T[] {
   const raw = readJsonFileSync<unknown[]>(COLLECTION_FILE[name], []);
@@ -49,11 +50,47 @@ export function getSiteSettings(): SiteSettings {
   return parsed.data;
 }
 
+/**
+ * Статьи: сначала закреплённые (order > 0, по возрастанию order),
+ * затем остальные — по популярности (просмотры за 30 дней), при равенстве
+ * по просмотрам за всё время и дате публикации.
+ */
+function sortArticlesByPopularity(items: ArticleRecord[]): ArticleRecord[] {
+  const stats = getArticleStatsForSlugs(items.map((item) => item.slug));
+  const byDate = (a: ArticleRecord, b: ArticleRecord) =>
+    (b.date || b.createdAt || '').localeCompare(a.date || a.createdAt || '');
+
+  const pinned = items
+    .filter((item) => (item.order ?? 0) > 0)
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || byDate(a, b));
+
+  const regular = items
+    .filter((item) => (item.order ?? 0) <= 0)
+    .sort((a, b) => {
+      const sa = stats[a.slug];
+      const sb = stats[b.slug];
+      const views30 = (sb?.views30 ?? 0) - (sa?.views30 ?? 0);
+      if (views30 !== 0) return views30;
+      const viewsTotal = (sb?.viewsTotal ?? 0) - (sa?.viewsTotal ?? 0);
+      if (viewsTotal !== 0) return viewsTotal;
+      return byDate(a, b);
+    });
+
+  return [...pinned, ...regular];
+}
+
 export function getAllArticles(includeDrafts = false): ArticleRecord[] {
   const items = readCollection<ArticleRecord>('articles').filter(
     (item) => includeDrafts || item.status === 'published'
   );
-  return sortByOrder(items);
+  return sortArticlesByPopularity(items);
+}
+
+export function getRelatedArticles(current: ArticleRecord, limit = 3): ArticleRecord[] {
+  const all = getAllArticles().filter((item) => item.slug !== current.slug);
+  const sameCategory = all.filter((item) => item.category === current.category);
+  const other = all.filter((item) => item.category !== current.category);
+  return [...sameCategory, ...other].slice(0, limit);
 }
 
 export function getArticleBySlug(slug: string, includeDrafts = false): ArticleRecord | null {

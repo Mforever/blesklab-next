@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   contentFilesHealth,
@@ -8,6 +11,7 @@ import {
   getApprovedReviews,
   getSiteSettings,
 } from '@/lib/content/repository';
+import { recordArticleView } from '@/lib/content/article-stats';
 
 describe('content repository', () => {
   it('читает настройки сайта с Instagram и ценами', () => {
@@ -56,5 +60,33 @@ describe('content repository', () => {
 
   it('все файлы контента на месте', () => {
     expect(contentFilesHealth()).toEqual({ ok: true, missing: [] });
+  });
+
+  it('сортирует статьи по просмотрам за 30 дней, если нет закреплённых', () => {
+    const originalEnv = process.env.ARTICLE_STATS_FILE;
+    const tempFile = path.join(
+      os.tmpdir(),
+      `lab-repo-stats-${Date.now()}-${Math.random().toString(36).slice(2)}.json`
+    );
+    process.env.ARTICLE_STATS_FILE = tempFile;
+    try {
+      const base = getAllArticles();
+      expect(base.every((article) => (article.order ?? 0) === 0)).toBe(true);
+      const second = base[1];
+      const third = base[2];
+      for (let i = 0; i < 7; i++) recordArticleView(third.slug);
+      for (let i = 0; i < 3; i++) recordArticleView(second.slug);
+      const sorted = getAllArticles();
+      expect(sorted[0].slug).toBe(third.slug);
+      expect(sorted[1].slug).toBe(second.slug);
+    } finally {
+      if (originalEnv === undefined) delete process.env.ARTICLE_STATS_FILE;
+      else process.env.ARTICLE_STATS_FILE = originalEnv;
+      try {
+        fs.unlinkSync(tempFile);
+      } catch {
+        // ignore
+      }
+    }
   });
 });

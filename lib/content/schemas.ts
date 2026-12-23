@@ -23,6 +23,13 @@ export const serviceEnum = z.enum(['polish', 'ceramic', 'ppf_partial', 'ppf_full
 export const promoServiceEnum = z.enum(['polish', 'ceramic', 'ppf', 'scratch_repair', 'pdr', 'all']);
 export const articleCategoryEnum = z.enum(['ceramic', 'polish', 'ppf', 'headlights', 'general']);
 
+export const articleFaqItemSchema = z.object({
+  question: z.string().trim().min(1, 'Укажите вопрос').max(300),
+  answer: z.string().trim().min(1, 'Укажите ответ').max(3000),
+});
+
+export type ArticleFaqItem = z.infer<typeof articleFaqItemSchema>;
+
 // -------------------- Статьи --------------------
 export const articleSchema = z.object({
   id: z.string().trim().min(1),
@@ -37,10 +44,14 @@ export const articleSchema = z.object({
   cover: imageRefSchema,
   video: z.string().trim().max(500).optional().default(''),
   body: z.string().max(500_000).default(''),
+  // «Коротко о главном» — тезисы в начале статьи
+  summary: z.array(z.string().trim().min(1).max(300)).max(8).optional().default([]),
+  // Вопросы и ответы: блок в конце статьи + разметка FAQPage для SEO
+  faq: z.array(articleFaqItemSchema).max(12).optional().default([]),
   tags: z.array(z.string().trim().max(50)).max(20).default([]),
   readTime: z.number().int().min(1).max(180).default(5),
   status: statusSchema.default('published'),
-  order: z.number().int().default(0),
+  order: z.number().int().min(0).default(0),
   createdAt: z.string().optional(),
   updatedAt: z.string().optional(),
 });

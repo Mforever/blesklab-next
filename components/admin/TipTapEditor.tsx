@@ -6,6 +6,7 @@ import StarterKit from '@tiptap/starter-kit';
 import TiptapImage from '@tiptap/extension-image';
 import Placeholder from '@tiptap/extension-placeholder';
 import { Node, mergeAttributes } from '@tiptap/core';
+import { TableKit } from '@tiptap/extension-table';
 import { parseVkVideoUrl } from '@/lib/content/vk';
 import { uploadImageFile } from '@/lib/admin/client';
 import { btnSecondary, btnPrimary, inputClass } from '@/components/admin/ui';
@@ -56,6 +57,20 @@ const VkVideo = Node.create({
         HTMLAttributes
       ),
     ];
+  },
+});
+
+// Врезка (выделенный блок) — в статье рендерится как .info-box.
+const InfoBox = Node.create({
+  name: 'infoBox',
+  group: 'block',
+  content: 'block+',
+  defining: true,
+  parseHTML() {
+    return [{ tag: 'div.info-box' }];
+  },
+  renderHTML({ HTMLAttributes }) {
+    return ['div', mergeAttributes(HTMLAttributes, { class: 'info-box' }), 0];
   },
 });
 
@@ -121,6 +136,10 @@ export default function TipTapEditor({
       Placeholder.configure({
         placeholder: 'Текст статьи. Используйте панель сверху для форматирования, фото, ссылок и видео VK...',
       }),
+      TableKit.configure({
+        table: { resizable: false },
+      }),
+      InfoBox,
       VkVideo,
     ],
     content: value || '<p></p>',
@@ -258,6 +277,45 @@ export default function TipTapEditor({
         >
           Код
         </ToolbarButton>
+        <ToolbarButton
+          title="Врезка (выделенный блок с акцентом)"
+          active={editor.isActive('infoBox')}
+          onClick={() => editor.chain().focus().toggleWrap('infoBox').run()}
+        >
+          Врезка
+        </ToolbarButton>
+        <ToolbarButton
+          title="Вставить таблицу 3×3"
+          active={editor.isActive('table')}
+          onClick={() =>
+            editor
+              .chain()
+              .focus()
+              .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
+              .run()
+          }
+        >
+          Таблица
+        </ToolbarButton>
+        {editor.isActive('table') && (
+          <>
+            <ToolbarButton title="Добавить строку ниже" onClick={() => editor.chain().focus().addRowAfter().run()}>
+              +строка
+            </ToolbarButton>
+            <ToolbarButton title="Добавить столбец справа" onClick={() => editor.chain().focus().addColumnAfter().run()}>
+              +столбец
+            </ToolbarButton>
+            <ToolbarButton title="Удалить текущую строку" onClick={() => editor.chain().focus().deleteRow().run()}>
+              −строка
+            </ToolbarButton>
+            <ToolbarButton title="Удалить текущий столбец" onClick={() => editor.chain().focus().deleteColumn().run()}>
+              −столбец
+            </ToolbarButton>
+            <ToolbarButton title="Удалить таблицу" onClick={() => editor.chain().focus().deleteTable().run()}>
+              Уд. таблицу
+            </ToolbarButton>
+          </>
+        )}
         <span className="w-px bg-white/10 mx-1" />
         <ToolbarButton
           title="Вставить ссылку"
