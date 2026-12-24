@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server';
 import { getAdminSession } from '@/lib/admin/auth';
-import { MAX_UPLOAD_BYTES, buildUploadPath, processImageUpload } from '@/lib/content/media';
+import {
+  IMAGE_PRESETS,
+  MAX_UPLOAD_BYTES,
+  buildUploadPath,
+  isUploadPreset,
+  processImageUpload,
+} from '@/lib/content/media';
 import { saveMediaFile } from '@/lib/content/storage';
 
 export const runtime = 'nodejs';
@@ -26,8 +32,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: 'Пустой файл' }, { status: 400 });
     }
 
+    const presetRaw = formData.get('preset');
+    const preset = isUploadPreset(presetRaw) ? presetRaw : undefined;
+    const presetOptions = preset ? IMAGE_PRESETS[preset] : {};
+
     const inputBuffer = Buffer.from(await file.arrayBuffer());
-    const processed = await processImageUpload(inputBuffer);
+    const processed = await processImageUpload(inputBuffer, presetOptions);
     const uploadPath = buildUploadPath(folder, file.name || 'image');
     const src = await saveMediaFile(uploadPath, processed.buffer, `media: загрузить ${file.name || 'image'}`);
 

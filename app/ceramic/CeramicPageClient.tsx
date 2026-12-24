@@ -14,20 +14,8 @@ import { usePromotions } from '@/contexts/PromotionsContext';
 import PromoBanner from '@/components/promo/PromoBanner';
 import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
 import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider';
+import { getSiteMedia } from '@/lib/content/site-media';
 import type { BeforeAfterItem } from '@/lib/content/schemas';
-
-const videoItems = [
-  {
-    title: 'Гидрофобный эффект',
-    url: 'https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239037&hash=fcdd6247d4c3aa76&hd=4&autoplay=1&loop=1&mute=1',
-    type: 'video' as const,
-  },
-  {
-    title: 'Глубина блеска',
-    url: '/images/gallery/RangeRover-ceramic/05.jpg',
-    type: 'image' as const,
-  },
-];
 
 const benefits = [
   {
@@ -83,6 +71,21 @@ export default function CeramicPageClient({ beforeAfterItems }: { beforeAfterIte
   const site = useSite();
   const { promotions } = usePromotions();
   const ceramicPrices = site.prices.ceramic;
+  const ceramicMedia = getSiteMedia(site.media).services.ceramic;
+  const videoItems = [
+    ...(ceramicMedia.video
+      ? [{ title: 'Гидрофобный эффект', url: ceramicMedia.video, type: 'video' as const }]
+      : []),
+    ...(ceramicMedia.extraImage?.src
+      ? [
+          {
+            title: ceramicMedia.extraImage.alt || 'Глубина блеска',
+            url: ceramicMedia.extraImage.src,
+            type: 'image' as const,
+          },
+        ]
+      : []),
+  ];
   const promos = promotions.filter((p) => p.services.includes('all') || p.services.includes('ceramic'));
 
   const handleBooking = (type?: 'base' | 'premium') => {
@@ -127,12 +130,14 @@ export default function CeramicPageClient({ beforeAfterItems }: { beforeAfterIte
                 <Button variant="outline" size="large" onClick={() => router.push('/gallery')}>Смотреть работы</Button>
               </div>
             </div>
-            <VkVideoPlayer
-              src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239037&hash=fcdd6247d4c3aa76&hd=4"
-              className="card-base overflow-hidden"
-              loading="eager"
-              title="Керамическое покрытие"
-            />
+            {ceramicMedia.video && (
+              <VkVideoPlayer
+                src={ceramicMedia.video}
+                className="card-base overflow-hidden"
+                loading="eager"
+                title="Керамическое покрытие"
+              />
+            )}
           </div>
         </div>
       </section>
@@ -166,6 +171,7 @@ export default function CeramicPageClient({ beforeAfterItems }: { beforeAfterIte
       </section>
 
       {/* Видео */}
+      {videoItems.length > 0 && (
       <section className="py-16 sm:py-20">
         <div className="container-custom">
           <Reveal className="mb-10 sm:mb-12">
@@ -204,6 +210,7 @@ export default function CeramicPageClient({ beforeAfterItems }: { beforeAfterIte
           </div>
         </div>
       </section>
+      )}
 
       {/* До/После */}
       {beforeAfterItems.length > 0 && (

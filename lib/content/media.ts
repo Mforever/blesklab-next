@@ -4,7 +4,29 @@ import sharp from 'sharp';
 
 export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
 const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif']);
-const ALLOWED_FOLDERS = new Set(['articles', 'gallery', 'reels', 'promotions', 'banners', 'uploads', 'before-after']);
+const ALLOWED_FOLDERS = new Set(['articles', 'gallery', 'reels', 'promotions', 'banners', 'uploads', 'before-after', 'site']);
+
+// Пресеты автоматической обработки под формат конкретного медиа-слота.
+export type UploadPreset = 'hero' | 'service' | 'og';
+
+export interface ImagePresetOptions {
+  width: number;
+  height: number;
+  quality: number;
+}
+
+export const IMAGE_PRESETS: Record<UploadPreset, ImagePresetOptions> = {
+  // Hero-фон: широкий 16:9
+  hero: { width: 1920, height: 1080, quality: 82 },
+  // Обложка услуги на главной и на страницах услуг: 16:10
+  service: { width: 1200, height: 750, quality: 82 },
+  // Превью для соцсетей: 1200×630
+  og: { width: 1200, height: 630, quality: 85 },
+};
+
+export function isUploadPreset(value: unknown): value is UploadPreset {
+  return typeof value === 'string' && value in IMAGE_PRESETS;
+}
 
 const TRANSLIT: Record<string, string> = {
   а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y',
@@ -31,7 +53,7 @@ export interface ProcessedImage {
 
 export async function processImageUpload(
   input: Buffer,
-  options: { maxWidth?: number; quality?: number } = {}
+  options: { maxWidth?: number; quality?: number; width?: number; height?: number } = {}
 ): Promise<ProcessedImage> {
   if (input.length === 0) throw new Error('Пустой файл');
   if (input.length > MAX_UPLOAD_BYTES) throw new Error('Файл больше 15 МБ');
@@ -45,8 +67,14 @@ export async function processImageUpload(
     throw new Error('Неподдерживаемый формат изображения. Разрешены JPG, PNG, WebP, AVIF, GIF');
   }
 
+  // Если заданы ширина и высота (пресет слота) — кроп по центру точно под нужный формат.
+  const resizeOptions =
+    options.width && options.height
+      ? { width: options.width, height: options.height, fit: 'cover' as const, position: 'centre' as const }
+      : { width: maxWidth, withoutEnlargement: true };
+
   const { data, info } = await image
-    .resize({ width: maxWidth, withoutEnlargement: true })
+    .resize(resizeOptions)
     .webp({ quality })
     .toBuffer({ resolveWithObject: true });
 

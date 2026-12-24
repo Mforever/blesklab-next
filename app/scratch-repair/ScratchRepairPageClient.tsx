@@ -14,6 +14,7 @@ import { useModalContext } from '@/contexts/ModalContext';
 import { usePromotions } from '@/contexts/PromotionsContext';
 import { useSite } from '@/contexts/SiteContext';
 import type { BeforeAfterItem } from '@/lib/content/schemas';
+import { getSiteMedia } from '@/lib/content/site-media';
 
 const problems = [
   {
@@ -93,6 +94,7 @@ export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAf
   const { promotions } = usePromotions();
   const site = useSite();
   const scratchPrices = site.prices.scratch_repair;
+  const scratchVideo = getSiteMedia(site.media).services.scratch_repair.video;
   const promos = promotions.filter((p) => p.services.includes('all') || p.services.includes('scratch_repair'));
 
   const handleBooking = () => {
@@ -129,12 +131,14 @@ export default function ScratchRepairPageClient({ beforeAfterItems }: { beforeAf
               </div>
             </div>
 
-            <VkVideoPlayer
-              src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4"
-              className="card-base overflow-hidden"
-              loading="eager"
-              title="Реставрация сколов и царапин"
-            />
+            {scratchVideo && (
+              <VkVideoPlayer
+                src={scratchVideo}
+                className="card-base overflow-hidden"
+                loading="eager"
+                title="Реставрация сколов и царапин"
+              />
+            )}
           </div>
         </div>
       </section>

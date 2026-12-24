@@ -437,5 +437,60 @@
         }
       ]
     }
+  },
+  "media": {
+    "ogImage": "/images/og-image.jpg",
+    "hero": {
+      "image": {
+        "src": "/images/hero-background.jpg",
+        "alt": ""
+      },
+      "video": ""
+    },
+    "services": {
+      "polish": {
+        "image": {
+          "src": "/images/before-after/polish-1/before.jpg",
+          "alt": "Полировка кузова"
+        },
+        "video": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4"
+      },
+      "ceramic": {
+        "image": {
+          "src": "/images/services/ceramic.jpg",
+          "alt": "Керамическое покрытие"
+        },
+        "video": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239037&hash=fcdd6247d4c3aa76&hd=4",
+        "extraImage": {
+          "src": "/images/gallery/RangeRover-ceramic/05.jpg",
+          "alt": "Глубина блеска"
+        }
+      },
+      "ppf": {
+        "image": {
+          "src": "/images/services/ppf.jpg",
+          "alt": "Бронирование плёнкой"
+        },
+        "video": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4",
+        "extraImage": {
+          "src": "/images/ppf/hydrophobic-effect.jpg",
+          "alt": "Гидрофобный эффект"
+        }
+      },
+      "scratch_repair": {
+        "image": {
+          "src": "/images/before-after/polish-1/before.jpg",
+          "alt": "Реставрация сколов и царапин"
+        },
+        "video": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4"
+      },
+      "pdr": {
+        "image": {
+          "src": "/images/gallery/2026/12/img-20261218-212936-6af1b82d.webp",
+          "alt": "PDR — удаление вмятин"
+        },
+        "video": ""
+      }
+    }
   }
 }

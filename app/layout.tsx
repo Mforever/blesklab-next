@@ -7,6 +7,7 @@ import { ModalProvider } from '@/contexts/ModalContext';
 import { SiteProvider } from '@/contexts/SiteContext';
 import { PromotionsProvider } from '@/contexts/PromotionsContext';
 import { getActivePromotions, getSiteSettings } from '@/lib/content/repository';
+import { getSiteMedia } from '@/lib/content/site-media';
 
 const montserrat = Montserrat({
   subsets: ['cyrillic', 'latin'],
@@ -17,6 +18,7 @@ const montserrat = Montserrat({
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = getSiteSettings();
+  const ogImage = getSiteMedia(site.media).ogImage;
   return {
     title: {
       default: `${site.name} — Детейлинг студия в ${site.addressCity}`,
@@ -46,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
         'Профессиональный детейлинг в Омске с 2016 года. Полировка, керамика, бронирование.',
       images: [
         {
-          url: '/images/og-image.jpg',
+          url: ogImage,
           width: 1200,
           height: 630,
           alt: site.name,
@@ -78,6 +80,10 @@ export default function RootLayout({
   const site = getSiteSettings();
   const activePromotions = getActivePromotions();
   const topPromo = activePromotions.find((promo) => promo.showInTopBar) || null;
+  const ogImage = getSiteMedia(site.media).ogImage;
+  const absoluteOgImage = /^https?:\/\//.test(ogImage)
+    ? ogImage
+    : `${site.url.replace(/\/$/, '')}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -85,7 +91,7 @@ export default function RootLayout({
     name: site.name,
     description:
       'Профессиональный детейлинг в Омске. Полировка, керамическое покрытие, бронирование плёнкой.',
-    image: `${site.url}/images/og-image.jpg`,
+    image: absoluteOgImage,
     telephone: site.phoneRaw,
     email: site.email,
     address: {

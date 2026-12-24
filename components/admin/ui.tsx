@@ -116,7 +116,7 @@ export function SlugInput({
   );
 }
 
-function useUpload(folder: string) {
+function useUpload(folder: string, preset?: string) {
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingCallback = useRef<((src: string) => void) | null>(null);
   const previewUrlRef = useRef<string | null>(null);
@@ -152,7 +152,7 @@ function useUpload(folder: string) {
     setUploading(true);
     setError('');
     try {
-      const result = await uploadImageFile(file, folder);
+      const result = await uploadImageFile(file, folder, preset);
       // Локальное превью: файл попадёт на сервер только после деплоя,
       // поэтому показываем выбранное изображение сразу из памяти браузера.
       revokePreview();
@@ -196,14 +196,16 @@ export function ImageRefField({
   onChange,
   folder,
   hint,
+  preset,
 }: {
   label: string;
   value: { src: string; alt: string };
   onChange: (value: { src: string; alt: string }) => void;
   folder: string;
   hint?: string;
+  preset?: string;
 }) {
-  const { uploadButton, fileInput, error, previewSrc, clearPreview } = useUpload(folder);
+  const { uploadButton, fileInput, error, previewSrc, clearPreview } = useUpload(folder, preset);
   const [failedSrc, setFailedSrc] = useState('');
   const displaySrc = value.src ? previewSrc || value.src : '';
   const failed = !!displaySrc && failedSrc === displaySrc;
@@ -260,14 +262,16 @@ export function ImageUrlField({
   onChange,
   folder,
   hint,
+  preset,
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   folder: string;
   hint?: string;
+  preset?: string;
 }) {
-  const { uploadButton, fileInput, error, previewSrc, clearPreview } = useUpload(folder);
+  const { uploadButton, fileInput, error, previewSrc, clearPreview } = useUpload(folder, preset);
   const [failedSrc, setFailedSrc] = useState('');
   const displaySrc = value ? previewSrc || value : '';
   const failed = !!displaySrc && failedSrc === displaySrc;

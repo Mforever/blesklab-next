@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import {
   Field,
+  ImageRefField,
+  ImageUrlField,
   Notice,
   PageHeader,
   Panel,
@@ -13,26 +15,39 @@ import {
   labelClass,
 } from '@/components/admin/ui';
 import { getSiteSettingsAdmin, saveSiteSettingsAdmin } from '@/lib/admin/client';
+import { getSiteMedia, SERVICE_MEDIA_KEYS } from '@/lib/content/site-media';
 import type {
   CeramicPrice,
   PdrPrice,
   PolishPrice,
   PpfPrice,
   ScratchRepairPrice,
+  ServiceMedia,
+  ServiceMediaKey,
+  SiteMedia,
   SiteSettings,
 } from '@/lib/content/schemas';
 
-type Tab = 'contacts' | 'socials' | 'polish' | 'ceramic' | 'ppf' | 'pdr' | 'scratch_repair';
+type Tab = 'contacts' | 'socials' | 'media' | 'polish' | 'ceramic' | 'ppf' | 'pdr' | 'scratch_repair';
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'contacts', label: 'Контакты и реквизиты' },
   { id: 'socials', label: 'Соцсети и Instagram' },
+  { id: 'media', label: 'Медиа' },
   { id: 'polish', label: 'Цены: полировка' },
   { id: 'ceramic', label: 'Цены: керамика' },
   { id: 'ppf', label: 'Цены: бронирование PPF' },
   { id: 'pdr', label: 'Цены: PDR' },
   { id: 'scratch_repair', label: 'Цены: реставрация' },
 ];
+
+const SERVICE_MEDIA_TITLES: Record<ServiceMediaKey, string> = {
+  polish: 'Полировка кузова',
+  ceramic: 'Керамическое покрытие',
+  ppf: 'Бронирование плёнкой',
+  scratch_repair: 'Реставрация сколов и царапин',
+  pdr: 'PDR — удаление вмятин',
+};
 
 export default function AdminSettingsPage() {
   const [site, setSite] = useState<SiteSettings | null>(null);
@@ -83,6 +98,17 @@ export default function AdminSettingsPage() {
     );
   };
 
+  const patchMedia = (updater: (m: SiteMedia) => SiteMedia) => {
+    setSite((prev) => (prev ? { ...prev, media: updater(getSiteMedia(prev.media)) } : prev));
+  };
+
+  const patchServiceMedia = (key: ServiceMediaKey, updater: (m: ServiceMedia) => ServiceMedia) => {
+    patchMedia((m) => ({
+      ...m,
+      services: { ...m.services, [key]: updater(m.services[key]) },
+    }));
+  };
+
   const handleSave = async () => {
     if (!site || saving) return;
     setError('');
@@ -108,6 +134,7 @@ export default function AdminSettingsPage() {
   }
 
   const ppfCategories = Object.entries(site.prices.ppf.categories || {});
+  const media = getSiteMedia(site.media);
 
   return (
     <div>
@@ -320,6 +347,90 @@ export default function AdminSettingsPage() {
                   </button>
                 </div>
               ))}
+            </Panel>
+          </div>
+        )}
+
+        {tab === 'media' && (
+          <div className="space-y-4">
+            <Panel className="space-y-4">
+              <h2 className="font-semibold">Hero (главный экран)</h2>
+              <ImageRefField
+                label="Фоновое изображение Hero"
+                value={media.hero.image}
+                onChange={(image) => patchMedia((m) => ({ ...m, hero: { ...m.hero, image } }))}
+                folder="site"
+                preset="hero"
+                hint="Формат 16:9. При загрузке автоматически обрезается под 1920×1080 и сохраняется в WebP."
+              />
+              <Field
+                label="Ссылка на VK-видео (необязательно)"
+                hint="Если задана — на фоне Hero вместо фото проигрывается видео (автозапуск, зацикливание, без звука)."
+              >
+                <input
+                  className={inputClass}
+                  value={media.hero.video}
+                  onChange={(e) => patchMedia((m) => ({ ...m, hero: { ...m.hero, video: e.target.value } }))}
+                  placeholder="https://vkvideo.ru/video_ext.php?oid=...&id=...&hash=..."
+                />
+              </Field>
+            </Panel>
+
+            <Panel className="space-y-4">
+              <h2 className="font-semibold">Превью для соцсетей (Open Graph)</h2>
+              <ImageUrlField
+                label="OG-изображение"
+                value={media.ogImage}
+                onChange={(ogImage) => patchMedia((m) => ({ ...m, ogImage }))}
+                folder="site"
+                preset="og"
+                hint="Формат 1200×630. Используется в анонсах в соцсетях, мессенджерах и на странице «Советы»."
+              />
+            </Panel>
+
+            <Panel className="space-y-4">
+              <h2 className="font-semibold">Услуги: обложки на главной и видео на страницах</h2>
+              <p className="text-[11px] text-text-secondary/50">
+                Обложки автоматически приводятся к формату 16:10 (1200×750, WebP). Видео — ссылка на VK Видео
+                (video_ext.php); пустое поле скрывает плеер на странице услуги.
+              </p>
+              {SERVICE_MEDIA_KEYS.map((key) => {
+                const svc = media.services[key];
+                return (
+                  <div key={key} className="space-y-4 bg-bg-secondary p-3 sm:p-4 rounded-xl border border-white/10">
+                    <h3 className="font-semibold text-sm">{SERVICE_MEDIA_TITLES[key]}</h3>
+                    <ImageRefField
+                      label="Обложка услуги на главной"
+                      value={svc.image}
+                      onChange={(image) => patchServiceMedia(key, (m) => ({ ...m, image }))}
+                      folder="site"
+                      preset="service"
+                    />
+                    <Field label="Ссылка на VK-видео для страницы услуги">
+                      <input
+                        className={inputClass}
+                        value={svc.video}
+                        onChange={(e) => patchServiceMedia(key, (m) => ({ ...m, video: e.target.value }))}
+                        placeholder="https://vkvideo.ru/video_ext.php?oid=...&id=...&hash=..."
+                      />
+                    </Field>
+                    {(key === 'ceramic' || key === 'ppf') && (
+                      <ImageRefField
+                        label="Доп. фото в блоке «Видео» на странице услуги"
+                        value={svc.extraImage ?? { src: '', alt: '' }}
+                        onChange={(extraImage) =>
+                          patchServiceMedia(key, (m) => ({
+                            ...m,
+                            extraImage: extraImage.src.trim() ? extraImage : undefined,
+                          }))
+                        }
+                        folder="site"
+                        preset="service"
+                      />
+                    )}
+                  </div>
+                );
+              })}
             </Panel>
           </div>
         )}

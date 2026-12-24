@@ -15,6 +15,8 @@ import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider';
 import type { BeforeAfterItem } from '@/lib/content/schemas';
 import { useModalContext } from '@/contexts/ModalContext';
 import { usePromotions } from '@/contexts/PromotionsContext';
+import { useSite } from '@/contexts/SiteContext';
+import { getSiteMedia } from '@/lib/content/site-media';
 
 const benefits = [
   {
@@ -112,6 +114,8 @@ export default function PPFPageClient({ beforeAfterItems }: { beforeAfterItems: 
   const router = useRouter();
   const { openModal } = useModalContext();
   const { promotions } = usePromotions();
+  const site = useSite();
+  const ppfMedia = getSiteMedia(site.media).services.ppf;
   const [selectedZones, setSelectedZones] = useState<string[]>([]);
   const [totalPrice, setTotalPrice] = useState(0);
   const [bonus, setBonus] = useState<string | undefined>();
@@ -168,12 +172,14 @@ export default function PPFPageClient({ beforeAfterItems }: { beforeAfterItems: 
               </div>
             </div>
 
-            <VkVideoPlayer
-              src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4"
-              className="card-base overflow-hidden"
-              loading="eager"
-              title="Бронирование плёнкой"
-            />
+            {ppfMedia.video && (
+              <VkVideoPlayer
+                src={ppfMedia.video}
+                className="card-base overflow-hidden"
+                loading="eager"
+                title="Бронирование плёнкой"
+              />
+            )}
           </div>
         </div>
       </section>
@@ -207,6 +213,7 @@ export default function PPFPageClient({ beforeAfterItems }: { beforeAfterItems: 
       </section>
 
       {/* Видео */}
+      {(ppfMedia.video || ppfMedia.extraImage?.src) && (
       <section className="py-16 sm:py-20">
         <div className="container-custom">
           <Reveal className="mb-10 sm:mb-12">
@@ -218,35 +225,37 @@ export default function PPFPageClient({ beforeAfterItems }: { beforeAfterItems: 
           </Reveal>
 
           <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-            <Reveal>
-              <div className="card-base relative overflow-hidden">
-                <VkVideoPlayer
-                  src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4"
-                  title="Самовосстановление царапин"
-                />
-                <div className="pointer-events-none absolute bottom-4 left-4 z-20 rounded-lg bg-black/50 px-3 py-1.5 backdrop-blur-sm">
-                  <span className="text-xs text-white">Самовосстановление царапин</span>
+            {ppfMedia.video && (
+              <Reveal>
+                <div className="card-base relative overflow-hidden">
+                  <VkVideoPlayer src={ppfMedia.video} title="Самовосстановление царапин" />
+                  <div className="pointer-events-none absolute bottom-4 left-4 z-20 rounded-lg bg-black/50 px-3 py-1.5 backdrop-blur-sm">
+                    <span className="text-xs text-white">Самовосстановление царапин</span>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            )}
 
-            <Reveal delay={0.08}>
-              <div className="card-base relative aspect-video overflow-hidden bg-black">
-                <Image
-                  src="/images/ppf/hydrophobic-effect.jpg"
-                  alt="Гидрофобный эффект"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 448px"
-                />
-                <div className="absolute bottom-4 left-4 z-20 rounded-lg bg-black/50 px-3 py-1.5 backdrop-blur-sm">
-                  <span className="text-xs text-white">Гидрофобный эффект</span>
+            {ppfMedia.extraImage?.src && (
+              <Reveal delay={0.08}>
+                <div className="card-base relative aspect-video overflow-hidden bg-black">
+                  <Image
+                    src={ppfMedia.extraImage.src}
+                    alt={ppfMedia.extraImage.alt || 'Гидрофобный эффект'}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 448px"
+                  />
+                  <div className="absolute bottom-4 left-4 z-20 rounded-lg bg-black/50 px-3 py-1.5 backdrop-blur-sm">
+                    <span className="text-xs text-white">{ppfMedia.extraImage.alt || 'Гидрофобный эффект'}</span>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            )}
           </div>
         </div>
       </section>
+      )}
 
       {/* До/После */}
       {beforeAfterItems.length > 0 && (

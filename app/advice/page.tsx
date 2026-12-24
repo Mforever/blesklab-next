@@ -1,6 +1,7 @@
 // app/advice/page.tsx
 import { getArticleStatsForSlugs } from '@/lib/content/article-stats';
 import { getActivePromotions, getAllArticles, getSiteSettings } from '@/lib/content/repository';
+import { getSiteMedia } from '@/lib/content/site-media';
 import AdvicePageClient from './AdvicePageClient';
 import type { Metadata } from 'next';
 
@@ -12,8 +13,9 @@ export function generateMetadata(): Metadata {
   const url = `${base}/advice`;
   const title = 'Советы по детейлингу в Омске';
   const description = `Полезные статьи от детейлинг-студии «${site.name}» в ${site.addressCity}: уход за кузовом, полировка, керамика, бронирование и реставрация.`;
+  const ogImage = getSiteMedia(site.media).ogImage;
   const image = {
-    url: `${base}/images/og-image.jpg`,
+    url: /^https?:\/\//.test(ogImage) ? ogImage : `${base}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`,
     width: 1200,
     height: 630,
     alt: site.name,

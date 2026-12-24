@@ -5,6 +5,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { cubicBezier, motion, useReducedMotion, type Variants } from 'framer-motion';
 import Icon from '@/components/ui/Icon';
+import { withVkPlaybackParams } from '@/components/ui/VkVideoPlayer';
+import { useSite } from '@/contexts/SiteContext';
+import { getSiteMedia } from '@/lib/content/site-media';
 
 const EASE_OUT = cubicBezier(0.22, 1, 0.36, 1);
 
@@ -37,6 +40,8 @@ const outlineButtonClass =
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
+  const site = useSite();
+  const heroMedia = getSiteMedia(site.media).hero;
 
   return (
     <section className="relative flex min-h-[90svh] items-center overflow-hidden">
@@ -47,15 +52,27 @@ export default function Hero() {
         animate={reduceMotion ? undefined : { scale: 1.05 }}
         transition={{ duration: 20, ease: 'easeOut' }}
       >
-        <Image
-          src="/images/hero-background.jpg"
-          alt=""
-          fill
-          className="object-cover object-right brightness-[0.82] saturate-[0.8]"
-          priority
-          fetchPriority="high"
-          sizes="100vw"
-        />
+        {heroMedia.video ? (
+          <iframe
+            src={withVkPlaybackParams(heroMedia.video)}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            frameBorder="0"
+            title=""
+            aria-hidden="true"
+            tabIndex={-1}
+          />
+        ) : (
+          <Image
+            src={heroMedia.image.src}
+            alt={heroMedia.image.alt}
+            fill
+            className="object-cover object-right brightness-[0.82] saturate-[0.8]"
+            priority
+            fetchPriority="high"
+            sizes="100vw"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-r from-bg-primary/92 via-bg-primary/72 to-bg-primary/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-primary via-transparent to-transparent lg:hidden" />
         <div

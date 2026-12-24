@@ -16,6 +16,28 @@ export const imageRefSchema = z.object({
   alt: z.string().trim().max(300).default(''),
 });
 
+// Медиа-слоты услуг и общие медиа сайта (редактируются в Настройках сайта → Медиа)
+export const serviceMediaSchema = z.object({
+  image: imageRefSchema,
+  video: z.string().trim().max(700).default(''),
+  extraImage: imageRefSchema.optional(),
+});
+
+export const siteMediaSchema = z.object({
+  ogImage: z.string().trim().default('/images/og-image.jpg'),
+  hero: z.object({
+    image: imageRefSchema,
+    video: z.string().trim().max(700).default(''),
+  }),
+  services: z.object({
+    polish: serviceMediaSchema,
+    ceramic: serviceMediaSchema,
+    ppf: serviceMediaSchema,
+    scratch_repair: serviceMediaSchema,
+    pdr: serviceMediaSchema,
+  }),
+});
+
 export const statusSchema = z.enum(['draft', 'published']);
 export const publicationStatusSchema = z.enum(['draft', 'published', 'archived']);
 
@@ -302,9 +324,13 @@ export const siteSettingsSchema = z.object({
     pdr: pdrPriceSchema,
     scratch_repair: scratchRepairPriceSchema,
   }),
+  media: siteMediaSchema.optional(),
 });
 
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;
+export type SiteMedia = z.infer<typeof siteMediaSchema>;
+export type ServiceMedia = z.infer<typeof serviceMediaSchema>;
+export type ServiceMediaKey = 'polish' | 'ceramic' | 'ppf' | 'scratch_repair' | 'pdr';
 export type PolishPrice = z.infer<typeof polishPriceSchema>;
 export type CeramicPrice = z.infer<typeof ceramicPriceSchema>;
 export type PpfPrice = z.infer<typeof ppfPriceSchema>;

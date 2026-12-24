@@ -14,6 +14,7 @@ import PromoBanner from '@/components/promo/PromoBanner';
 import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
 import PhotoEstimateForm from '@/components/forms/PhotoEstimateForm';
 import type { BeforeAfterItem } from '@/lib/content/schemas';
+import { getSiteMedia } from '@/lib/content/site-media';
 
 const benefits = [
   {
@@ -75,6 +76,7 @@ export default function PolishPageClient({ beforeAfterItems }: { beforeAfterItem
   const site = useSite();
   const { promotions } = usePromotions();
   const polishPrices = site.prices.polish;
+  const polishVideo = getSiteMedia(site.media).services.polish.video;
   const promos = promotions.filter((p) => p.services.includes('all') || p.services.includes('polish'));
 
   const prices = [
@@ -119,12 +121,14 @@ export default function PolishPageClient({ beforeAfterItems }: { beforeAfterItem
                 <Button variant="outline" size="large" onClick={() => router.push('/gallery')}>Смотреть работы</Button>
               </div>
             </div>
-            <VkVideoPlayer
-              src="https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4"
-              className="card-base overflow-hidden"
-              loading="eager"
-              title="Полировка кузова — процесс"
-            />
+            {polishVideo && (
+              <VkVideoPlayer
+                src={polishVideo}
+                className="card-base overflow-hidden"
+                loading="eager"
+                title="Полировка кузова — процесс"
+              />
+            )}
           </div>
         </div>
       </section>

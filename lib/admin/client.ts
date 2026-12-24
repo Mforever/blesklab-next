@@ -108,11 +108,13 @@ export async function saveSiteSettingsAdmin(
 
 export async function uploadImageFile(
   file: File,
-  folder: string
+  folder: string,
+  preset?: string
 ): Promise<{ src: string; width: number; height: number }> {
   const formData = new FormData();
   formData.append('file', file);
   formData.append('folder', folder);
+  if (preset) formData.append('preset', preset);
   return apiRequest<{ src: string; width: number; height: number }>('/api/admin/upload', {
     method: 'POST',
     body: formData,

@@ -1,9 +1,14 @@
 // components/home/Services.tsx
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import Icon from '@/components/ui/Icon';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
+import { useSite } from '@/contexts/SiteContext';
+import { getSiteMedia } from '@/lib/content/site-media';
+import type { ServiceMediaKey } from '@/lib/content/schemas';
 
 const services = [
   {
@@ -74,6 +79,9 @@ const services = [
 ];
 
 export default function Services() {
+  const site = useSite();
+  const media = getSiteMedia(site.media);
+
   return (
     <section className="section-surface section-surface-reverse overflow-hidden bg-bg-secondary py-16 sm:py-20" id="services">
       <div className="container-custom">
@@ -86,7 +94,11 @@ export default function Services() {
         </Reveal>
 
         <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-4 sm:gap-5">
-          {services.map((service, index) => (
+          {services.map((service, index) => {
+            const serviceMedia = media.services[service.id as ServiceMediaKey];
+            const imageSrc = serviceMedia?.image?.src || service.image;
+            const imageAlt = serviceMedia?.image?.alt || service.title;
+            return (
             <Reveal
               key={service.id}
               delay={index * 0.05}
@@ -96,8 +108,8 @@ export default function Services() {
                 {/* Фото */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <Image
-                    src={service.image}
-                    alt={service.title}
+                    src={imageSrc}
+                    alt={imageAlt}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 20vw"
@@ -137,7 +149,8 @@ export default function Services() {
                 </div>
               </div>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
