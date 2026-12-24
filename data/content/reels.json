@@ -22,14 +22,18 @@
     "slug": "4",
     "title": "Гидрофобный эффект керамики: вода скатывается шариками",
     "description": "Льём воду на капот с керамикой Hendlex FC8. Угол 115° — грязь не прилипает, авто всегда чистое",
-    "videoUrl": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239037&hash=fcdd6247d4c3aa76&hd=4&autoplay=1&loop=1&mute=1",
+    "videoUrl": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239037&hash=fcdd6247d4c3aa76&hd=4",
     "duration": 35,
     "views": 0,
     "likes": 0,
     "service": "Керамика",
     "date": "2026-05-01",
     "status": "published",
-    "order": 1
+    "order": 1,
+    "thumbnail": {
+      "src": "/images/reels/2026/12/water-effect-6ea555be.webp",
+      "alt": "Гидрофобный эффект керамики: вода скатывается шариками"
+    }
   },
   {
     "id": "7",
