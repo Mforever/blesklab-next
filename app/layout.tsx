@@ -1,6 +1,5 @@
 // app/layout.tsx
 import type { Metadata } from 'next';
-import { Montserrat } from 'next/font/google';
 import './globals.css';
 import SiteChrome from '@/components/layout/SiteChrome';
 import { ModalProvider } from '@/contexts/ModalContext';
@@ -8,13 +7,6 @@ import { SiteProvider } from '@/contexts/SiteContext';
 import { PromotionsProvider } from '@/contexts/PromotionsContext';
 import { getActivePromotions, getSiteSettings } from '@/lib/content/repository';
 import { getSiteMedia } from '@/lib/content/site-media';
-
-const montserrat = Montserrat({
-  subsets: ['cyrillic', 'latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-montserrat',
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = getSiteSettings();
@@ -119,7 +111,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="ru" className={montserrat.variable}>
+    <html lang="ru">
       <head>
         <link rel="icon" type="image/svg+xml" href="/images/logo/logo.svg" />
         <link rel="icon" type="image/png" sizes="32x32" href="/images/logo/favicon-32x32.png" />
