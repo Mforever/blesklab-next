@@ -11,7 +11,11 @@
     "service": "Полировка",
     "date": "2026-05-01",
     "status": "published",
-    "order": 0
+    "order": 0,
+    "thumbnail": {
+      "src": "/images/reels/2026/12/i-6a16cc4e.webp",
+      "alt": "Убираем глубокие царапины: до и после"
+    }
   },
   {
     "id": "4",
