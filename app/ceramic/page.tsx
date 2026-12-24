@@ -1,6 +1,7 @@
 // app/ceramic/page.tsx
 import CeramicPageClient from './CeramicPageClient';
 import type { Metadata } from 'next';
+import { getBeforeAfterByService } from '@/lib/content/repository';
 
 export const metadata: Metadata = {
   title: 'Керамическое покрытие в Омске — от 24 000 ₽',
@@ -17,5 +18,6 @@ export const metadata: Metadata = {
 };
 
 export default function CeramicPage() {
-  return <CeramicPageClient />;
+  const beforeAfter = getBeforeAfterByService('ceramic');
+  return <CeramicPageClient beforeAfterItems={beforeAfter} />;
 }

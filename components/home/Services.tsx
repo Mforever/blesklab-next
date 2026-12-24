@@ -11,7 +11,7 @@ const services = [
     title: 'Полировка кузова',
     badge: 'Восстановление ЛКП',
     description: 'Удаляем царапины, голограммы и паутину. Возвращаем глубину цвета и зеркальный блеск.',
-    image: '/images/services/polish.jpg',
+    image: '/images/before-after/polish-1/before.jpg',
     href: '/polish',
     features: [
       'Эксцентриковая машинка RUPES — безопасно для ЛКП',
@@ -50,7 +50,7 @@ const services = [
     title: 'Реставрация сколов и царапин',
     badge: 'Без перекраски',
     description: 'Убираем сколы и глубокие царапины без перекраски детали. Подбираем краску по коду и сохраняем заводской лак.',
-    image: '/images/before-after/scratch-1/after.jpg',
+    image: '/images/before-after/polish-1/before.jpg',
     href: '/scratch-repair',
     features: [
       'Подбор краски по коду автомобиля',
@@ -63,7 +63,7 @@ const services = [
     title: 'PDR — удаление вмятин',
     badge: 'Без покраски',
     description: 'Убираем вмятины от града и парковки без покраски и шпатлёвки. Заводской лак остаётся целым.',
-    image: '/images/services/polish.jpg',
+    image: '/images/gallery/2026/12/img-20261218-212936-6af1b82d.webp',
     href: '/pdr',
     features: [
       'Сохраняем заводское лакокрасочное покрытие',

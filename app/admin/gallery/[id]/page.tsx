@@ -308,6 +308,9 @@ export default function AdminProjectEditorPage() {
                   + Добавить фото
                 </button>
               </div>
+              <p className="text-[11px] text-text-secondary/60">
+                Горизонтальные фото 4:3, 1600–3000 px по длинной стороне, без надписей и коллажей. Для полного кейса — 6–8 фото: до, процесс, результат, детали.
+              </p>
               {project.photos.map((photo, index) => (
                 <div key={index} className="bg-bg-secondary rounded-xl p-3 sm:p-4 border border-white/10 space-y-3 min-w-0">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -359,6 +362,9 @@ export default function AdminProjectEditorPage() {
                   + Добавить пару
                 </button>
               </div>
+              <p className="text-[11px] text-text-secondary/60">
+                Формат 16:10, одинаковые ракурс, свет и кроп. Для кейса достаточно 2–3 пар; подписи «До/После» сайт добавит сам.
+              </p>
               {(project.beforeAfter || []).length === 0 && (
                 <p className="text-text-secondary text-xs">
                   Добавьте пары «до/после», чтобы показать результат на странице кейса.
@@ -457,6 +463,7 @@ export default function AdminProjectEditorPage() {
                 value={project.cover}
                 onChange={(v) => update('cover', v)}
                 folder="gallery"
+                hint="Горизонтальная 4:3 или 3:2, 1600–3000 px. Авто держите в центре с запасом по краям: обложка обрезается в 16:10, 4:5 и 16:9."
               />
             </Panel>
 
@@ -469,7 +476,7 @@ export default function AdminProjectEditorPage() {
                   placeholder="https://vkvideo.ru/video-..."
                 />
                 <p className="text-[11px] text-text-secondary/50 mt-1">
-                  Ссылка на ролик VK Видео. При сохранении преобразуется в embed-ссылку.
+                  Горизонтальный ролик 16:9, 1080p, 20–40 сек. Ссылка на VK Видео при сохранении преобразуется в embed-ссылку.
                 </p>
               </Field>
             </Panel>

@@ -206,7 +206,7 @@ export default function AdminReelEditorPage() {
               </Field>
               <Field
                 label="Ссылка на VK Видео *"
-                hint="Можно вставить обычную ссылку на ролик или готовую embed-ссылку video_ext.php."
+                hint="Вертикальный ролик 9:16, 1080×1920, 20–40 сек. Одна карточка — одна уникальная ссылка. Можно вставить обычную ссылку на ролик или готовую embed-ссылку video_ext.php."
               >
                 <input
                   className={inputClass}
@@ -241,7 +241,7 @@ export default function AdminReelEditorPage() {
                 </select>
               </Field>
               <div className="grid grid-cols-2 gap-3">
-                <Field label="Длительность, сек">
+                <Field label="Длительность, сек" hint="Точно как в ролике">
                   <input
                     type="number"
                     min={1}
@@ -308,7 +308,7 @@ export default function AdminReelEditorPage() {
                 />
               </div>
               <p className="text-[11px] text-text-secondary/50">
-                Если обложка не задана, будет использован превью-фон ролика.
+                Обложка 9:16 (1080×1920) — кадр из этого же ролика без текста. Если обложка не задана, в неактивной карточке будет пустая градиентная заглушка.
               </p>
             </Panel>
           </div>

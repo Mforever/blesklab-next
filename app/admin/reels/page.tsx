@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { deleteCollectionItem, listCollection } from '@/lib/admin/client';
 import { PageHeader, Panel, Notice, btnPrimary, btnDanger, btnSecondary } from '@/components/admin/ui';
@@ -29,6 +29,16 @@ export default function AdminReelsPage() {
       active = false;
     };
   }, []);
+
+  const videoUsage = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of items) {
+      const key = item.videoUrl.trim().toLowerCase();
+      if (!key) continue;
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    return counts;
+  }, [items]);
 
   const handleDelete = async (item: ReelRecord) => {
     if (!window.confirm(`Удалить видео «${item.title}»?`)) return;
@@ -62,14 +72,23 @@ export default function AdminReelsPage() {
         </div>
       )}
 
-      <Panel>
+      <Notice type="info">
+        <span className="block space-y-1">
+          <span className="block">Вертикальные ролики 9:16, 1080×1920, 20–40 сек. Одна карточка — одна уникальная ссылка VK Видео.</span>
+          <span className="block">Длительность должна совпадать с роликом: карточка переключается через длительность + 0,5 сек. Обложка — кадр 9:16 из этого же ролика без текста.</span>
+        </span>
+      </Notice>
+
+      <Panel className="mt-4">
         {loading ? (
           <p className="text-text-secondary text-sm">Загрузка...</p>
         ) : items.length === 0 ? (
           <p className="text-text-secondary text-sm">Видео пока нет.</p>
         ) : (
           <div className="space-y-2">
-            {items.map((reel) => (
+            {items.map((reel) => {
+              const usage = videoUsage.get(reel.videoUrl.trim().toLowerCase()) || 0;
+              return (
               <div
                 key={reel.id}
                 className="flex flex-col sm:flex-row sm:items-center gap-3 bg-bg-secondary rounded-xl p-3 border border-white/10"
@@ -101,6 +120,16 @@ export default function AdminReelsPage() {
                     <span className="text-[11px] text-text-secondary/50">
                       {reel.duration} сек · порядок {reel.order}
                     </span>
+                    {!reel.thumbnail?.src && (
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-yellow-500/10 text-yellow-300 border border-yellow-500/20">
+                        нет обложки
+                      </span>
+                    )}
+                    {usage > 1 && (
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-yellow-500/10 text-yellow-300 border border-yellow-500/20">
+                        дубль видео ×{usage}
+                      </span>
+                    )}
                   </div>
                   <Link
                     href={`/admin/reels/${reel.id}`}
@@ -126,7 +155,8 @@ export default function AdminReelsPage() {
                   </button>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </Panel>

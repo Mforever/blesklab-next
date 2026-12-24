@@ -13,6 +13,8 @@ import { useSite } from '@/contexts/SiteContext';
 import { usePromotions } from '@/contexts/PromotionsContext';
 import PromoBanner from '@/components/promo/PromoBanner';
 import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
+import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider';
+import type { BeforeAfterItem } from '@/lib/content/schemas';
 
 const videoItems = [
   {
@@ -22,7 +24,7 @@ const videoItems = [
   },
   {
     title: 'Глубина блеска',
-    url: '/images/ceramic/depth-shine.jpg',
+    url: '/images/gallery/RangeRover-ceramic/05.jpg',
     type: 'image' as const,
   },
 ];
@@ -75,7 +77,7 @@ const steps = [
   { number: '05', title: 'Кристаллизация', description: 'Покрытие сохнет 10–12 часов, после чего автомобиль готов к выдаче' },
 ];
 
-export default function CeramicPageClient() {
+export default function CeramicPageClient({ beforeAfterItems }: { beforeAfterItems: BeforeAfterItem[] }) {
   const router = useRouter();
   const { openModal } = useModalContext();
   const site = useSite();
@@ -202,6 +204,22 @@ export default function CeramicPageClient() {
           </div>
         </div>
       </section>
+
+      {/* До/После */}
+      {beforeAfterItems.length > 0 && (
+        <section className="py-16 sm:py-20">
+          <div className="container-custom">
+            <Reveal className="mb-8 sm:mb-10">
+              <SectionHeading
+                eyebrow="Результат"
+                title="До / После"
+                description="Передвигайте ползунок, чтобы увидеть разницу"
+              />
+            </Reveal>
+            <BeforeAfterSlider items={beforeAfterItems} />
+          </div>
+        </section>
+      )}
 
       {/* Материалы */}
       <section className="section-surface bg-bg-secondary py-16 sm:py-20">

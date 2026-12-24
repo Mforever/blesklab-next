@@ -11,6 +11,8 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import CarProtectionCalculator from '@/components/ppf/CarProtectionCalculator';
 import PromoBanner from '@/components/promo/PromoBanner';
 import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
+import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider';
+import type { BeforeAfterItem } from '@/lib/content/schemas';
 import { useModalContext } from '@/contexts/ModalContext';
 import { usePromotions } from '@/contexts/PromotionsContext';
 
@@ -106,7 +108,7 @@ const films = [
   },
 ];
 
-export default function PPFPageClient() {
+export default function PPFPageClient({ beforeAfterItems }: { beforeAfterItems: BeforeAfterItem[] }) {
   const router = useRouter();
   const { openModal } = useModalContext();
   const { promotions } = usePromotions();
@@ -245,6 +247,22 @@ export default function PPFPageClient() {
           </div>
         </div>
       </section>
+
+      {/* До/После */}
+      {beforeAfterItems.length > 0 && (
+        <section className="py-16 sm:py-20">
+          <div className="container-custom">
+            <Reveal className="mb-8 sm:mb-10">
+              <SectionHeading
+                eyebrow="Результат"
+                title="До / После"
+                description="Передвигайте ползунок, чтобы увидеть разницу"
+              />
+            </Reveal>
+            <BeforeAfterSlider items={beforeAfterItems} />
+          </div>
+        </section>
+      )}
 
       {/* Материалы */}
       <section className="section-surface bg-bg-secondary py-16 sm:py-20">

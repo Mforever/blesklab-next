@@ -1,6 +1,7 @@
 // app/ppf/page.tsx
 import PPFPageClient from './PPFPageClient';
 import type { Metadata } from 'next';
+import { getBeforeAfterByService } from '@/lib/content/repository';
 
 export const metadata: Metadata = {
   title: 'Бронирование авто плёнкой в Омске — цены и калькулятор',
@@ -17,5 +18,6 @@ export const metadata: Metadata = {
 };
 
 export default function PPFPage() {
-  return <PPFPageClient />;
+  const beforeAfter = getBeforeAfterByService('ppf');
+  return <PPFPageClient beforeAfterItems={beforeAfter} />;
 }

@@ -14,34 +14,6 @@
     "order": 0
   },
   {
-    "id": "2",
-    "slug": "2",
-    "title": "Голограммы после гаражной полировки: исправляем",
-    "description": "Авто после дешёвой полировки — все в голограммах. Показываем фонариком. Убираем правильно за 1 час",
-    "videoUrl": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4",
-    "duration": 50,
-    "views": 0,
-    "likes": 0,
-    "service": "Полировка",
-    "date": "2026-05-01",
-    "status": "published",
-    "order": 1
-  },
-  {
-    "id": "3",
-    "slug": "3",
-    "title": "Предпродажная подготовка: +15% к цене авто",
-    "description": "Мутный кузов → глубокая полировка → яркий блеск. Как поднять стоимость авто перед продажей за 2 часа",
-    "videoUrl": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239036&hash=02a25e6b45df8abe&hd=4",
-    "duration": 45,
-    "views": 0,
-    "likes": 0,
-    "service": "Полировка",
-    "date": "2026-05-01",
-    "status": "published",
-    "order": 2
-  },
-  {
     "id": "4",
     "slug": "4",
     "title": "Гидрофобный эффект керамики: вода скатывается шариками",
@@ -53,35 +25,7 @@
     "service": "Керамика",
     "date": "2026-05-01",
     "status": "published",
-    "order": 3
-  },
-  {
-    "id": "5",
-    "slug": "5",
-    "title": "Керамика после зимы: реагенты не въелись",
-    "description": "Авто отъездило зиму на улице. Моем — кузов как новый. Керамика защитила от соли и реагентов",
-    "videoUrl": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239037&hash=fcdd6247d4c3aa76&hd=4&autoplay=1&loop=1&mute=1",
-    "duration": 45,
-    "views": 0,
-    "likes": 0,
-    "service": "Керамика",
-    "date": "2026-05-01",
-    "status": "published",
-    "order": 4
-  },
-  {
-    "id": "6",
-    "slug": "6",
-    "title": "Процесс нанесения керамики: от подготовки до блеска",
-    "description": "Ускоренная съёмка: мойка → обезжиривание → нанесение 2 слоёв Hendlex → финальный блеск. 8 часов за 60 секунд",
-    "videoUrl": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239037&hash=fcdd6247d4c3aa76&hd=4&autoplay=1&loop=1&mute=1",
-    "duration": 60,
-    "views": 0,
-    "likes": 0,
-    "service": "Керамика",
-    "date": "2026-05-01",
-    "status": "published",
-    "order": 5
+    "order": 1
   },
   {
     "id": "7",
@@ -95,34 +39,6 @@
     "service": "Бронирование",
     "date": "2026-05-01",
     "status": "published",
-    "order": 6
-  },
-  {
-    "id": "8",
-    "slug": "8",
-    "title": "Камень в плёнку: ЛКП целое",
-    "description": "Демонстрация: камень попадает в капот. С плёнкой — ЛКП целое. Без плёнки — скол и перекрас",
-    "videoUrl": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4",
-    "duration": 40,
-    "views": 0,
-    "likes": 0,
-    "service": "Бронирование",
-    "date": "2026-05-01",
-    "status": "published",
-    "order": 7
-  },
-  {
-    "id": "9",
-    "slug": "9",
-    "title": "Полная оклейка премиум-авто: процесс за 60 секунд",
-    "description": "Раскрой плёнки → нанесение → фиксация → результат. Плёнка незаметна, защита на 7 лет",
-    "videoUrl": "https://vkvideo.ru/video_ext.php?oid=-99576867&id=456239035&hash=e7efa9a2106eee07&hd=4",
-    "duration": 65,
-    "views": 0,
-    "likes": 0,
-    "service": "Бронирование",
-    "date": "2026-05-01",
-    "status": "published",
-    "order": 8
+    "order": 2
   }
 ]

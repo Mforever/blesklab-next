@@ -1,7 +1,7 @@
 [
   {
     "id": "polish-1",
-    "title": "BMW X5",
+    "title": "Полировка капота: убираем глубокие царапины",
     "before": "/images/before-after/polish-1/before.jpg",
     "after": "/images/before-after/polish-1/after.jpg",
     "service": "polish",
@@ -10,7 +10,7 @@
   },
   {
     "id": "polish-2",
-    "title": "Mercedes E-Class",
+    "title": "Полировка капота: убираем паутинку и налёт",
     "before": "/images/before-after/polish-2/before.jpg",
     "after": "/images/before-after/polish-2/after.jpg",
     "service": "polish",
@@ -19,38 +19,11 @@
   },
   {
     "id": "polish-3",
-    "title": "Audi Q7",
+    "title": "Полировка кузова: убираем паутинку под лампой",
     "before": "/images/before-after/polish-3/before.jpg",
     "after": "/images/before-after/polish-3/after.jpg",
     "service": "polish",
     "status": "published",
     "order": 2
-  },
-  {
-    "id": "scratch-1",
-    "title": "Скол на капоте",
-    "before": "/images/before-after/scratch-1/before.jpg",
-    "after": "/images/before-after/scratch-1/after.jpg",
-    "service": "scratch_repair",
-    "status": "published",
-    "order": 3
-  },
-  {
-    "id": "scratch-2",
-    "title": "Царапина на двери",
-    "before": "/images/before-after/scratch-2/before.jpg",
-    "after": "/images/before-after/scratch-2/after.jpg",
-    "service": "scratch_repair",
-    "status": "published",
-    "order": 4
-  },
-  {
-    "id": "scratch-3",
-    "title": "Потёртости на бампере",
-    "before": "/images/before-after/scratch-3/before.jpg",
-    "after": "/images/before-after/scratch-3/after.jpg",
-    "service": "scratch_repair",
-    "status": "published",
-    "order": 5
   }
 ]

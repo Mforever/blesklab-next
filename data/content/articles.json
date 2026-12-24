@@ -10,7 +10,7 @@
     "category": "general",
     "author": "Лаборатория блеска",
     "cover": {
-      "src": "/images/articles/self-care-after-detailing.jpg",
+      "src": "/images/before-after/polish-1/after.jpg",
       "alt": "Уход за автомобилем после полировки, керамики и бронирования"
     },
     "video": "",
@@ -169,7 +169,7 @@
     "category": "ppf",
     "author": "Дмитрий Руденко",
     "cover": {
-      "src": "/images/articles/ppf-self-healing/scratch-healing.jpg",
+      "src": "/images/gallery/RangeRover-ceramic/04.jpg",
       "alt": "Что такое самовосстановление пленки и какие пленки бывают?"
     },
     "video": "https://vk.com/video_ext.php?oid=-94530495&id=456239203&hd=3",
@@ -275,7 +275,7 @@
     "category": "polish",
     "author": "Дмитрий Руденко",
     "cover": {
-      "src": "/images/articles/what-is-polishing/after.jpg",
+      "src": "/images/before-after/polish-1/after.jpg",
       "alt": "Полировка: что это и зачем нужна?"
     },
     "video": "",
@@ -381,7 +381,7 @@
     "category": "ceramic",
     "author": "Дмитрий Руденко",
     "cover": {
-      "src": "/images/articles/ceramic-or-wax/water-effect.jpg",
+      "src": "/images/gallery/RangeRover-ceramic/05.jpg",
       "alt": "Керамика или воск: что выбрать?"
     },
     "video": "",

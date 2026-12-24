@@ -148,7 +148,7 @@ export default function AdminGalleryPage() {
                     {project.title}
                   </Link>
                   <div className="text-[11px] text-text-secondary/50 mt-1.5">
-                    {project.date} · фото: {project.photos?.length || 0}
+                    {project.date} · фото: {project.photos?.length || 0} · до/после: {project.beforeAfter?.length || 0} · видео: {project.video ? 'есть' : 'нет'}
                   </div>
                   <div className="flex flex-wrap content-start gap-1 mt-2 mb-3 min-h-11">
                     {project.services?.map((s) => (

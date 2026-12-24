@@ -163,6 +163,9 @@ export default function AdminBeforeAfterPage() {
       />
 
       <div className="space-y-4">
+        <Notice type="info">
+          Формат пар: 16:10, одинаковые ракурс, свет и кроп. На главной показываются только пары «Полировка кузова»; на /polish, /scratch-repair, /pdr, /ceramic и /ppf — пары соответствующей услуги.
+        </Notice>
         {error && <Notice type="error">{error}</Notice>}
         {notice && <Notice type="success">{notice}</Notice>}
 
