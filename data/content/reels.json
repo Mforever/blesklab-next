@@ -47,6 +47,10 @@
     "service": "Бронирование",
     "date": "2026-05-01",
     "status": "published",
-    "order": 2
+    "order": 2,
+    "thumbnail": {
+      "src": "/images/reels/2026/12/ppf-c65da2bd.webp",
+      "alt": "Самовосстановление плёнки: царапины исчезают за 10 секунд"
+    }
   }
 ]
