@@ -31,6 +31,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   polish: 'Полировка',
   ppf: 'Бронирование',
   headlights: 'Фары',
+  hydrophobic: 'Антидождь',
   general: 'Общие советы',
 };
 

@@ -18,6 +18,7 @@ import { getSiteSettingsAdmin, saveSiteSettingsAdmin } from '@/lib/admin/client'
 import { getSiteMedia, SERVICE_MEDIA_KEYS } from '@/lib/content/site-media';
 import type {
   CeramicPrice,
+  HydrophobicPrice,
   PdrPrice,
   PolishPrice,
   PpfPrice,
@@ -28,7 +29,7 @@ import type {
   SiteSettings,
 } from '@/lib/content/schemas';
 
-type Tab = 'contacts' | 'socials' | 'media' | 'polish' | 'ceramic' | 'ppf' | 'pdr' | 'scratch_repair';
+type Tab = 'contacts' | 'socials' | 'media' | 'polish' | 'ceramic' | 'hydrophobic' | 'ppf' | 'pdr' | 'scratch_repair';
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'contacts', label: 'Контакты и реквизиты' },
@@ -36,6 +37,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'media', label: 'Медиа' },
   { id: 'polish', label: 'Цены: полировка' },
   { id: 'ceramic', label: 'Цены: керамика' },
+  { id: 'hydrophobic', label: 'Цены: антидождь' },
   { id: 'ppf', label: 'Цены: бронирование PPF' },
   { id: 'pdr', label: 'Цены: PDR' },
   { id: 'scratch_repair', label: 'Цены: реставрация' },
@@ -83,6 +85,13 @@ export default function AdminSettingsPage() {
   };
   const patchCeramic = (updater: (p: CeramicPrice) => CeramicPrice) => {
     setSite((prev) => (prev ? { ...prev, prices: { ...prev.prices, ceramic: updater(prev.prices.ceramic) } } : prev));
+  };
+  const patchHydrophobic = (updater: (p: HydrophobicPrice) => HydrophobicPrice) => {
+    setSite((prev) =>
+      prev
+        ? { ...prev, prices: { ...prev.prices, hydrophobic: updater(prev.prices.hydrophobic) } }
+        : prev
+    );
   };
   const patchPpf = (updater: (p: PpfPrice) => PpfPrice) => {
     setSite((prev) => (prev ? { ...prev, prices: { ...prev.prices, ppf: updater(prev.prices.ppf) } } : prev));
@@ -847,6 +856,123 @@ export default function AdminSettingsPage() {
                     type="button"
                     className={btnDanger}
                     onClick={() => patchCeramic((p) => ({ ...p, types: p.types.filter((_, i) => i !== index) }))}
+                  >
+                    Убрать
+                  </button>
+                </div>
+              ))}
+            </Panel>
+          </div>
+        )}
+
+        {tab === 'hydrophobic' && (
+          <div className="space-y-4">
+            <Panel className="space-y-4">
+              <Field label="Заголовок раздела цен">
+                <input
+                  className={inputClass}
+                  value={site.prices.hydrophobic.title}
+                  onChange={(e) => patchHydrophobic((p) => ({ ...p, title: e.target.value }))}
+                />
+              </Field>
+              <Field label="Примечание под ценами">
+                <textarea
+                  className={inputClass}
+                  rows={2}
+                  value={site.prices.hydrophobic.note}
+                  onChange={(e) => patchHydrophobic((p) => ({ ...p, note: e.target.value }))}
+                />
+              </Field>
+            </Panel>
+
+            <Panel className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-semibold">Позиции и цены</h2>
+                <button
+                  type="button"
+                  className={btnSecondary}
+                  onClick={() =>
+                    patchHydrophobic((p) => ({
+                      ...p,
+                      items: [
+                        ...p.items,
+                        { id: `item-${p.items.length + 1}`, name: '', description: '', price: 0 },
+                      ],
+                    }))
+                  }
+                >
+                  + Добавить позицию
+                </button>
+              </div>
+              {site.prices.hydrophobic.items.map((item, index) => (
+                <div
+                  key={index}
+                  className="grid grid-cols-1 sm:grid-cols-[100px_1.2fr_1.5fr_110px_auto] gap-2 items-end bg-bg-secondary p-3 rounded-xl border border-white/10"
+                >
+                  <div>
+                    <label className={labelClass}>ID</label>
+                    <input
+                      className={inputClass}
+                      value={item.id}
+                      onChange={(e) =>
+                        patchHydrophobic((p) => ({
+                          ...p,
+                          items: p.items.map((x, i) => (i === index ? { ...x, id: e.target.value } : x)),
+                        }))
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Название</label>
+                    <input
+                      className={inputClass}
+                      value={item.name}
+                      onChange={(e) =>
+                        patchHydrophobic((p) => ({
+                          ...p,
+                          items: p.items.map((x, i) => (i === index ? { ...x, name: e.target.value } : x)),
+                        }))
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Описание</label>
+                    <input
+                      className={inputClass}
+                      value={item.description}
+                      onChange={(e) =>
+                        patchHydrophobic((p) => ({
+                          ...p,
+                          items: p.items.map((x, i) =>
+                            i === index ? { ...x, description: e.target.value } : x
+                          ),
+                        }))
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Цена, ₽</label>
+                    <input
+                      type="number"
+                      min={0}
+                      className={inputClass}
+                      value={item.price}
+                      onChange={(e) =>
+                        patchHydrophobic((p) => ({
+                          ...p,
+                          items: p.items.map((x, i) =>
+                            i === index ? { ...x, price: Number(e.target.value) || 0 } : x
+                          ),
+                        }))
+                      }
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    className={btnDanger}
+                    onClick={() =>
+                      patchHydrophobic((p) => ({ ...p, items: p.items.filter((_, i) => i !== index) }))
+                    }
                   >
                     Убрать
                   </button>

@@ -433,6 +433,7 @@ export default function AdminArticleEditorPage() {
                   <option value="polish">Полировка</option>
                   <option value="ppf">Бронирование плёнкой</option>
                   <option value="headlights">Фары</option>
+                  <option value="hydrophobic">Антидождь</option>
                 </select>
               </Field>
 

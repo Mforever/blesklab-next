@@ -43,7 +43,7 @@ export const publicationStatusSchema = z.enum(['draft', 'published', 'archived']
 
 export const serviceEnum = z.enum(['polish', 'ceramic', 'ppf_partial', 'ppf_full', 'scratch_repair', 'pdr']);
 export const promoServiceEnum = z.enum(['polish', 'ceramic', 'ppf', 'scratch_repair', 'pdr', 'all']);
-export const articleCategoryEnum = z.enum(['ceramic', 'polish', 'ppf', 'headlights', 'general']);
+export const articleCategoryEnum = z.enum(['ceramic', 'polish', 'ppf', 'headlights', 'hydrophobic', 'general']);
 
 export const articleFaqItemSchema = z.object({
   question: z.string().trim().min(1, 'Укажите вопрос').max(300),
@@ -294,6 +294,21 @@ export const servicePriceSchema = z.object({
 export const pdrPriceSchema = servicePriceSchema;
 export const scratchRepairPriceSchema = servicePriceSchema;
 
+export const hydrophobicPriceSchema = z.object({
+  title: z.string().trim().min(1),
+  note: z.string().trim().default(''),
+  items: z.array(
+    z.object({
+      id: z.string().trim().min(1),
+      name: z.string().trim().min(1),
+      description: z.string().trim().default(''),
+      price: z.number().int().min(0),
+    })
+  ),
+});
+
+export type HydrophobicPrice = z.infer<typeof hydrophobicPriceSchema>;
+
 export const siteSettingsSchema = z.object({
   name: z.string().trim().min(1),
   legalName: z.string().trim().min(1),
@@ -320,6 +335,7 @@ export const siteSettingsSchema = z.object({
   prices: z.object({
     polish: polishPriceSchema,
     ceramic: ceramicPriceSchema,
+    hydrophobic: hydrophobicPriceSchema,
     ppf: ppfPriceSchema,
     pdr: pdrPriceSchema,
     scratch_repair: scratchRepairPriceSchema,

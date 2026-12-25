@@ -14,6 +14,7 @@ import { usePromotions } from '@/contexts/PromotionsContext';
 import PromoBanner from '@/components/promo/PromoBanner';
 import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
 import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider';
+import AntiRainBlock from '@/components/services/AntiRainBlock';
 import { getSiteMedia } from '@/lib/content/site-media';
 import type { BeforeAfterItem } from '@/lib/content/schemas';
 
@@ -466,6 +467,7 @@ export default function CeramicPageClient({ beforeAfterItems }: { beforeAfterIte
             <p>* Ежегодное обслуживание для премиум-защиты: 8 000 ₽</p>
             <p>** Цены указаны с учётом подготовки кузова</p>
           </div>
+          <AntiRainBlock source="ceramic_page" className="mx-auto mt-10 max-w-3xl" />
         </div>
       </section>
 

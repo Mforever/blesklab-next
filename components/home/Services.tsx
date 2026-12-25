@@ -152,6 +152,32 @@ export default function Services() {
             );
           })}
         </div>
+
+        {site.prices.hydrophobic.items.length > 0 && (
+          <Reveal delay={0.1} className="mx-auto mt-6 max-w-5xl">
+            <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-accent/15 bg-accent/5 px-5 py-4 text-center sm:flex-row sm:text-left">
+              <div className="flex items-center gap-3">
+                <div className="icon-tile hidden h-10 w-10 shrink-0 sm:flex">
+                  <Icon name="FaTint" className="text-base" />
+                </div>
+                <div>
+                  <p className="font-semibold">{site.prices.hydrophobic.title}</p>
+                  <p className="mt-0.5 text-xs text-text-secondary">
+                    {site.prices.hydrophobic.items
+                      .map((item) => `${item.name} — ${item.price.toLocaleString('ru-RU')} ₽`)
+                      .join(' · ')}
+                  </p>
+                </div>
+              </div>
+              <Link
+                href="/ceramic#antirain"
+                className="shrink-0 rounded-lg border border-accent/70 px-4 py-2 text-xs font-medium text-accent transition-all duration-300 hover:bg-accent hover:text-bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-secondary"
+              >
+                Подробнее
+              </Link>
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );

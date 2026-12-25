@@ -13,6 +13,7 @@ import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider';
 import PromoBanner from '@/components/promo/PromoBanner';
 import VkVideoPlayer from '@/components/ui/VkVideoPlayer';
 import PhotoEstimateForm from '@/components/forms/PhotoEstimateForm';
+import AntiRainBlock from '@/components/services/AntiRainBlock';
 import type { BeforeAfterItem } from '@/lib/content/schemas';
 import { getSiteMedia } from '@/lib/content/site-media';
 
@@ -261,12 +262,12 @@ export default function PolishPageClient({ beforeAfterItems }: { beforeAfterItem
                 <div className="card-base p-4 text-center">
                   <Icon name="FaGem" className="mx-auto mb-2 text-xl text-accent" />
                   <p className="text-sm font-semibold">Полировка фар</p>
-                  <p className="text-xs text-text-secondary">от 3 000 ₽ (6-12 мес)</p>
+                  <p className="text-xs text-text-secondary">от 2 000 ₽ (6–12 мес)</p>
                 </div>
                 <div className="rounded-2xl border border-accent bg-accent/20 p-4 text-center">
                   <Icon name="FaShieldAlt" className="mx-auto mb-2 text-xl text-accent" />
                   <p className="text-sm font-semibold">Бронирование фар</p>
-                  <p className="text-xs text-text-secondary">от 5 000 ₽ (5-7 лет)</p>
+                  <p className="text-xs text-text-secondary">от 6 000 ₽ (5–7 лет)</p>
                 </div>
               </div>
               <Button onClick={() => router.push('/ppf')} className="mx-auto">
@@ -320,6 +321,7 @@ export default function PolishPageClient({ beforeAfterItems }: { beforeAfterItem
                 </div>
               </div>
             </Reveal>
+            <AntiRainBlock source="polish_page" className="mt-8" />
           </div>
         </div>
       </section>
